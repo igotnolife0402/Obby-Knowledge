@@ -1,0 +1,72 @@
+{
+  "id": "obstacles.corner_jump",
+  "category": "obstacles",
+  "name": "Corner jump",
+  "aliases": [
+    "corner hop",
+    "diagonal jump",
+    "edge jump"
+  ],
+  "summary": "Jumping from the very corner of a platform to get the most distance or a better angle.",
+  "sections": {
+    "recognize": "Gaps placed diagonally, or parts that are slightly out of range from the straight edge.",
+    "ai_perception": "Look for platforms whose corners point at the next part, or gaps laid out diagonally across the screen. From above a corner reads as a sharp point of the platform; from a low camera angle it is hard to tell which corner is nearest, so rotate the camera until the platform edge and the target line up. Between frames the character stands on the very tip with most of the body hanging over empty space.",
+    "how_it_works": "The corner of a rectangular platform sticks out furthest diagonally, so jumping from it can shorten the gap to the next part. Because the character can stand mostly off the edge, standing on the corner lets you start the jump from further out.",
+    "when_to_use": "Use it for gaps placed diagonally and for reaching parts that are slightly out of range from the straight edge."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Diagonal of a square platform",
+        "value": "side x 1.414",
+        "note": "Plain geometry: the corner-to-corner line is longer than the side, so a corner takeoff and landing can line up along a diagonal gap"
+      },
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear (see obstacles.long_jump)"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "flat_jump_travel",
+    "stud"
+  ],
+  "steps": [
+    "Walk to the platform corner closest to the target",
+    "Face the target diagonally",
+    "Jump from the very tip of the corner"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "obstacles.long_jump",
+    "foundations.hitbox"
+  ],
+  "requires": [
+    "obstacles.long_jump",
+    "foundations.hitbox",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "corner",
+    "edge",
+    "distance"
+  ],
+  "qa": [
+    {
+      "q": "Why jump from the corner of a platform?",
+      "a": "The corner sticks out furthest, so jumping from it can shorten the distance to a diagonal target, and you can stand mostly off the edge to start even further out."
+    }
+  ]
+}

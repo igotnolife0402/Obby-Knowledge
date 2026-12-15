@@ -9,6 +9,7 @@
   ],
   "summary": "The short script that kills a player when they touch a part.",
   "sections": {
+    "ai_perception": "The script is invisible; an AI sees only the part and its effect: the character breaks apart or its health bar empties right after touching any body part to the brick, then respawns. Kill bricks are usually one bright colour or neon (builder choice, see foundations.kill_bricks), but a script-less red part looks identical and does nothing, and an unlabelled invisible kill part looks like empty air. For AI-readable courses use one colour for all kill bricks and tag them or set a Kill attribute (see building.ai_readable_design).",
     "how_it_works": "A Script inside the part connects to its Touched event, finds a Humanoid in the touching part's parent, and sets its Health to 0:\n\nlocal part = script.Parent\npart.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n    end\nend)\n\nFor many kill bricks, use one script with CollectionService tags instead of copying the script into every part.",
     "when_to_use": "Every hazard that should kill on touch. For damage instead of death, subtract health with a cooldown.",
     "failures": [
@@ -16,14 +17,59 @@
       "Lag with many kill bricks -> use one tagged script instead of hundreds of copies"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Health set on touch",
+        "value": 0,
+        "unit": "hp",
+        "note": "Setting Humanoid.Health to 0 kills at once; default Health and MaxHealth are 100"
+      },
+      {
+        "name": "Touch margin to keep",
+        "value": 1,
+        "unit": "stud",
+        "note": "Any body part counts, including arms and head, so leave about 1 stud of margin"
+      },
+      {
+        "name": "Damage per touch (damage version)",
+        "value": "set per game",
+        "note": "Humanoid:TakeDamage amount chosen per game, with a cooldown so it does not fire every physics step"
+      },
+      {
+        "name": "Respawn delay (default)",
+        "value": 5,
+        "unit": "s",
+        "note": "Players.RespawnTime"
+      }
+    ]
+  },
+  "physics": [
+    "health",
+    "respawn_time"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "A SpawnLocation ForceField does not stop this script, because it sets Health directly (docs/roblox_foundations.txt §7).",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart#Touched",
+    "https://create.roblox.com/docs/reference/engine/classes/CollectionService"
+  ],
   "related": [
-    "obstacles.kill_bricks",
+    "foundations.kill_bricks",
     "building.anchoring_and_collision",
-    "building.building_basics"
+    "building.building_basics",
+    "building.ai_readable_design",
+    "building.checkpoint_script"
+  ],
+  "requires": [
+    "building.building_basics",
+    "building.anchoring_and_collision",
+    "foundations.kill_bricks",
+    "foundations.health_and_regen"
   ],
   "tags": [
     "studio",

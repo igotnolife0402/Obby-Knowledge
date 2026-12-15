@@ -10,7 +10,8 @@
   ],
   "summary": "Take off as close to the edge as possible, because Roblox has no coyote time and every stud of run-up you waste is lost distance.",
   "sections": {
-    "recognize": "Any long gap near the limit of a default jump (6 to 8.7 studs).",
+    "recognize": "Any long gap near the limit of a default jump (root travel is about 8.7 studs; the longest gaps skilled players clear are about 10 to 13 studs edge to edge).",
+    "ai_perception": "Check where the feet are relative to the edge in the last frames before takeoff: at 60 fps the character moves about 0.27 studs per frame, so takeoff within one or two frames of the edge is a good one. A character that has already left the part has no jump (no coyote time). From behind, the edge is hidden by the body, so a slightly raised, downward-looking camera is needed to judge it.",
     "how_it_works": "A jump covers about 8.7 studs of horizontal travel from the point of takeoff. If you press jump 1 stud before the edge, you lose that stud from the gap you can clear. Roblox has no coyote time: once the character's floor check stops finding the part, it is in freefall and cannot jump. Because the hitbox (about 2 studs wide on R6) still finds the floor while partly hanging over the edge, you can take off a little past the visible edge, which gains a small amount of distance.",
     "when_to_use": "Every long jump. On short gaps, jump early so you have spare room for corrections.",
     "inputs": {
@@ -26,14 +27,66 @@
     ],
     "game_changes": "Higher WalkSpeed makes the edge window shorter; scripts that add coyote time exist in some newer games."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Distance per frame at 60 fps",
+        "value": 0.27,
+        "unit": "studs",
+        "note": "16 / 60"
+      },
+      {
+        "name": "Time to walk 1 stud",
+        "value": 0.0625,
+        "unit": "s",
+        "note": "1 / 16"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Coyote time",
+        "value": "none by default",
+        "note": "Some games add it by script"
+      },
+      {
+        "name": "R6 torso width",
+        "value": 2,
+        "unit": "studs",
+        "note": "the body can overhang the edge while still standing; the exact overhang is not documented"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "flat_jump_travel",
+    "travel_per_frame_60fps",
+    "character_width_r6"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Corrected recognize: it called 6 to 8.7 studs the limit of a default jump; 8.7 is root travel and skilled players clear about 10 to 13 studs edge to edge.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
-    "techniques.gap_jump",
+    "obstacles.long_jump",
     "foundations.hitbox",
     "foundations.acceleration_and_stopping"
+  ],
+  "requires": [
+    "foundations.acceleration_and_stopping",
+    "foundations.hitbox"
   ],
   "tags": [
     "edge",

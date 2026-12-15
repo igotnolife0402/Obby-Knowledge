@@ -10,11 +10,25 @@
   "summary": "Using an emote or animation that moves the body to slip through thin walls.",
   "sections": {
     "recognize": "Standing right against a thin wall and using an emote such as /e laugh or /e dance.",
+    "ai_perception": "Character pressed against a thin wall while playing an emote animation (laugh or dance: limbs and torso moving in an unusual pose). In following frames the body is partly inside the wall and then on the other side. Chat shows an emote command such as /e laugh.",
     "how_it_works": "Some emotes (for example /e laugh, /e dance) move the character's limbs and torso in ways that can shove the body into or through a thin wall when standing right against it. The laugh clip is the best-known version. It depends on the emote animation and the wall thickness.",
     "r6_vs_r15": "It depends on the rig.",
     "game_changes": "Many games disable chat emotes or use thick walls to stop it.",
     "reliability": "Often patched by games disabling emotes. Roblox animation and collision changes have made several versions unreliable."
   },
+  "params": {
+    "values": [
+      {
+        "name": "emote commands",
+        "value": "/e laugh, /e dance",
+        "note": "the best-known clip is the laugh clip"
+      }
+    ]
+  },
+  "physics": [
+    "character_width_r6",
+    "root_part_size"
+  ],
   "steps": [
     "Stand pressed against a thin wall",
     "Use the emote (for example type /e laugh)",
@@ -24,9 +38,19 @@
   "version": "both",
   "works_in_most_games": false,
   "considered_cheating": false,
+  "notes": "Counters obstacles.wraparound reflects the brief (walls); the original entry names no obstacle. Gap: which rig the clip works on.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
-    "glitches.corner_clip",
+    "glitches.corner_clip"
+  ],
+  "requires": [
+    "foundations.hitbox",
     "foundations.r6_vs_r15"
+  ],
+  "counters": [
+    "obstacles.wraparound"
   ],
   "tags": [
     "emote",

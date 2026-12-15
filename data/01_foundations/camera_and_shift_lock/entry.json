@@ -10,6 +10,7 @@
   ],
   "summary": "Shift lock locks your character to face where the camera points, which is the key control for precise obby jumps.",
   "sections": {
+    "ai_perception": "Camera angle and zoom change how big a gap looks in a frame. Zoomed far out or looking from directly behind, a gap is foreshortened and looks shorter than it is; looking from above or from the side shows the true length. Compare the gap with the 5 stud character (the default R6 character is 5 studs tall, about 2 wide) in the same frame rather than judging in pixels, and re-measure after the camera moves, because pixel size changes with zoom (0.5 to 400 studs) and field of view. With shift lock on, the character sits off-centre (over-the-shoulder camera) and always faces the view direction; with it off, the character turns toward its walking direction. Walls can push the camera right up to the character, hiding the gap entirely, so a frame with the character filling the screen means the view is blocked and not a good frame to judge a jump from.",
     "how_it_works": "Roblox has two main camera styles for obbies. In the default follow camera the character turns toward the direction it walks, and movement is relative to the camera: forward is wherever the camera looks, flattened to the ground. With shift lock the character always faces the camera direction and the camera sits over the shoulder, so you can strafe and rotate the character instantly by moving the mouse. That is the basis of flicks, wraparounds, wallhops and truss flicks. First person (zoom all the way in, or use I and O to zoom) shows your exact position for precision landings.",
     "inputs": {
       "pc": "Hold right mouse button and drag to turn, scroll to zoom, Shift toggles shift lock, comma and period rotate the camera in 45 degree steps (called alignment keys), left and right arrow keys also rotate.",
@@ -19,6 +20,36 @@
     "camera": "Walls can push the camera close to the character. Looking from above or the side shows gap length better than looking from behind.",
     "game_changes": "Games can disable shift lock with StarterPlayer.EnableMouseLockOption and limit zoom (default range 0.5 to 400 studs)."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Camera zoom range",
+        "value": "0.5 to 400",
+        "unit": "studs",
+        "note": "Players.CameraMinZoomDistance to CameraMaxZoomDistance; games may limit it"
+      },
+      {
+        "name": "Mouse lock option",
+        "value": "set per game",
+        "note": "StarterPlayer.EnableMouseLockOption allows or disables shift lock"
+      }
+    ]
+  },
+  "physics": [
+    "camera_zoom_range",
+    "alignment_key_step",
+    "stud"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.alignment_keys",
+    "foundations.studs_and_scale"
+  ],
+  "requires": [
+    "foundations.controls"
+  ],
   "tags": [
     "camera",
     "shift lock",

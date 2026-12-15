@@ -8,6 +8,7 @@
   ],
   "summary": "Deliberately cutting the network to freeze or skip is cheating, not a legit technique.",
   "sections": {
+    "ai_perception": "Recognise from the outside: a character that freezes or hovers for a moment and then appears at a new position far away, with other players seeing a teleport. From the player's own view, the screen keeps updating but the server does not follow, so a later correction snaps the character. Looks like desync, but is deliberate and repeated.",
     "how_it_works": "A lag switch interrupts the connection on purpose so the server stops getting updates, used to hover or teleport past obstacles.",
     "reliability": "Cheating in every competitive obby community and can break Roblox rules. Do not recommend. It is included here so an AI can identify it, not as advice."
   },
@@ -15,10 +16,15 @@
   "version": "both",
   "works_in_most_games": false,
   "considered_cheating": true,
+  "notes": "Counters left empty on purpose: cheating, not a counter to any obstacle. Documented so an AI can identify it, never as advice.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "glitches.desync",
     "glitches.exploits_vs_glitches"
   ],
+  "counters": [],
   "tags": [
     "cheat",
     "lag",

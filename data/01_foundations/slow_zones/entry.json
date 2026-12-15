@@ -1,0 +1,84 @@
+{
+  "id": "foundations.slow_zones",
+  "category": "foundations",
+  "name": "Slow zones and sticky floors",
+  "aliases": [
+    "slow zone",
+    "sticky floor",
+    "mud",
+    "slow floor"
+  ],
+  "summary": "Floors that lower your WalkSpeed or jump, making gaps right after them much harder.",
+  "sections": {
+    "recognize": "Mud, sludge, honey or glue textures; brown or green goo floors.",
+    "ai_perception": "A different-looking floor (mud, sludge, honey, glue) that is brown, green or yellow with a sticky look. The character on it covers less distance per frame and the walk animation is slower (at WalkSpeed 16 about 0.27 studs per frame at 60 fps; half speed is about half that). The jump arc is the same height but shorter horizontally if only WalkSpeed is lowered. Easily fooled by decorative mud that does not slow, and by uphill slopes or ice (speed also changes there, for other reasons). Compare with foundations.speed_pad: a speed pad raises speed, a slow zone lowers it.",
+    "how_it_works": "A script lowers WalkSpeed (or JumpHeight) while you touch the part. Because jump distance is WalkSpeed × air time, jumping from a slow floor travels much less: at WalkSpeed 8 a flat jump goes about 4.3 studs.",
+    "when_to_use": "Walk off the slow floor onto normal ground before taking a long jump. If you must jump from it, aim for a nearer part.",
+    "failures": [
+      "Falling short from a sticky floor -> step onto normal floor first, then jump",
+      "Speed staying low after leaving -> some scripts restore it on a delay; wait a moment"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Slowed WalkSpeed",
+        "value": "set per game",
+        "unit": "studs/s",
+        "note": "Humanoid.WalkSpeed written by the script while touching; no default"
+      },
+      {
+        "name": "Normal WalkSpeed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Default"
+      },
+      {
+        "name": "Jump travel at WalkSpeed 8",
+        "value": 4.3,
+        "unit": "studs",
+        "note": "8 x 0.54 s (derived)"
+      },
+      {
+        "name": "Restore delay",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Some scripts restore speed on a delay after leaving"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel",
+    "travel_per_frame_60fps"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
+  "related": [
+    "foundations.movement_physics",
+    "foundations.speed_pad"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.speed_pad"
+  ],
+  "tags": [
+    "slow",
+    "walkspeed",
+    "floor",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "Why are my jumps so short on this floor?",
+      "a": "It is a slow zone that lowers your WalkSpeed, and slower speed means shorter jumps. Get onto normal floor before jumping."
+    }
+  ]
+}

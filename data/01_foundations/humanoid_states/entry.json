@@ -10,9 +10,40 @@
   ],
   "summary": "The Humanoid is always in a state like Running, Jumping, Freefall or Climbing, and only grounded states can jump.",
   "sections": {
+    "ai_perception": "The state is not shown directly; infer it from animation and motion between frames. Running: walk or idle pose on a surface. Jumping and Freefall: legs and arms in the jump or fall pose and no ground contact, with vertical velocity changing at the gravity rate. Climbing: climbing pose against a truss or ladder. Seated: seated pose. FallingDown or Ragdoll: limp body. A character in the Freefall pose cannot jump, so pressing jump in the air has no visible effect unless a glitch or a game double jump applies.",
     "how_it_works": "Main states: Running (on ground), Jumping, Freefall (in the air), Landed, Climbing, Swimming, Seated, FallingDown, Ragdoll, GettingUp, PlatformStanding, Dead. A character can only jump from a grounded state or while climbing. Many glitches work by briefly tricking the state check, for example a wallhop makes the floor check detect a wall so a jump is allowed mid-air. Health defaults to 100; at 0 the character dies and respawns after Players.RespawnTime (default 5 s).",
     "game_changes": "Obbies often lower Players.RespawnTime to 0 to 2 s."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Health",
+        "value": 100,
+        "unit": "hp",
+        "note": "Humanoid.Health and MaxHealth default"
+      },
+      {
+        "name": "Respawn time",
+        "value": 5,
+        "unit": "s",
+        "note": "Players.RespawnTime default; obbies often lower it to 0 to 2 s"
+      }
+    ]
+  },
+  "physics": [
+    "health",
+    "respawn_time"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "glitches.step_boost",
+    "foundations.hitbox"
+  ],
+  "requires": [
+    "foundations.hitbox"
+  ],
   "tags": [
     "humanoid",
     "states",

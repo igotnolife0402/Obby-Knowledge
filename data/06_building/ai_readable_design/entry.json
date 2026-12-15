@@ -1,0 +1,105 @@
+{
+  "id": "building.ai_readable_design",
+  "category": "building",
+  "name": "Designing obbies an AI can read",
+  "aliases": [
+    "AI-readable obby",
+    "obby for AI training",
+    "machine-readable course design"
+  ],
+  "summary": "Recommendations for building obby courses that an AI agent can perceive from screenshots and learn from: deterministic timings, labelled parts, consistent colours and grid-aligned sizes.",
+  "sections": {
+    "recognize": "A course built this way has hazards that always share one colour and material, moving parts with a fixed period, checkpoints at every stage boundary, and parts whose Name, tags and attributes say what they are. These are design recommendations for training courses, not Roblox rules or facts.",
+    "ai_perception": "An AI sees screenshots and frames, not the Explorer. Anything it needs to know must be visible (colour, shape, telegraphing) or exported from labels (Name, tags, Attributes) into its training data. Consistent colours let it classify a part from one frame; fixed periods let it learn a timing from a few frames; stud-grid sizes let it estimate lengths against the 5 stud character. Random timings, invisible parts and camera-blocking geometry are the main things that make a course unreadable.",
+    "how_it_works": "Recommendations (not Roblox facts): 1) Use fixed, deterministic timings and periods for moving and disappearing parts instead of random ones, so the same state repeats every cycle and can be learned from frames; store the period as an Attribute. 2) Telegraph changes: a disappearing platform can flash or change colour before it vanishes, and a spinner can be visibly slowed or lit before it starts. 3) Label parts: give each part type a clear Name (for example KillBrick, Checkpoint, MovingPlatform), add CollectionService tags with CollectionService:AddTag(part, \"KillBrick\") (or the Tag Editor), and store facts with Instance:SetAttribute, for example part:SetAttribute(\"Kill\", true) or part:SetAttribute(\"Period\", 4). 4) Keep colour and material conventions consistent, for example one colour (such as red neon) for every kill brick and a different one for every safe surface, and never reuse the kill colour for decoration. 5) Avoid fake or invisible parts in training courses unless they are labelled (see foundations.fake_and_invisible_parts); an unlabelled invisible kill part looks identical to empty air. 6) Put a checkpoint at every stage boundary so an agent restarts close to where it failed (see foundations.checkpoints). 7) Keep camera-blocking geometry such as low ceilings and walls close behind jumps out of the way, so the camera can show the gap. 8) Keep part sizes and positions on the stud grid, with whole-stud gaps, so lengths can be read against the 5 stud character and compared with the per-tier sizes in dist/spacing_by_tier.md.",
+    "when_to_use": "Use when building a course that will be used to train, test or evaluate an AI agent. A normal player-facing obby does not need all of this, and troll or hidden-part designs deliberately break it.",
+    "failures": [
+      "The AI cannot tell what kills it -> use one colour and material for kill bricks and set a Kill attribute",
+      "Timing cannot be learned -> replace random delays with a fixed period and store it as an Attribute",
+      "Gap length is misread -> keep gaps in whole studs and keep the camera free so the gap is visible from above or the side",
+      "Agent falls and loses a lot of progress -> add checkpoints at stage boundaries"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Part type labels",
+        "value": "set per game",
+        "note": "Instance.Name, CollectionService tags (CollectionService:AddTag) and Attributes (Instance:SetAttribute) chosen by the builder"
+      },
+      {
+        "name": "Timing period",
+        "value": "set per game",
+        "note": "Use a fixed value and store it in an Attribute; avoid random delays"
+      },
+      {
+        "name": "Grid step",
+        "value": 1,
+        "unit": "stud",
+        "note": "Recommended: whole-stud sizes and gaps; the Studio move grid step is 1 stud by default"
+      },
+      {
+        "name": "Casual gap limit",
+        "value": "about 8",
+        "unit": "studs",
+        "note": "With default stats; see building.design_tips"
+      }
+    ]
+  },
+  "physics": [
+    "stud",
+    "character_height_r6",
+    "flat_jump_travel",
+    "walk_speed",
+    "jump_height"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "All items are the dataset's design recommendations for training and evaluation courses, not documented Roblox rules. CollectionService, Instance:SetAttribute and Instance:GetAttribute are real Roblox APIs.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/CollectionService",
+    "https://create.roblox.com/docs/reference/engine/classes/Instance#SetAttribute"
+  ],
+  "related": [
+    "building.design_tips",
+    "building.building_basics",
+    "foundations.kill_bricks",
+    "foundations.checkpoints",
+    "foundations.fake_and_invisible_parts",
+    "foundations.moving_platform"
+  ],
+  "requires": [
+    "building.building_basics",
+    "foundations.studs_and_scale"
+  ],
+  "tags": [
+    "building",
+    "ai",
+    "training",
+    "design",
+    "labels",
+    "collectionservice",
+    "attributes"
+  ],
+  "qa": [
+    {
+      "q": "How do I build an obby that an AI can learn from?",
+      "a": "As a recommendation: use fixed, deterministic timings, telegraph changes, give each part type a clear Name, tag parts with CollectionService and set Attributes like Kill or Period, use one colour for kill bricks, put checkpoints at stage boundaries, and keep sizes on the stud grid."
+    },
+    {
+      "q": "How should I label parts for an AI in Roblox Studio?",
+      "a": "Give each part type a clear Name, add tags with CollectionService:AddTag(part, \"KillBrick\") or the Tag Editor, and store facts such as a kill flag or a period with part:SetAttribute(\"Kill\", true) or part:SetAttribute(\"Period\", 4)."
+    },
+    {
+      "q": "Should moving platforms be random in a training obby?",
+      "a": "Not for an AI-readable course. A fixed period repeats the same states every cycle so an agent can learn the timing, and the period can be stored as an Attribute. This is a design recommendation, not a Roblox rule."
+    },
+    {
+      "q": "Should I use invisible parts in a course for AI training?",
+      "a": "Avoid them unless they are labelled, because an unlabelled invisible kill part looks like empty air in a frame."
+    }
+  ]
+}

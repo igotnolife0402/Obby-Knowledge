@@ -10,6 +10,7 @@
   ],
   "summary": "How to play obbies on a controller, where there is no default shift lock and turning is slower.",
   "sections": {
+    "ai_perception": "Controller play is not visible in frames except through the missing on-screen touch controls and slower, smooth camera turns from the right stick instead of mouse jumps. Small stick pushes show as slower walking only if the game or device scales speed by stick amount; this is not documented here. An AI cannot tell controller from keyboard from frames alone, so rely on the game or device information.",
     "how_it_works": "The left stick moves, the right stick turns the camera, A/Cross jumps, and the bumpers may rotate the camera in steps depending on the game. Without shift lock, the character turns to face movement, so sideways and backward jumps turn the body.",
     "when_to_use": "Line up the camera before the jump, use small stick nudges for tap walking, and choose routes that do not need flicks when possible.",
     "inputs": {
@@ -20,13 +21,51 @@
       "Drifting sideways -> check stick drift and use a small deadzone setting"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Move",
+        "value": "left stick"
+      },
+      {
+        "name": "Camera",
+        "value": "right stick"
+      },
+      {
+        "name": "Jump",
+        "value": "A (Xbox) / Cross (PlayStation)"
+      },
+      {
+        "name": "Shift lock on controller",
+        "value": "none by default",
+        "note": "Some games add one"
+      },
+      {
+        "name": "Stick deadzone",
+        "value": "set per player",
+        "note": "Whether Roblox exposes a deadzone setting is not documented in this dataset; treat as uncertain"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Source of the control layout is docs/roblox_foundations.txt §9. The deadzone advice and bumper camera rotation are unverified and depend on device and game.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.controls",
     "foundations.camera_and_shift_lock"
+  ],
+  "requires": [
+    "foundations.controls",
+    "foundations.camera_and_shift_lock",
+    "techniques.tap_walking"
   ],
   "tags": [
     "controller",

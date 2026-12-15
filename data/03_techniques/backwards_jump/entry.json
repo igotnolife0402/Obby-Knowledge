@@ -10,6 +10,7 @@
   "summary": "Jumping while holding S so the camera faces where you came from, used when you need to watch something behind you.",
   "sections": {
     "recognize": "Jumps out of tight corners, or setups where a wall or ceiling blocks the camera when facing forward.",
+    "ai_perception": "Seen from behind, a backwards jump looks like the character facing the camera (with shift lock) or turning around (without) while moving away from the camera's forward direction. With shift lock the body does not turn; without it the character rotates to face the movement. What can fool it: a sideways jump under shift lock also keeps the body facing the camera, so check the direction of travel.",
     "how_it_works": "Holding S moves you backward at full WalkSpeed, so the jump distance is unchanged. With shift lock the body keeps facing the camera; without it the character turns around toward the movement direction.",
     "when_to_use": "When facing forward gives a bad camera angle, or on some wrap and headhitter setups. Normally a forward jump is easier because you see the landing.",
     "inputs": {
@@ -17,17 +18,63 @@
       "mobile": "Shift lock button, pull the stick back, jump.",
       "controller": "Pull the left stick back and jump; the character turns unless the game has shift lock."
     },
+    "timing": "Same as a forward jump: press Space as the feet reach the edge while holding S. The 0.54 s flat jump still applies.",
+    "camera": "Use shift lock so the body keeps facing the camera; keep the landing or the thing you want to watch visible, and look down slightly to see the edge.",
     "failures": [
       "Not seeing the landing -> glance with the camera before jumping or zoom out"
+    ],
+    "r6_vs_r15": "No documented difference. The R6 body is about 2 studs wide and 1 stud deep, so which side faces an edge changes the overhang; R15 body widths vary with scale.",
+    "reliability": "Works in any game that allows jumping with normal movement; shift lock is needed to keep facing the camera. Not cheating, but rarely better than a forward jump."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Backwards speed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "walking backwards uses the same WalkSpeed"
+      }
     ]
   },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel"
+  ],
   "difficulty": 3,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "techniques.side_jump",
     "foundations.camera_and_shift_lock"
+  ],
+  "requires": [
+    "foundations.camera_and_shift_lock",
+    "foundations.character_facing"
+  ],
+  "counters": [
+    "obstacles.wraparound",
+    "obstacles.headhitter"
   ],
   "tags": [
     "shift lock",

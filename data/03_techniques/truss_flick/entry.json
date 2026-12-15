@@ -8,6 +8,7 @@
   ],
   "summary": "A truss trick where you turn the camera about 90 degrees and toggle shift lock while jumping to launch sideways off a truss.",
   "sections": {
+    "ai_perception": "Character is in the Climbing pose on a TrussPart (a lattice of thin bars, usually grey or metal-looking) with the camera turned about 90 degrees from the truss. In the frame where shift lock turns on, the character snaps to face the camera and leaves the truss sideways, so the next frames show a sideways arc rather than a push straight back. Easy to confuse with a truss jump (pushes straight away from the truss) and a ladder flick (no 90 degree camera pre-turn).",
     "how_it_works": "While climbing a truss, turn the camera about 90 degrees (left if you want to go right, right if you want to go left). Then turn on shift lock and press jump at the same time. The character snaps to face the camera while still in the climbing state and is launched off to the side. A truss can also be flicked like a ladder while truss gliding.",
     "when_to_use": "Used to reach platforms beside a truss that a normal truss jump cannot reach.",
     "inputs": {
@@ -15,8 +16,34 @@
       "mobile": "Hard or impossible without a shift lock toggle.",
       "controller": "Hard or impossible without a shift lock toggle."
     },
+    "camera": "Before the launch, turn the camera about 90 degrees, away from the way you want to go (left to go right, right to go left); shift lock is off until the launch moment.",
+    "failures": [
+      "Launch goes the wrong way -> turn the camera away from the target, not toward it",
+      "Results differ between games -> the angle and order of inputs may need adjusting per game",
+      "Shift lock toggle and jump not simultaneous -> press them at the same moment"
+    ],
+    "r6_vs_r15": "Results depend on rig and physics updates; the exact difference is not documented here.",
     "reliability": "Results depend on the game, rig and physics updates. Community descriptions vary; the angle and order of inputs may need adjusting per game."
   },
+  "params": {
+    "values": [
+      {
+        "name": "camera pre-turn",
+        "value": 90,
+        "unit": "degrees",
+        "note": "approximate; community description varies"
+      },
+      {
+        "name": "alignment key step",
+        "value": 45,
+        "unit": "degrees",
+        "note": "two taps of comma or period is 90 degrees"
+      }
+    ]
+  },
+  "physics": [
+    "alignment_key_step"
+  ],
   "steps": [
     "Climb the truss with shift lock off",
     "Turn the camera about 90 degrees, away from where you want to go",
@@ -27,11 +54,23 @@
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Community descriptions vary and no external source was verified. Gap: exact timing in seconds; mobile and controller workarounds.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "techniques.ladder_flick",
-    "techniques.truss_glide",
+    "techniques.truss_glide"
+  ],
+  "requires": [
     "techniques.truss_jump",
-    "obstacles.trusses_and_ladders"
+    "techniques.flick",
+    "foundations.trusses_and_ladders",
+    "foundations.camera_and_shift_lock",
+    "foundations.humanoid_states"
+  ],
+  "counters": [
+    "foundations.trusses_and_ladders"
   ],
   "tags": [
     "truss",

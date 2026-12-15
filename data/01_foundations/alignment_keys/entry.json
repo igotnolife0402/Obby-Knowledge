@@ -10,12 +10,26 @@
   ],
   "summary": "Comma and period rotate the camera in exact 45 degree steps, used to line up jumps and wallhops on PC.",
   "sections": {
+    "ai_perception": "Not visible as an object. The only cue is a sudden camera yaw of exactly 45 degrees (or a multiple) between two frames while the character stays in place and the view rotates as one block, unlike the smooth continuous turn of a mouse drag. If the whole scene rotates by an exact step with no position change, an alignment key was pressed.",
     "how_it_works": "On PC the comma (,) and period (.) keys, the keys under < and >, rotate the camera in fixed 45 degree steps. Tower players call them alignment keys. With shift lock on, the character turns with the camera, so tapping them gives an exact, repeatable turn instead of an imprecise mouse flick.",
     "when_to_use": "Lining up perfectly straight on thin beams, setting exact angles for wraparounds, and doing wallhops by tapping one key then the other while holding W.",
     "inputs": {
       "pc": "Comma (,) and period (.) keys. Only available on keyboard."
     }
   },
+  "params": {
+    "values": [
+      {
+        "name": "Camera rotation per press",
+        "value": 45,
+        "unit": "degrees",
+        "note": "Comma and period rotate in opposite directions"
+      }
+    ]
+  },
+  "physics": [
+    "alignment_key_step"
+  ],
   "steps": [
     "Turn on shift lock",
     "Tap , or . to rotate 45 degrees",
@@ -23,6 +37,16 @@
   ],
   "difficulty": 2,
   "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.camera_and_shift_lock",
+    "techniques.wallhop"
+  ],
+  "requires": [
+    "foundations.camera_and_shift_lock"
+  ],
   "tags": [
     "camera",
     "alignment",

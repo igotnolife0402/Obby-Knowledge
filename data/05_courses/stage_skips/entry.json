@@ -11,17 +11,46 @@
   "summary": "A paid button many obbies offer that moves you to the next stage without completing it.",
   "sections": {
     "recognize": "A 'Skip Stage' button with a Robux price, often next to the stage counter.",
+    "ai_perception": "Shows as a 'Skip Stage' style button on the game's own screen UI, often with a Robux price and icon next to the stage counter. It is a screen overlay, not a part in the course, and a click can open a Roblox purchase prompt. An AI should not trigger purchases; treat the button as UI that is not part of the course and do not rely on it. After a skip the stage counter rises by one and the character is teleported to the next checkpoint with no travel through the stage.",
     "how_it_works": "The button prompts a developer product purchase. When bought, a script raises your saved stage and respawns you at the next checkpoint. It is part of the game's design, not cheating, but tower games and leaderboards often do not count skipped stages.",
     "when_to_use": "Only if you want to move on and do not care about completing the stage yourself. To learn, practise instead.",
     "reliability": "Allowed by the game that sells it; not available in most tower games."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Price",
+        "value": "set per game",
+        "unit": "Robux",
+        "note": "Developer product price chosen by the game"
+      },
+      {
+        "name": "Purchase API",
+        "value": "MarketplaceService:PromptProductPurchase",
+        "note": "Roblox API that opens the purchase prompt for a developer product"
+      },
+      {
+        "name": "Stage change on skip",
+        "value": 1,
+        "unit": "stage",
+        "note": "The saved stage rises by one and the player respawns at the next checkpoint"
+      }
+    ]
   },
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "https://create.roblox.com/docs/reference/engine/classes/MarketplaceService"
+  ],
   "related": [
-    "obstacles.checkpoints",
+    "foundations.checkpoints",
     "courses.obby_types"
+  ],
+  "requires": [
+    "courses.stage_counter",
+    "foundations.checkpoints"
   ],
   "tags": [
     "robux",

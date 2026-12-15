@@ -1,0 +1,89 @@
+{
+  "id": "obstacles.tightrope",
+  "category": "obstacles",
+  "name": "Tightrope / thin beam",
+  "aliases": [
+    "thin beam",
+    "beam walk",
+    "tightrope walk",
+    "balance"
+  ],
+  "summary": "Walking along a very thin part without falling off.",
+  "sections": {
+    "recognize": "A very thin beam.",
+    "ai_perception": "A very thin part, narrower than the 2-stud-wide character, with open space or kill bricks on both sides. From behind it can look like a line, and from above it reads as a strip. Between frames the character stays on the line only if it moves exactly straight; a drift left or right shows quickly. Camera angle can hide which side the character is drifting to, so line the camera up with the beam first.",
+    "how_it_works": "Thin beams test straight movement. Because the floor check is under the root part, beams narrower than your body still hold you as long as you stay centered.",
+    "inputs": {
+      "pc": "PC uses W A S D to move, Space to jump, right mouse drag or mouse movement in shift lock to turn, and Shift to toggle shift lock.",
+      "mobile": "Mobile uses the left thumbstick and the jump button; there is no reliable built-in shift lock on most mobile setups, so many obbies add an on-screen shift lock button.",
+      "controller": "Controller uses the left stick to move, A (Xbox) or Cross (PlayStation) to jump, and the right stick to turn the camera; there is no default shift lock on controller."
+    },
+    "camera": "Use shift lock and only press forward so the character stays straight. Line the camera up with the beam first.",
+    "failures": [
+      "The beam turns and you turn while moving -> stop and re-align instead of turning while moving"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "R6 torso width",
+        "value": 2,
+        "unit": "studs",
+        "note": "About 4 with arms"
+      },
+      {
+        "name": "HumanoidRootPart size",
+        "value": "2 x 2 x 1",
+        "unit": "studs",
+        "note": "The floor check comes from under the root, so a beam narrower than the body can still hold the character"
+      },
+      {
+        "name": "Beam width",
+        "value": "set per game",
+        "note": "Part size chosen by the builder"
+      },
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      }
+    ]
+  },
+  "physics": [
+    "character_width_r6",
+    "root_part_size",
+    "walk_speed"
+  ],
+  "steps": [
+    "Line up the camera with the beam",
+    "Enable shift lock",
+    "Press only forward",
+    "Stop and re-align at turns"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.alignment_keys",
+    "foundations.camera_and_shift_lock",
+    "obstacles.precision_jump"
+  ],
+  "requires": [
+    "foundations.alignment_keys",
+    "foundations.camera_and_shift_lock",
+    "foundations.controls"
+  ],
+  "tags": [
+    "beam",
+    "balance",
+    "shift lock"
+  ],
+  "qa": [
+    {
+      "q": "How do I walk on thin beams in Roblox?",
+      "a": "Line your camera up with the beam, turn on shift lock, and press only forward so you walk perfectly straight. At turns, stop, re-align, then continue."
+    }
+  ]
+}

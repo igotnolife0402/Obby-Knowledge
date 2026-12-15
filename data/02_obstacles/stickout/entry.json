@@ -1,0 +1,184 @@
+{
+  "id": "obstacles.stickout",
+  "category": "obstacles",
+  "name": "Stickout",
+  "aliases": [
+    "stick out",
+    "stick-out"
+  ],
+  "summary": "A wraparound where the blocking part sticks out past the edge of the platform by a number of studs, so you must jump further out before curving back.",
+  "sections": {
+    "recognize": "A wall, pillar or ceiling that extends past the end of the platform you stand on, with the landing hidden behind or beneath it. The number of studs it extends is the stickout. A normal wraparound has a stickout of 0: the wall ends at the platform edge.",
+    "ai_perception": "Look for a large upright part (or a ceiling part) whose end is beyond your platform's edge: from above, the part's end clearly passes the platform edge; from behind, the overhang is hidden by perspective, so rotate the camera to look straight down or along the wall. Count the extension in studs against the 5-stud character. The landing is usually hidden. What can fool an AI: perspective makes a stickout look smaller or larger depending on camera height, and a wall that only seems to extend because it is closer to the camera is not a stickout.",
+    "how_it_works": "The part blocking the straight path reaches N studs beyond the platform edge. To reach the landing the character must jump out past the end of that part (N studs further out than a plain wrap, plus body clearance) and then curve back in. In rough terms the path grows by about the stickout going out and about the stickout again coming back, so each extra stud costs path length from the same 0.54 s of flat air time (about 8.7 studs of root travel at 16 studs/s). Because players clear stickouts of 3 to 4 studs and more with default stats, the exact path budget is not simple: body overhang at the edges, air control and the landing height all add reach, and the sources do not document the split. The result is a harder wraparound: the same air steering, but with a much tighter air budget.",
+    "when_to_use": "Treat it as an advanced wraparound. Learn plain wraparounds first (see obstacles.wraparound), then add stickout in small steps.",
+    "timing": "Jump from the very edge, hold forward, and start curving back only once your body has passed the end of the blocking part, as with a wraparound. The longer the stickout, the later and sharper the turn.",
+    "camera": "Rotate the camera to look past the end of the blocking part and zoom out before jumping; the wall pushes the camera in when you stand next to it, as on a wraparound.",
+    "failures": [
+      "Hitting the end of the blocking part with an arm or shoulder -> turn side-on (shift lock or flick) as you pass the end",
+      "Falling short because the path to the end of the stickout is too long -> jump from the very edge and cut corners diagonally",
+      "Curving in too early and clipping the stickout -> wait until the body clears the end, then turn"
+    ],
+    "variants": [
+      {
+        "setup": "Stickout wrap",
+        "description": "A wraparound whose blocking wall sticks out past the platform edge by N studs. N is the stickout; plain wraps have N = 0."
+      },
+      {
+        "setup": "Stickout headhitter",
+        "description": "A headhitter whose top platform (the ceiling) is extended, so it sticks out past the platform you jump from. Listed on the JToH in Scratch wiki, List of Jump Types. See obstacles.headhitter."
+      },
+      {
+        "setup": "Truss stickout",
+        "description": "Players name a truss stickout at the top tiers. The sources used here do not describe its layout; the name suggests a stickout with a truss in it (compare the truss variant of obstacles.wraparound), but this is not confirmed."
+      }
+    ],
+    "reliability": "Stickout and wrap sizes are community labels; they appear in tower obbies at higher difficulties."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Stickout of a plain wraparound",
+        "value": 0,
+        "unit": "studs"
+      },
+      {
+        "name": "Stickout range with listed tiers",
+        "value": "1 to 4 (plus top-tier notation)",
+        "unit": "studs",
+        "note": "See params.tiers; the top-tier 4x notation is unexplained in the sources"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 x 0.54"
+      },
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      }
+    ],
+    "tiers": {
+      "measure": "stickout",
+      "unit": "studs",
+      "note": "Source 1 (Difficulty Chart Obby Community wiki) gives the values below, several marked uncertain there. Source 2 (JToH wiki forum): 3 Intense, 3.5 Insane-Extreme, 4 Terrifying-Catastrophic. The 4x1.5 style notation at the top tiers is not explained by either source.",
+      "levels": [
+        {
+          "tier": "Medium",
+          "value": "1"
+        },
+        {
+          "tier": "Hard",
+          "value": "1.5 (uncertain)"
+        },
+        {
+          "tier": "Difficult",
+          "value": "2"
+        },
+        {
+          "tier": "Challenging",
+          "value": "2.5 (uncertain)"
+        },
+        {
+          "tier": "Intense",
+          "value": "3"
+        },
+        {
+          "tier": "Remorseless",
+          "value": "3.25 (uncertain)"
+        },
+        {
+          "tier": "Insane",
+          "value": "3.5 (uncertain)"
+        },
+        {
+          "tier": "Extreme",
+          "value": "3.75 (uncertain)"
+        },
+        {
+          "tier": "Terrifying",
+          "value": "4"
+        },
+        {
+          "tier": "Catastrophic",
+          "value": "4x1.5 to 4x2"
+        },
+        {
+          "tier": "Horrific",
+          "value": "4x2.25 to 4x3"
+        }
+      ]
+    }
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel",
+    "gravity",
+    "jump_height",
+    "character_width_r6"
+  ],
+  "steps": [
+    "Walk to the edge of the platform beside the stickout",
+    "Rotate the camera to see past its end and zoom out",
+    "Face past the end of the blocking part, hold forward and jump from the very edge",
+    "Once your body has cleared the end, curve back toward the landing, turning side-on",
+    "Straighten out and land"
+  ],
+  "difficulty": 7,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "Tier values are community estimates from two sources: the Difficulty Chart Obby Community wiki (values above, uncertain ones marked as the wiki marks them) and a JToH wiki forum post, which gives 3 Intense, 3.5 Insane-Extreme and 4 Terrifying-Catastrophic. The wiki's top-tier notation such as 4x1.5 to 4x2 and 4x2.25 to 4x3 is not explained by either source; do not guess its meaning. Players name the stickout of a wrap by its stud size, and no source documents exactly where the stickout is measured from.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties",
+    "https://jtoh.fandom.com/f/p/4400000000000197212",
+    "https://jtoh-in-scratch.fandom.com/wiki/List_of_Jump_Types"
+  ],
+  "related": [
+    "obstacles.wraparound",
+    "obstacles.headhitter",
+    "obstacles.long_jump",
+    "foundations.camera_and_shift_lock"
+  ],
+  "requires": [
+    "obstacles.wraparound",
+    "obstacles.long_jump",
+    "foundations.hitbox",
+    "techniques.flick",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "stickout",
+    "stick out",
+    "wraparound",
+    "wrap",
+    "overhang",
+    "tower obby",
+    "tier",
+    "air control",
+    "headhitter",
+    "shift lock"
+  ],
+  "qa": [
+    {
+      "q": "What is a stickout in an obby?",
+      "a": "A wraparound where the blocking wall or part sticks out past the platform edge by some number of studs, so you have to jump further out before curving back. A normal wrap has 0 stickout."
+    },
+    {
+      "q": "How big is a stickout for each difficulty?",
+      "a": "Roughly 1 stud is Medium, 2 Difficult, 3 Intense and 4 Terrifying, with larger stickouts above that. These are community estimates and the sources disagree by about a tier."
+    },
+    {
+      "q": "What is a stickout headhitter?",
+      "a": "A headhitter whose top platform is extended past the edge of the platform you jump from, so the low ceiling also limits the way out."
+    },
+    {
+      "q": "How do I do a stickout wrap?",
+      "a": "Jump from the very edge, hold forward past the end of the blocking part, turn side-on so your arm does not catch it, and curve back to the landing once you have cleared it."
+    }
+  ]
+}

@@ -11,6 +11,7 @@
   "summary": "Network lag makes what you see differ from the server, causing deaths or teleports back.",
   "sections": {
     "recognize": "You see a platform in one place but fall through it, or die to a kill brick that looked far away. Rubber-banding: the server corrects your position and you snap back.",
+    "ai_perception": "From frames: the character is shown in one place and then snaps back a short distance (rubber-banding), or falls through a platform that looked under its feet, or dies next to a kill brick that looked far away. Other players or moving parts may appear to stutter or jump between frames. A high ping value or a network warning in the corner of the screen can support the reading. A lag switch looks similar but is deliberate.",
     "how_it_works": "Your character's movement is simulated on your device and sent to the server, but moving obstacles and kill bricks may be controlled by the server. With high ping you might see a platform in one place while the server has it elsewhere, so you fall through or die to a kill brick that looked far away. Rubber-banding is when the server corrects your position.",
     "reliability": "Happens in most games with high ping; not a technique and not cheating. Builders reduce it by animating moving obstacles on the client, or making them predictable."
   },
@@ -18,10 +19,19 @@
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Counters left empty: lag deaths get past nothing.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "glitches.lag_switch",
-    "glitches.frame_rate_effects"
+    "glitches.frame_rate_effects",
+    "foundations.kill_bricks"
   ],
+  "requires": [
+    "foundations.moving_platform"
+  ],
+  "counters": [],
   "tags": [
     "lag",
     "network",

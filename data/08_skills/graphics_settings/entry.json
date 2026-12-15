@@ -10,6 +10,7 @@
   ],
   "summary": "Choosing graphics quality and frame rate settings that keep the game smooth and the course readable.",
   "sections": {
+    "ai_perception": "Frame rate and quality change what the AI sees: low frame rate gives fewer frames per second of video, so fast events such as a death or a moving part cross several game frames between samples. Lower graphics quality simplifies materials, shadows and view distance, which can make a material look different (ice, glass and neon are easier to confuse) and fog or draw distance can hide far parts. Capture at a steady high frame rate and a quality high enough to see colours and materials.",
     "how_it_works": "Lower graphics quality raises frame rate on weak devices, which makes camera turns and timing smoother. Roblox's menu has a Maximum Frame Rate option on supported devices; higher frame rates lower input delay. Physics runs at 240 Hz regardless, but frame rate still changes how some tricks behave. Higher quality shows more in fog and long view distances.",
     "when_to_use": "Lower graphics if the game stutters. Raise it on dark or foggy stages if your device can keep a steady frame rate.",
     "failures": [
@@ -17,14 +18,54 @@
       "Cannot see far parts in fog -> raise graphics quality"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Physics rate",
+        "value": 240,
+        "unit": "Hz",
+        "note": "Independent of frame rate"
+      },
+      {
+        "name": "Common default frame rate",
+        "value": 60,
+        "unit": "fps",
+        "note": "Roblox lets players raise the cap on supported devices"
+      },
+      {
+        "name": "Distance per frame at 60 fps",
+        "value": 0.27,
+        "unit": "studs",
+        "note": "At WalkSpeed 16; shrinks as frame rate rises"
+      },
+      {
+        "name": "Graphics quality level",
+        "value": "set per player",
+        "note": "Chosen in the Roblox settings menu or left on automatic"
+      }
+    ]
+  },
+  "physics": [
+    "physics_rate",
+    "travel_per_frame_60fps",
+    "walk_speed"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
   "notes": "The Maximum Frame Rate option is not shown on every device or client version.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "glitches.frame_rate_effects",
-    "skills.camera_sensitivity"
+    "skills.camera_sensitivity",
+    "foundations.dark_sections"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.dark_sections"
   ],
   "tags": [
     "settings",

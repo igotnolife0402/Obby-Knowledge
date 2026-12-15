@@ -1,0 +1,168 @@
+{
+  "_about": "Default Roblox physics numbers. Entries list the keys they depend on in their 'physics' field; scripts/build.py checks the keys and adds the values to each entry's training text. Every value must match docs/roblox_foundations.txt.",
+  "stud": {
+    "value": 1,
+    "unit": "stud",
+    "description": "Roblox unit of length",
+    "real_life": "0.28 m (official avatar scale; the old 1 stud = 5 cm figure is outdated)",
+    "source": "docs/roblox_foundations.txt §1"
+  },
+  "walk_speed": {
+    "value": 16,
+    "unit": "studs/s",
+    "description": "Humanoid.WalkSpeed default",
+    "real_life": "about 4.5 m/s, about 10 mph",
+    "source": "docs/roblox_foundations.txt §2"
+  },
+  "gravity": {
+    "value": 196.2,
+    "unit": "studs/s²",
+    "description": "Workspace.Gravity default",
+    "real_life": "about 54.9 m/s², about 5.6 × Earth",
+    "source": "docs/roblox_foundations.txt §3"
+  },
+  "jump_height": {
+    "value": 7.2,
+    "unit": "studs",
+    "description": "Humanoid.JumpHeight default (UseJumpPower false)",
+    "real_life": "about 2.0 m",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "jump_power": {
+    "value": 50,
+    "unit": "studs/s",
+    "description": "Humanoid.JumpPower default (UseJumpPower true); close to JumpHeight 7.2 in the engine but not exactly equal",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "jump_launch_speed": {
+    "value": 53.2,
+    "unit": "studs/s",
+    "description": "Estimated upward launch speed of a default jump, sqrt(2 × 196.2 × 7.2)",
+    "note": "Approximation; measure in-game when precision matters",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "time_to_peak": {
+    "value": 0.27,
+    "unit": "s",
+    "description": "Time from takeoff to the top of a default jump",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "air_time_flat": {
+    "value": 0.54,
+    "unit": "s",
+    "description": "Total air time of a default jump that lands at takeoff height",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "flat_jump_travel": {
+    "value": 8.7,
+    "unit": "studs",
+    "description": "Horizontal distance the character's root travels during a flat default jump (16 × 0.54)",
+    "real_life": "about 2.4 m",
+    "note": "This is root travel, not the longest gap players clear: body overhang at takeoff and landing, and catching a climbable landing below its top, let skilled players clear about 10 to 13 studs (see obstacles.long_jump)",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "max_rise": {
+    "value": 7,
+    "unit": "studs",
+    "description": "Highest platform top a default jump can land on, almost straight up",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "drop_10_air_time": {
+    "value": 0.67,
+    "unit": "s",
+    "description": "Air time when landing 10 studs lower than takeoff (example from the foundations file)",
+    "note": "Gives about 10.7 studs of travel at 16 studs/s",
+    "source": "docs/roblox_foundations.txt §4"
+  },
+  "character_height_r6": {
+    "value": 5,
+    "unit": "studs",
+    "description": "R6 character height (head 1, torso 2, legs 2)",
+    "real_life": "about 1.4 m",
+    "source": "docs/roblox_foundations.txt §1"
+  },
+  "character_width_r6": {
+    "value": 2,
+    "unit": "studs",
+    "description": "R6 torso width (about 4 with arms); 1 stud deep",
+    "source": "docs/roblox_foundations.txt §1"
+  },
+  "root_part_size": {
+    "value": "2 × 2 × 1",
+    "unit": "studs",
+    "description": "HumanoidRootPart size",
+    "source": "docs/roblox_foundations.txt §5"
+  },
+  "default_part_size": {
+    "value": "4 × 1 × 2",
+    "unit": "studs",
+    "description": "Size of a new Part",
+    "source": "docs/roblox_foundations.txt §1"
+  },
+  "spawn_location_size": {
+    "value": "12 × 1 × 12",
+    "unit": "studs",
+    "description": "Size of a new SpawnLocation",
+    "source": "docs/roblox_foundations.txt §1"
+  },
+  "max_slope_angle": {
+    "value": 89,
+    "unit": "degrees",
+    "description": "Humanoid.MaxSlopeAngle default",
+    "source": "docs/roblox_foundations.txt §2"
+  },
+  "health": {
+    "value": 100,
+    "unit": "hp",
+    "description": "Humanoid.Health and MaxHealth default",
+    "source": "docs/roblox_foundations.txt §5"
+  },
+  "respawn_time": {
+    "value": 5,
+    "unit": "s",
+    "description": "Players.RespawnTime default; obbies often lower it to 0 to 2 s",
+    "source": "docs/roblox_foundations.txt §5"
+  },
+  "fallen_parts_destroy_height": {
+    "value": -500,
+    "unit": "studs",
+    "description": "Workspace.FallenPartsDestroyHeight; falling below it kills the character",
+    "source": "docs/roblox_foundations.txt §3"
+  },
+  "friction_plastic": {
+    "value": 0.3,
+    "unit": "coefficient",
+    "description": "Friction of Plastic; most materials are about 0.3 to 0.5",
+    "source": "docs/roblox_foundations.txt §6"
+  },
+  "friction_ice": {
+    "value": 0.02,
+    "unit": "coefficient",
+    "description": "Approximate friction of Ice; characters slide and keep momentum",
+    "source": "docs/roblox_foundations.txt §6"
+  },
+  "camera_zoom_range": {
+    "value": "0.5 to 400",
+    "unit": "studs",
+    "description": "Default camera zoom range (CameraMinZoomDistance to CameraMaxZoomDistance)",
+    "source": "docs/roblox_foundations.txt §10"
+  },
+  "alignment_key_step": {
+    "value": 45,
+    "unit": "degrees",
+    "description": "Camera rotation per press of comma or period",
+    "source": "docs/roblox_foundations.txt §9"
+  },
+  "physics_rate": {
+    "value": 240,
+    "unit": "Hz",
+    "description": "Physics simulation rate, independent of frame rate",
+    "source": "docs/roblox_foundations.txt §11"
+  },
+  "travel_per_frame_60fps": {
+    "value": 0.27,
+    "unit": "studs",
+    "description": "Distance walked per frame at 60 fps and WalkSpeed 16",
+    "source": "docs/roblox_foundations.txt §2"
+  }
+}

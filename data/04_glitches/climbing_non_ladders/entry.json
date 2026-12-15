@@ -10,6 +10,7 @@
   "summary": "Climbing walls or stacked parts that are not meant to be ladders because they pass the climb check.",
   "sections": {
     "recognize": "Stacked parts with small spaces, fences, or meshes with the right shape.",
+    "ai_perception": "Stacked parts with small gaps, fences or meshes with a rung-like shape, often a wall that is not drawn as a ladder. The tell is the character switching to the Climbing pose (arms up, body against the wall) and moving up it. A solid single-part wall will not do this.",
     "how_it_works": "The Humanoid enters the climbing state when it detects climbable geometry in front of it with gaps similar to ladder rungs. Stacked parts with small spaces, fences, or meshes with the right shape can pass this check, letting players climb them.",
     "reliability": "A common unintended skip in user-made obbies; works in most games and is not considered cheating. Builders prevent it by making walls solid single parts."
   },
@@ -17,8 +18,19 @@
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Counters obstacles.jump_up is an inference: climbing a wall gets past a platform that is too high for one jump. Not stated in the original entry.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
-    "obstacles.trusses_and_ladders"
+    "techniques.truss_jump"
+  ],
+  "requires": [
+    "foundations.trusses_and_ladders",
+    "foundations.humanoid_states"
+  ],
+  "counters": [
+    "obstacles.jump_up"
   ],
   "tags": [
     "climb",

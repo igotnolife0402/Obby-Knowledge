@@ -9,6 +9,7 @@
   ],
   "summary": "The Roblox setting that controls how far the camera turns per mouse move or stick push, which affects flicks and precise lineups.",
   "sections": {
+    "ai_perception": "Sensitivity cannot be seen directly, but the camera yaw change per input shows it: compare how far the view turns between frames for a known mouse move or stick push. Alignment keys are easy to spot because the view snaps by exactly 45 degrees in one step, where mouse turns are smooth. Too high a sensitivity shows as the view overshooting the target between frames.",
     "how_it_works": "Camera Sensitivity in the Roblox settings menu scales camera rotation. Low sensitivity makes small adjustments easier; high sensitivity makes fast flicks easier. Alignment keys (comma and period) turn a fixed 45° regardless of sensitivity, which many players use for consistent flicks and wraps.",
     "when_to_use": "Pick one sensitivity and keep it so your flicks stay consistent. Lower it if lining up feels shaky; raise it if flicks feel too slow.",
     "failures": [
@@ -16,14 +17,47 @@
       "Changing sensitivity often -> keep one setting so muscle memory builds"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Alignment key step",
+        "value": 45,
+        "unit": "degrees",
+        "note": "Per press of comma or period"
+      },
+      {
+        "name": "Camera Sensitivity setting",
+        "value": "set per player",
+        "note": "A Roblox settings slider; this dataset has no verified default value"
+      },
+      {
+        "name": "Camera zoom range",
+        "value": "0.5 to 400",
+        "unit": "studs",
+        "note": "Default CameraMinZoomDistance to CameraMaxZoomDistance"
+      }
+    ]
+  },
+  "physics": [
+    "alignment_key_step",
+    "camera_zoom_range"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.alignment_keys",
     "techniques.flick",
     "foundations.camera_and_shift_lock"
+  ],
+  "requires": [
+    "foundations.controls",
+    "foundations.camera_and_shift_lock",
+    "foundations.alignment_keys"
   ],
   "tags": [
     "settings",

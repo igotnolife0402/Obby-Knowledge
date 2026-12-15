@@ -1,0 +1,80 @@
+{
+  "id": "foundations.rising_lava",
+  "category": "foundations",
+  "name": "Rising lava",
+  "aliases": [
+    "rising water",
+    "flood",
+    "lava rise",
+    "rising kill floor"
+  ],
+  "summary": "A kill floor that slowly rises, so you must climb faster than it.",
+  "sections": {
+    "recognize": "A bright red/orange or green kill surface below you that moves up over time, often in tower or survival obbies. It is a special part (a moving kill floor), not a normal platform.",
+    "ai_perception": "A large red, orange or green surface below the character, often with waves or glow, whose height is higher in later frames while the platforms stay. Measure its rise per second against a fixed platform; the rate is constant. The character dying in frames after touching it. Easily fooled by a static kill floor (it does not rise) and by blue or purple 'water' that is actually solid.",
+    "how_it_works": "A script tweens a large kill part upward at a set speed, sometimes resetting when it reaches the top or when a round ends. Touching it kills you like any kill brick. Its speed is fixed, so time spent lining up costs height.",
+    "when_to_use": "Pick the fastest reliable route, not the hardest one. Do not stop on low platforms; climb first, line up later when you are well above it.",
+    "failures": [
+      "Being caught on a long line-up -> move to a higher safe platform before lining up",
+      "Taking a risky skip and falling into it -> use the safe route while it is close"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Rise speed",
+        "value": "set per game",
+        "unit": "studs/s",
+        "note": "Set by the script or tween; fixed during a round"
+      },
+      {
+        "name": "Starting height",
+        "value": "set per game",
+        "unit": "studs"
+      },
+      {
+        "name": "Reset",
+        "value": "set per game",
+        "note": "Resets at the top or when a round ends"
+      },
+      {
+        "name": "Kill rule",
+        "value": "Touch = health 0",
+        "note": "Acts like a kill brick"
+      }
+    ]
+  },
+  "physics": [
+    "jump_height",
+    "walk_speed",
+    "health"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/TweenService"
+  ],
+  "related": [
+    "foundations.kill_bricks",
+    "courses.tower_obbies"
+  ],
+  "requires": [
+    "foundations.kill_bricks",
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "lava",
+    "timer",
+    "kill floor",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do you survive rising lava in Roblox?",
+      "a": "Keep climbing with safe, fast jumps and only stop to line up hard jumps when you are well above the lava."
+    }
+  ]
+}

@@ -11,21 +11,71 @@
   "summary": "Missing a jump with nothing below means falling until Roblox destroys the character at the FallenPartsDestroyHeight (default -500).",
   "sections": {
     "recognize": "Courses built high in the sky with empty space or a skybox below; sometimes a baseplate or kill floor sits far below.",
-    "how_it_works": "Default gravity accelerates you 196.2 studs/s every second with no drag. Workspace.FallenPartsDestroyHeight (default -500) destroys any part, including your character, that falls below it, which kills you and starts a respawn. How long this takes depends on how high the course is: from 500 studs above it, about 3.2 s. Many obbies add a kill floor so you die sooner. Falling does no damage by itself.",
+    "ai_perception": "Spot a void by absence: no ground under the course and sky or fog below the camera. Falling shows as the character accelerating downward (about 6 studs in the first 0.25 s, 24.5 studs after 0.5 s, 98 studs after 1 s). A fall that does not end in death means the game has a safe floor or teleport. What can fool it: a kill floor or baseplate far below is hidden by distance and fog.",
+    "how_it_works": "Default gravity accelerates you 196.2 studs/s every second with no drag. Workspace.FallenPartsDestroyHeight (default -500) destroys any part, including your character, that falls below it, which kills you and starts a respawn. How long this takes depends on how high the course is: from 500 studs above it, about 2.3 s (98.1 x t² = 500; a 1000 stud fall takes about 3.2 s). Many obbies add a kill floor so you die sooner. Falling does no damage by itself.",
     "when_to_use": "If you have clearly missed a jump with nothing below, reset at once instead of waiting for the void.",
     "failures": [
       "Waiting several seconds to die after every miss -> reset as soon as the jump is lost"
     ],
     "game_changes": "Some games put a safe floor below that returns you to the stage start, or teleport you back instead of killing."
   },
+  "params": {
+    "values": [
+      {
+        "name": "FallenPartsDestroyHeight default",
+        "value": -500,
+        "unit": "studs"
+      },
+      {
+        "name": "Default Gravity",
+        "value": 196.2,
+        "unit": "studs/s^2"
+      },
+      {
+        "name": "Distance fallen in 0.5 s",
+        "value": 24.5,
+        "unit": "studs",
+        "note": "98.1 x t²"
+      },
+      {
+        "name": "Distance fallen in 1 s",
+        "value": 98.1,
+        "unit": "studs"
+      },
+      {
+        "name": "Fall time for 500 studs",
+        "value": 2.26,
+        "unit": "s",
+        "note": "sqrt(500 / 98.1)"
+      },
+      {
+        "name": "Fall damage",
+        "value": "none by default",
+        "note": "Only games that script it"
+      }
+    ]
+  },
+  "physics": [
+    "fallen_parts_destroy_height",
+    "gravity",
+    "respawn_time"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Corrected: the fall time from 500 studs above the destroy height was given as about 3.2 s; it is about 2.3 s (3.2 s is for 1000 studs).",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Workspace"
+  ],
   "related": [
     "foundations.resetting",
     "foundations.movement_physics",
-    "obstacles.kill_bricks"
+    "foundations.kill_bricks"
+  ],
+  "requires": [
+    "foundations.movement_physics"
   ],
   "tags": [
     "void",

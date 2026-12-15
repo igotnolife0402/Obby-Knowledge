@@ -1,0 +1,83 @@
+{
+  "id": "foundations.trusses_and_ladders",
+  "category": "foundations",
+  "name": "Trusses and ladders",
+  "aliases": [
+    "truss",
+    "trusspart",
+    "ladder",
+    "climbing"
+  ],
+  "summary": "Trusses and ladders let characters climb vertically by walking into them.",
+  "sections": {
+    "recognize": "A TrussPart is a built-in climbable lattice part. Ladders are usually made of rungs (thin parts stacked with small gaps) that the climbing check also detects.",
+    "ai_perception": "A TrussPart looks like a metal-style lattice (a thin square frame with a cross brace pattern) about 2 studs wide, in a vertical or tilted column; ladders look like two rails with thin rungs, or stacked thin bars with gaps. The reliable cue is the character's pose: when climbing it changes to a climbing animation, stays against the part and moves up with forward held. Thin repeated bars can be climbable even when they look like a decorative fence.",
+    "how_it_works": "Walking into a truss makes the Humanoid enter the climbing state and move up. While climbing you can jump off, which pushes you away from the truss. Climbing detection checks for parts in front of the character. Climbing speed depends on WalkSpeed, but the exact ratio is not documented; treat it as slower than walking.",
+    "when_to_use": "Trusses are used for climbs, for jumping between trusses, and for advanced tricks like truss flicks and ladder flicks that turn the climb into a boost. Climb straight up with forward held; jump off to leave.",
+    "failures": [
+      "Some walls with the right spacing can be climbed unintentionally, which is the basis of some climbing glitches -> know the check looks for parts in front of the character"
+    ],
+    "game_changes": "Raised WalkSpeed makes climbing faster. Some games disable climbing (Humanoid state off) or set a part's CanCollide so it cannot be climbed."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Humanoid state",
+        "value": "Climbing",
+        "note": "Entered by walking into a TrussPart or ladder rungs"
+      },
+      {
+        "name": "TrussPart width",
+        "value": 2,
+        "unit": "studs",
+        "note": "Truss parts are 2 studs on the two non-length sides; length is set by the builder (I believe from the Roblox docs; verify in Studio if exact size matters)"
+      },
+      {
+        "name": "Climb speed ratio",
+        "value": "not documented",
+        "note": "Depends on WalkSpeed; slower than walking"
+      },
+      {
+        "name": "Rung gap for ladders",
+        "value": "set per game",
+        "unit": "studs",
+        "note": "Small gaps; the exact limit is not documented here"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "character_height_r6"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/TrussPart"
+  ],
+  "related": [
+    "techniques.truss_jump",
+    "techniques.ladder_flick",
+    "techniques.truss_flick",
+    "techniques.truss_glide",
+    "glitches.climbing_non_ladders"
+  ],
+  "requires": [
+    "foundations.humanoid_states",
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "truss",
+    "ladder",
+    "climbing",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do you climb a truss in Roblox?",
+      "a": "Walk straight into it. The character starts climbing automatically. Hold forward to go up and press jump to jump off."
+    },
+    {
+      "q": "Why can I climb some walls that are not ladders?",
+      "a": "Climbing is detected by checking for parts in front of the character with gaps like ladder rungs. Some walls or stacked parts happen to match that, so they can be climbed by accident."
+    }
+  ]
+}

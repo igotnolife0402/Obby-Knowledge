@@ -1,0 +1,106 @@
+{
+  "id": "foundations.kill_bricks",
+  "category": "foundations",
+  "name": "Kill bricks",
+  "aliases": [
+    "killbricks",
+    "lava",
+    "neon",
+    "kill parts",
+    "hazards",
+    "red parts"
+  ],
+  "summary": "Kill bricks are parts that kill your character instantly when touched.",
+  "sections": {
+    "recognize": "Usually colored bright red or orange, often with the Neon material, and look like lava.",
+    "ai_perception": "Look for bright red or orange parts, often Neon (a glow with no shadow texture), lava-like animated textures, or glowing strips under platforms and around edges. Treat any saturated red or orange part as lethal until proven otherwise. A character touching one dies in the next frames: the body breaks apart and fades, then reappears at the checkpoint. Easily fooled by: decorative red parts that are harmless; invisible kill bricks (nothing visible, death anyway); kill bricks hidden under camera or fog; a kill brick coloured like a safe surface. Treat the 5 stud character as about 1 stud wider than the hitbox you see (arms).",
+    "how_it_works": "Kill bricks are the most common obby hazard. Touching one sets the character's health to 0 through a Touched event script on the part (Humanoid.Health = 0). The Touched event fires on any body part. Some games use damage bricks that take only part of your health instead. A SpawnLocation's ForceField does not stop this kind of script, because it sets health directly.",
+    "when_to_use": "Leave a margin of about 1 stud around any kill brick, including arms and head.",
+    "failures": [
+      "Clipping a kill brick with a hand or the edge of your hitbox still kills you -> the Touched event fires on any body part, so keep your whole body clear"
+    ],
+    "variants": [
+      {
+        "setup": "Moving kill bricks",
+        "description": "Kill bricks that slide or rise on a path; see foundations.moving_platform for how moving parts behave."
+      },
+      {
+        "setup": "Spinning kill bars (spinners)",
+        "description": "Kill bars that rotate; see foundations.spinner."
+      },
+      {
+        "setup": "Disappearing kill bricks",
+        "description": "Kill bricks that disappear (Transparency and CanCollide change, or they are removed) on a timer or after being touched. A disappearing safe platform is a different special part: foundations.disappearing_platform."
+      },
+      {
+        "setup": "Timed kill bricks",
+        "description": "Kill bricks that only appear or are only dangerous on a timer."
+      },
+      {
+        "setup": "Invisible kill bricks",
+        "description": "Invisible kill bricks (Transparency 1) in troll obbies; see foundations.fake_and_invisible_parts."
+      }
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Humanoid.Health set on touch",
+        "value": 0,
+        "unit": "hp",
+        "note": "Instant kill; damage bricks take a smaller amount"
+      },
+      {
+        "name": "Default Health / MaxHealth",
+        "value": 100,
+        "unit": "hp"
+      },
+      {
+        "name": "Colour",
+        "value": "set per game",
+        "note": "Usually red or orange; also Neon material, but no engine default"
+      },
+      {
+        "name": "Safety margin",
+        "value": 1,
+        "unit": "stud",
+        "note": "Recommended gap around a kill brick (arms and head count)"
+      }
+    ]
+  },
+  "physics": [
+    "health",
+    "respawn_time",
+    "fallen_parts_destroy_height",
+    "character_width_r6"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.hitbox",
+    "foundations.checkpoints",
+    "foundations.spinner",
+    "foundations.fake_and_invisible_parts"
+  ],
+  "requires": [
+    "foundations.hitbox",
+    "foundations.humanoid_states"
+  ],
+  "tags": [
+    "hazard",
+    "kill brick",
+    "lava",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "What is a kill brick?",
+      "a": "A kill brick is a part, usually red or neon like lava, that kills your character as soon as any part of your body touches it."
+    },
+    {
+      "q": "Why did I die when I barely touched the lava?",
+      "a": "Kill bricks use a touch event that fires when any body part, even a hand or the edge of your hitbox, touches them. There is no safe partial touch."
+    }
+  ]
+}

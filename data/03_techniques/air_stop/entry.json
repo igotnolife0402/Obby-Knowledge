@@ -11,6 +11,7 @@
   "summary": "Letting go of movement (or tapping backward) in mid-air so you drop straight onto a small part instead of flying past it.",
   "sections": {
     "recognize": "Small landings, landings with a kill brick or edge right behind them, and drops onto a part directly below.",
+    "ai_perception": "Compare successive frames in the air: the character's horizontal position stops changing while it keeps falling, so its path turns from a forward arc into a vertical drop. Check the character's position over the landing part, from above if possible; from behind, depth is hard to judge. What can fool it: lag or low frame rate delays the stop on screen.",
     "how_it_works": "With no momentum in the air, releasing all movement stops horizontal motion almost instantly and the character falls straight down. Tapping the opposite direction also works and is used when the game adds slight momentum.",
     "when_to_use": "Whenever your jump will carry you past a small landing. Not for long gaps: stopping early means falling short.",
     "inputs": {
@@ -19,19 +20,63 @@
       "controller": "Release the left stick above the landing."
     },
     "timing": "Release when the centre of your character is above the landing; on downward jumps you have more time.",
+    "camera": "Look down from above or the side so the landing part and the character's centre are both visible; a low camera angle hides how far past the part you are.",
     "failures": [
       "Stopping too early and falling short -> release only when over the part",
       "Still sliding off on landing -> the floor may be ice; tap backward as you land"
+    ],
+    "r6_vs_r15": "No known difference for the stop itself (it is an input effect). The landing is judged by the root and body, about 2 studs wide on R6; R15 body width varies with its scale.",
+    "reliability": "Works in most games because it only depends on the default instant stop and full air control. Games with scripted momentum, ice below, or reduced air control break it. Not considered cheating."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Horizontal stop time after release",
+        "value": "almost instant",
+        "note": "Default controller; not given as a number in the foundations file"
+      }
     ]
   },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.air_control",
-    "techniques.precision_jump",
-    "techniques.jump_down"
+    "obstacles.precision_jump",
+    "obstacles.jump_down"
+  ],
+  "requires": [
+    "foundations.air_control",
+    "foundations.acceleration_and_stopping"
+  ],
+  "counters": [
+    "obstacles.precision_jump",
+    "obstacles.jump_down"
   ],
   "tags": [
     "air control",

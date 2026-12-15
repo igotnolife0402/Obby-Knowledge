@@ -11,6 +11,7 @@
   ],
   "summary": "Resetting kills your character and sends you back to your last checkpoint, which is the fastest way to retry a stage.",
   "sections": {
+    "ai_perception": "Reset is a UI action, not a world object: the Roblox menu (Esc on PC, the Roblox logo at the top left on mobile) shows Reset Character. After it the character breaks apart or disappears, the camera waits for about RespawnTime seconds (5 s by default), then the character reappears at the last checkpoint. A greyed-out Reset means the game disabled it.",
     "how_it_works": "The Reset Character option in the Roblox menu sets your Humanoid's health to 0. After Players.RespawnTime (5 s by default; many obbies lower it to near 0) you respawn at your current checkpoint or SpawnLocation. Some games disable reset or give their own reset button. Resetting never loses checkpoint progress unless the game scripts it to.",
     "when_to_use": "When you are stuck, have missed a jump, are low on health, or want to retry a section from its start.",
     "inputs": {
@@ -23,14 +24,45 @@
       "Respawning at an old stage -> the checkpoint was not touched; walk fully onto it next time"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Players.RespawnTime default",
+        "value": 5,
+        "unit": "s",
+        "note": "obbies often lower it to 0 to 2 s"
+      },
+      {
+        "name": "Health after reset",
+        "value": 0,
+        "unit": "hp",
+        "note": "Reset Character sets Humanoid health to 0"
+      },
+      {
+        "name": "Default Health",
+        "value": 100,
+        "unit": "hp"
+      }
+    ]
+  },
+  "physics": [
+    "respawn_time",
+    "health"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
-    "obstacles.checkpoints",
+    "foundations.checkpoints",
     "foundations.void_and_fall_height",
     "foundations.controls"
+  ],
+  "requires": [
+    "foundations.checkpoints"
   ],
   "tags": [
     "reset",

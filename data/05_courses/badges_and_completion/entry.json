@@ -10,19 +10,47 @@
   ],
   "summary": "Most obbies reward finishing with a badge, a winners' room or a title.",
   "sections": {
+    "ai_perception": "A finished obby is usually marked by a distinct final part, a winners' room or area, or a title. On touching the win part Roblox shows a short on-screen badge-awarded notification that lasts a few seconds, so an agent should keep the camera on the screen for a moment after the touch before deciding it is done. Other game text such as 'You win' can appear too. Fakes: a decorative finish-looking platform that is not the real win part, and games where no notification is visible because the badge was already owned.",
     "how_it_works": "At the end, touching a final part awards a badge through BadgeService, unlocks a winners' area or gives a tag. Badges show on your profile and are the usual proof of completion. Tower games record each completed tower in their own badge or completion list.",
     "when_to_use": "Touch the final part fully and wait a moment for the badge notification before leaving.",
     "failures": [
       "No badge after finishing -> touch the win part again; badge services can be slow"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Badge award call",
+        "value": "BadgeService:AwardBadge(userId, badgeId)",
+        "note": "Server-side Roblox API that gives the badge"
+      },
+      {
+        "name": "Badge ID",
+        "value": "set per game",
+        "note": "Each game creates its own badge; the ID is chosen per game"
+      },
+      {
+        "name": "Win part touch",
+        "value": "set per game",
+        "note": "Part placement and any Touched or ProximityPrompt trigger are chosen by the builder"
+      }
+    ]
+  },
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "https://create.roblox.com/docs/reference/engine/classes/BadgeService"
+  ],
   "related": [
     "courses.what_is_an_obby",
-    "courses.tower_obbies"
+    "courses.tower_obbies",
+    "building.ai_readable_design"
+  ],
+  "requires": [
+    "courses.what_is_an_obby",
+    "foundations.checkpoints"
   ],
   "tags": [
     "badge",

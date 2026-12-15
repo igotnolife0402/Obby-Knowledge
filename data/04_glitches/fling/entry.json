@@ -10,6 +10,7 @@
   "summary": "Being launched at high speed because of a physics collision with a moving or spinning part.",
   "sections": {
     "recognize": "Around spinners, moving platforms built with physics, and when two players overlap.",
+    "ai_perception": "Character velocity becomes far larger than 16 studs/s in one or two frames, with no jump or pad, usually right after touching a fast spinning or unanchored part, or overlapping with another character. The body may tumble in the air. It happens near spinners and physics-driven moving platforms.",
     "how_it_works": "Unanchored parts, fast spinning parts and overlapping characters can transfer huge velocity to your character, launching it across the map.",
     "when_to_use": "Players sometimes use it on purpose to skip sections.",
     "reliability": "Works in most games. Deliberately flinging other players with scripts is an exploit, cheating, against the rules and bannable. Builders reduce it by anchoring parts, using CFrame or TweenService for movement, and turning off player collisions with collision groups."
@@ -18,6 +19,19 @@
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Counters left empty: a fling is mostly harm; the original entry says players sometimes use it on purpose to skip sections but names no obstacle.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.spinner",
+    "foundations.moving_platform",
+    "glitches.exploits_vs_glitches"
+  ],
+  "requires": [
+    "foundations.hitbox"
+  ],
+  "counters": [],
   "tags": [
     "fling",
     "physics",

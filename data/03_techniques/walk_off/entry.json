@@ -9,14 +9,61 @@
   ],
   "summary": "Walking off a ledge instead of jumping to drop onto a lower platform.",
   "sections": {
+    "ai_perception": "A platform edge with a lower platform directly below or close under it, or a low ceiling above the edge (see headhitter). Cue to act: the landing is below the character's feet height and the gap seen from the side is short, so a walk off is enough. In frames, the character leaves the edge with no upward motion, then falls straight down with a small forward drift.",
     "how_it_works": "Walking off the edge drops you straight down with only your walking speed carrying you forward. You can also press jump right as you leave the edge; coyote-style timing is not standard in Roblox, so jump must be pressed while still on the edge.",
     "when_to_use": "Use it for platforms directly below you, under low ceilings, or when a jump would overshoot. Sometimes the right move is not to jump.",
-    "timing": "Jump must be pressed while still on the edge; coyote-style timing is not standard in Roblox."
+    "inputs": {
+      "pc": "Hold W (or the movement keys) and walk over the edge without pressing Space.",
+      "mobile": "Push the thumbstick toward the edge without pressing jump.",
+      "controller": "Push the left stick toward the edge without pressing A or Cross."
+    },
+    "timing": "Jump must be pressed while still on the edge; coyote-style timing is not standard in Roblox.",
+    "failures": [
+      "Pressing jump after already leaving the edge does nothing -> there is no default coyote time, so press jump while still on the edge, or do not jump",
+      "Overshooting the landing with a jump -> walk off instead"
+    ],
+    "r6_vs_r15": "Not documented; no rig difference is known.",
+    "reliability": "Always available; some games add coyote time with scripts, which changes the timing. Not cheating."
   },
+  "params": {
+    "values": [
+      {
+        "name": "walk speed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "default"
+      },
+      {
+        "name": "air time, landing 10 studs lower (with jump)",
+        "value": 0.67,
+        "unit": "s",
+        "note": "from the foundations file; a walk off starts without the upward launch so it is shorter"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "gravity",
+    "drop_10_air_time"
+  ],
   "difficulty": 2,
   "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "Gaps: camera advice and walk off distances are not documented. Related id obstacles.long_jump added as a loose link (a jump that would overshoot).",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
-    "techniques.jump_down"
+    "obstacles.long_jump"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.humanoid_states"
+  ],
+  "counters": [
+    "obstacles.jump_down",
+    "obstacles.headhitter"
   ],
   "tags": [
     "drop",

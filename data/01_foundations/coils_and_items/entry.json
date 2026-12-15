@@ -11,10 +11,47 @@
   ],
   "summary": "Many obbies sell items that change your movement, like speed coils and gravity coils.",
   "sections": {
+    "ai_perception": "A coil is a held tool: look for a tool in the character's hand (a coil shape, often a spring-like or coloured item) or a hotbar slot. Its effect shows in motion between frames: a speed coil makes the character cover more studs per frame than the default 16 studs/s (0.27 studs per frame at 60 fps), and a gravity coil makes jumps higher and longer. If jumps clearly exceed 7 studs of rise or the character floats, default stats are not in use and gap limits must be re-measured.",
     "how_it_works": "Speed coil: raises WalkSpeed (classically to around 2x), letting you clear longer gaps. Gravity coil: lowers the gravity felt by the character so you jump higher and float longer. Fusion coil combines both. Other common purchases: skip stage, extra lives, flight, invisibility to other players, trails, radio.",
     "game_changes": "A jump that is impossible with default stats can become trivial with a coil.",
     "reliability": "In competitive or tower obbies these are usually banned or not available, and towers are balanced for default stats."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Coils change this per game"
+      },
+      {
+        "name": "Default gravity",
+        "value": 196.2,
+        "unit": "studs/s²",
+        "note": "Gravity coils lower the gravity felt by the character"
+      },
+      {
+        "name": "Coil strength",
+        "value": "set per game",
+        "note": "Speed coil sets Humanoid.WalkSpeed; gravity coil changes the force or gravity applied to the character; values differ per game"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "gravity",
+    "jump_height"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.movement_physics",
+    "obstacles.long_jump"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
   "tags": [
     "items",
     "coils",

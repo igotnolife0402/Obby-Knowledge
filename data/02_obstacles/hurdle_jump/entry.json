@@ -1,0 +1,110 @@
+{
+  "id": "obstacles.hurdle_jump",
+  "category": "obstacles",
+  "name": "Hurdle jump",
+  "aliases": [
+    "hurdle",
+    "jump over lava",
+    "jump over kill brick",
+    "jump the hazard"
+  ],
+  "summary": "Jumping over a low wall or kill brick in your path while keeping your forward speed.",
+  "sections": {
+    "recognize": "Thin kill bricks lying across a walkway, low walls, spinners near the floor.",
+    "ai_perception": "Look for a thin hazard strip or low wall across a walkway, usually red or neon (kill brick), or a spinner near the floor. Measure its height against the 5-stud character: under about 7 studs can be jumped, and the lower the hazard the wider the take-off window. From behind, depth is hard to see: tilt the camera down or view from the side to see how thick it is. What can fool it: a strip may be a part with CanCollide off or not a hazard at all.",
+    "how_it_works": "A default jump rises about 7.2 studs and travels about 8.7 studs, so you clear a hazard as long as it is lower than your jump at the point you pass it and you take off close enough. The peak of the jump is about halfway through, about 4.3 studs after takeoff.",
+    "when_to_use": "When a hazard blocks a path you can walk around neither left nor right.",
+    "timing": "Take off so the hazard is near the middle of your jump, about 3 to 5 studs before it for a tall obstacle.",
+    "failures": [
+      "Clipping the hazard with your feet -> take off so the hazard is at the middle of the jump",
+      "Landing on a second hazard -> check where the jump ends before taking off"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default jump rise",
+        "value": 7.2,
+        "unit": "studs"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Horizontal distance from takeoff to peak",
+        "value": 4.3,
+        "unit": "studs",
+        "note": "16 x 0.27"
+      },
+      {
+        "name": "Highest hazard a default jump can clear with the feet",
+        "value": 7,
+        "unit": "studs",
+        "note": "the window shrinks to nothing at the top"
+      },
+      {
+        "name": "Feet-above-hazard window, hazard 1 stud tall",
+        "value": "0.3 to 8.4",
+        "unit": "studs after takeoff",
+        "note": "Idealised parabola from launch speed 53.2 studs/s and gravity 196.2; the hazard's thickness must fit inside the window; an estimate"
+      },
+      {
+        "name": "Feet-above-hazard window, hazard 3 studs tall",
+        "value": "1.0 to 7.6",
+        "unit": "studs after takeoff",
+        "note": "same calculation"
+      },
+      {
+        "name": "Feet-above-hazard window, hazard 5 studs tall",
+        "value": "1.9 to 6.7",
+        "unit": "studs after takeoff",
+        "note": "same calculation"
+      },
+      {
+        "name": "Hazard height and thickness",
+        "value": "set per game",
+        "note": "Part Size chosen by the builder"
+      }
+    ]
+  },
+  "physics": [
+    "jump_height",
+    "flat_jump_travel",
+    "time_to_peak",
+    "walk_speed",
+    "jump_launch_speed",
+    "gravity",
+    "max_rise"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "The windows are computed from y = 53.2 t - 98.1 t² with horizontal speed 16 and ignore the hitbox size and engine differences; treat them as estimates.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.kill_bricks",
+    "obstacles.normal_jump"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "foundations.kill_bricks",
+    "foundations.air_control"
+  ],
+  "tags": [
+    "hazard",
+    "jump",
+    "kill brick"
+  ],
+  "qa": [
+    {
+      "q": "How far before a kill brick should I jump?",
+      "a": "Take off so the kill brick is near the middle of your jump, about 4 studs before it, when you will be at your highest point."
+    }
+  ]
+}

@@ -11,7 +11,8 @@
   "summary": "A part's material changes how it looks and, through friction, whether you slide; it does not change walk speed or jump height on its own.",
   "sections": {
     "recognize": "Ice, Glacier and Glass look slippery; Neon glows and is a common colour for kill bricks; Foil, SmoothPlastic and Plastic are normal floors.",
-    "how_it_works": "Every material has default physical properties (density, friction, elasticity). Low friction materials such as Ice let the character slide after stopping. Builders can override them with CustomPhysicalProperties, so any material can be made slippery or bouncy. Material alone does not kill you: a Neon part only kills if it has a kill script, though by convention red or orange Neon usually does. Elasticity can make parts slightly bouncy, but the Humanoid mostly ignores it.",
+    "ai_perception": "Material shows as texture: Ice and Glacier look pale blue, glossy and smooth; Neon glows and ignores shadows; Plastic and SmoothPlastic look flat and matte; Foil is metallic. Colour alone says little about friction. Motion confirms it: a character that keeps moving after input stops is on low friction. What can fool it: custom physical properties make any material slippery, and a plain-looking part may be slippery.",
+    "how_it_works": "Every material has default physical properties (density, friction, elasticity). Low friction materials such as Ice let the character slide after stopping (friction about 0.02 versus about 0.3 for Plastic). Builders can override them with CustomPhysicalProperties, so any material can be made slippery or bouncy. Material alone does not kill you: a Neon part only kills if it has a kill script, though by convention red or orange Neon usually does. Elasticity can make parts slightly bouncy, but the Humanoid mostly ignores it.",
     "when_to_use": "Read the material before you step on it: assume Ice/Glacier slide, and assume glowing red/orange parts kill until proven otherwise.",
     "failures": [
       "Sliding off an ice landing -> start slowing early with short taps",
@@ -19,13 +20,49 @@
     ],
     "game_changes": "Any game can make a normal-looking part slippery with custom physics, so test unfamiliar floors with a short step."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Plastic friction",
+        "value": 0.3,
+        "unit": "coefficient",
+        "note": "most materials are about 0.3 to 0.5"
+      },
+      {
+        "name": "Ice friction (approx.)",
+        "value": 0.02,
+        "unit": "coefficient"
+      },
+      {
+        "name": "BasePart.CustomPhysicalProperties",
+        "value": "set per game",
+        "note": "Overrides density, friction and elasticity of any material"
+      },
+      {
+        "name": "BasePart.Material",
+        "value": "set per game",
+        "note": "Changes look and default friction"
+      }
+    ]
+  },
+  "physics": [
+    "friction_plastic",
+    "friction_ice"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  ],
   "related": [
-    "obstacles.ice",
-    "obstacles.kill_bricks",
+    "foundations.ice",
+    "foundations.kill_bricks",
+    "foundations.acceleration_and_stopping"
+  ],
+  "requires": [
     "foundations.acceleration_and_stopping"
   ],
   "tags": [

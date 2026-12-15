@@ -9,15 +9,39 @@
   ],
   "summary": "A sudden camera turn with shift lock that instantly rotates your character mid-air or at an edge.",
   "sections": {
+    "ai_perception": "Not visible as an object; it shows as motion. In consecutive frames the view (or the character, in a side or top view) rotates sharply within a few frames while the character is airborne or at an edge, and the character's facing snaps to match the camera direction. With shift lock on, the character sits slightly left of screen centre and a small shift lock cursor is shown. A normal camera drag looks similar but the character does not turn with it; check that the body, not just the background, rotates.",
     "how_it_works": "With shift lock, your character faces wherever the camera points. Flicking the mouse rotates the character instantly. It is the core motion of wallhops and truss flicks.",
     "when_to_use": "In obbies a flick is used to change direction mid-air, to make the character's body clear a wall or corner, and to rotate onto a ledge.",
     "inputs": {
       "pc": "PC uses W A S D to move, Space to jump, right mouse drag or mouse movement in shift lock to turn, and Shift to toggle shift lock.",
-      "mobile": "Mobile uses the left thumbstick and the jump button; there is no reliable built-in shift lock on most mobile setups, so many obbies add an on-screen shift lock button.",
+      "mobile": "Mobile uses the left thumbstick and the jump button; flicks are done by swiping fast on the screen, and there is no reliable built-in shift lock on most mobile setups, so many obbies add an on-screen shift lock button.",
       "controller": "Controller uses the left stick to move, A (Xbox) or Cross (PlayStation) to jump, and the right stick to turn the camera; there is no default shift lock on controller."
     },
-    "timing": "Practice controlling flick size: a 90 degree flick and a 180 degree flick need different mouse distances depending on your sensitivity."
+    "timing": "Practice controlling flick size: a 90 degree flick and a 180 degree flick need different mouse distances depending on your sensitivity.",
+    "camera": "Shift lock must be on so the character follows the camera; the camera has to be free to turn quickly.",
+    "failures": [
+      "Wrong turn size (a 90 degree and a 180 degree flick need different mouse distances) -> practise until you can repeat the size at your sensitivity; alignment keys give exact 45 degree steps on PC"
+    ],
+    "reliability": "Needs shift lock, which a game may disable (shift lock is only available if the game allows it). Not cheating; it only uses normal controls. Mobile and controller flicks are much harder because camera turning is slower and there is no default shift lock."
   },
+  "params": {
+    "values": [
+      {
+        "name": "shift lock",
+        "value": "toggle",
+        "note": "Shift on PC; availability is set by the game"
+      },
+      {
+        "name": "alignment key step",
+        "value": 45,
+        "unit": "degrees",
+        "note": "comma or period, exact repeatable turn"
+      }
+    ]
+  },
+  "physics": [
+    "alignment_key_step"
+  ],
   "steps": [
     "Enable shift lock",
     "Jump",
@@ -26,11 +50,23 @@
   ],
   "difficulty": 5,
   "version": "both",
+  "notes": "Gaps: r6_vs_r15 effect on flicks is not documented in this dataset; exact flick timing and sensitivity numbers are not given.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "data/01_foundations/camera_and_shift_lock/entry.json"
+  ],
   "related": [
     "techniques.wallhop",
     "techniques.ladder_flick",
     "techniques.truss_flick",
-    "foundations.camera_and_shift_lock"
+    "foundations.alignment_keys"
+  ],
+  "requires": [
+    "foundations.camera_and_shift_lock",
+    "foundations.controls"
+  ],
+  "counters": [
+    "obstacles.wraparound"
   ],
   "tags": [
     "flick",

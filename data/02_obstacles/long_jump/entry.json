@@ -1,0 +1,197 @@
+{
+  "id": "obstacles.long_jump",
+  "category": "obstacles",
+  "name": "Long jump",
+  "aliases": [
+    "gap jump",
+    "max jump",
+    "distance jump",
+    "stud jump"
+  ],
+  "summary": "A jump across a wide gap that needs full speed and a jump from the very edge.",
+  "sections": {
+    "recognize": "A wide flat gap, or a gap to a lower platform. Players rate a gap by its edge-to-edge width in studs and by whether the target can be climbed onto (\"climbable\") or not (\"unclimbable\"; harder).",
+    "ai_perception": "Estimate the gap in studs against the character: it is 5 studs tall and about 2 studs wide (about 4 with arms), so a 10 to 13 stud gap is about two to two and a half character heights. Judge it from the side or from straight behind the takeoff edge; a high camera angle shortens the apparent gap. Look at the landing too: a landing wall or taller platform that can be climbed means a climbable jump; a landing with nothing to climb is unclimbable. A gap to a lower platform is longer to clear than the same flat gap.",
+    "how_it_works": "A jump has to carry the body across a gap before gravity pulls it down. With default stats a flat jump lasts about 0.54 s and the root part travels about 8.7 studs at 16 studs/s. That is the root's travel, not the longest gap: the body overhangs both edges (the character can stand partly off the takeoff edge, and the front of the body reaches the landing before the root does), and on climbable jumps the character lands below the target top and is carried up, which adds air time. Tower players with default stats clear about 10 to 13 studs edge to edge (see the tier table); how much each effect adds is not documented. Gaps to a lower platform are longer than flat gaps because you are in the air longer (10 studs lower gives about 0.67 s, about 10.7 studs of root travel).",
+    "when_to_use": "Use it for gaps that need full speed and a jump from the very edge.",
+    "timing": "Get a running start so you are at full WalkSpeed, jump as late as possible from the very edge of the platform, and hold forward the entire jump.",
+    "camera": "Jumping in shift lock and running straight helps keep the path straight.",
+    "failures": [
+      "Jumping early and landing short -> run at full speed and jump at the very last moment on the edge",
+      "Walking into the jump slowly -> back up for a full-speed run",
+      "Veering sideways -> use shift lock and a straight run"
+    ],
+    "variants": [
+      {
+        "setup": "Climbable",
+        "description": "The target can be climbed onto: the character can land below its top and be carried up onto it. The extra air time makes these easier, so a given gap is rated about one tier lower than the unclimbable version."
+      },
+      {
+        "setup": "Unclimbable",
+        "description": "The target cannot be climbed onto, so the character must land fully on top. Players rate these harder: about one tier harder than the climbable gap of the same width (JToH wiki player ratings)."
+      },
+      {
+        "setup": "Gap to a lower platform",
+        "description": "The landing is below takeoff, so air time and distance are longer. See obstacles.jump_down."
+      }
+    ],
+    "reliability": "Gap rating depends on whether the landing is climbable; one number does not describe a long jump."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear (see obstacles.long_jump)"
+      },
+      {
+        "name": "Longest gap cleared edge to edge, default stats",
+        "value": "about 10 to 13",
+        "unit": "studs",
+        "note": "From community difficulty lists; the surplus over 8.7 comes from body overhang at both edges and, on climbable jumps, being carried up (exact split undocumented)"
+      },
+      {
+        "name": "Gap to a platform 10 studs lower: root travel",
+        "value": 10.7,
+        "unit": "studs"
+      }
+    ],
+    "tiers": {
+      "measure": "gap edge to edge (unclimbable / climbable)",
+      "unit": "studs",
+      "note": "Source 1 (Difficulty Chart Obby Community wiki) gives the values below; for Effortless and Easy it gives one range, and for Medium only a climbable figure. Source 2 (JToH wiki player ratings) rates differently: 10 Hard, 11 Difficult-Challenging, 11.5 Intense, 12 Remorseless, 12.5 Terrifying, 13 Unreal, with unclimbable about one tier harder than climbable. The two disagree by several tiers in the middle (source 1 puts 10 studs at Intense; players call it Hard). Treat all figures as community estimates; the measuring method is not documented.",
+      "levels": [
+        {
+          "tier": "Effortless",
+          "value": "0-2"
+        },
+        {
+          "tier": "Easy",
+          "value": "2-6"
+        },
+        {
+          "tier": "Medium",
+          "value": "7 (climbable only)"
+        },
+        {
+          "tier": "Hard",
+          "value": "7 / 7.5"
+        },
+        {
+          "tier": "Difficult",
+          "value": "8 / 8.5"
+        },
+        {
+          "tier": "Challenging",
+          "value": "9 / 9.5"
+        },
+        {
+          "tier": "Intense",
+          "value": "10 / 10.5"
+        },
+        {
+          "tier": "Remorseless",
+          "value": "11 / 11.5"
+        },
+        {
+          "tier": "Insane",
+          "value": "12 / 12.25"
+        },
+        {
+          "tier": "Extreme",
+          "value": "12.25 / 12.5"
+        },
+        {
+          "tier": "Terrifying",
+          "value": "12.5 / 12.75"
+        },
+        {
+          "tier": "Catastrophic",
+          "value": "12.75 / 13"
+        },
+        {
+          "tier": "Horrific",
+          "value": "12.8-12.9 / 13.2"
+        },
+        {
+          "tier": "Unreal",
+          "value": "13-13.1 / 13.3-13.4"
+        },
+        {
+          "tier": "Nil",
+          "value": "13.2 / 13.5-13.6"
+        }
+      ]
+    }
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel",
+    "drop_10_air_time",
+    "gravity",
+    "jump_height"
+  ],
+  "steps": [
+    "Back up to get a full-speed run",
+    "Run straight at the gap",
+    "Jump at the very last moment on the edge",
+    "Hold forward the whole time"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "notes": "Tier figures are community estimates from two sources that disagree; see params.tiers.note. The id was renamed from gap_jump; this entry corrects the earlier claim that the longest flat gap is about 8 to 8.7 studs: that figure is the root's travel in a flat jump. Aliases (gap jump, max jump, distance jump, stud jump) are kept from the earlier entry.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties",
+    "https://jtoh.fandom.com/f/p/4400000000000197212"
+  ],
+  "related": [
+    "foundations.movement_physics",
+    "obstacles.corner_jump",
+    "obstacles.jump_down",
+    "obstacles.jump_up",
+    "foundations.hitbox",
+    "obstacles.wraparound"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "foundations.movement_physics",
+    "foundations.hitbox",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "gap",
+    "distance",
+    "edge"
+  ],
+  "qa": [
+    {
+      "q": "How do I make long jumps in an obby?",
+      "a": "Run at full speed straight toward the gap, jump at the very last moment from the edge of the platform, and keep holding forward the whole jump. With default stats tower players clear about 10 to 13 studs edge to edge, even though the root only travels about 8.7 studs on a flat jump."
+    },
+    {
+      "q": "Why do I keep falling short on long jumps?",
+      "a": "You are probably jumping too early. Jump from the very edge; your character can stand partly over the edge, so you can go further out than you think. Also make sure you are moving at full speed before you jump."
+    },
+    {
+      "q": "What is the longest gap I can jump with default stats?",
+      "a": "Players clear about 10 to 13 studs edge to edge. The 8.7 stud figure is only how far the root travels on a flat jump; body overhang at both edges and, on climbable jumps, landing below the target top and being carried up add distance."
+    },
+    {
+      "q": "What is the difference between climbable and unclimbable jumps?",
+      "a": "On a climbable jump you can land below the top and be carried onto it; on an unclimbable one you must land on top. Unclimbable gaps are rated about one tier harder at the same width."
+    }
+  ]
+}

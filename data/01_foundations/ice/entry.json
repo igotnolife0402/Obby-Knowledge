@@ -1,0 +1,77 @@
+{
+  "id": "foundations.ice",
+  "category": "foundations",
+  "name": "Ice",
+  "aliases": [
+    "slippery jump",
+    "ice",
+    "low friction"
+  ],
+  "summary": "Jumping on low-friction surfaces where you keep sliding.",
+  "sections": {
+    "recognize": "Parts with the Ice or Glacier material (pale blue or white, glossy), or custom physical properties with low friction.",
+    "ai_perception": "Look for pale blue or white, glossy, semi-reflective parts. Colour alone is not proof: a part can be coloured like ice and be normal, or look like plain plastic and have low friction through CustomPhysicalProperties. The reliable cue is motion: after the movement input stops the character keeps sliding for several frames instead of stopping at once, and starts moving slowly. A stopped-on-ice character looks the same as a normal one in a single frame.",
+    "how_it_works": "Ice parts have low friction (about 0.02, against 0.3 for Plastic), so your character slides and cannot stop quickly. You keep sliding after landing. The friction comes from the part's Material (Ice) or from its CustomPhysicalProperties (friction value). Normal ground stops the character almost instantly when input is released; ice does not.",
+    "when_to_use": "Move in short taps and start slowing early. Jumping on ice keeps your slide speed in the air as normal, so leave from the very edge.",
+    "failures": [
+      "Landing on ice with speed carries you off the far edge -> start slowing early and use short taps"
+    ],
+    "game_changes": "Higher WalkSpeed makes the slide longer and faster; a custom low-friction part can be more or less slippery than Ice. Some games add ice slides with a conveyor-like push."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Friction (Ice material)",
+        "value": 0.02,
+        "unit": "coefficient",
+        "note": "Approximate; from the foundations file"
+      },
+      {
+        "name": "Friction (Plastic)",
+        "value": 0.3,
+        "unit": "coefficient",
+        "note": "For comparison"
+      },
+      {
+        "name": "CustomPhysicalProperties",
+        "value": "set per game",
+        "note": "Per-part friction override; any value can be set"
+      }
+    ]
+  },
+  "physics": [
+    "friction_ice",
+    "friction_plastic",
+    "walk_speed"
+  ],
+  "steps": [
+    "Use short taps instead of holding",
+    "Start stopping early",
+    "Aim for the middle of ice platforms"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "notes": "Glacier material friction is not documented in this dataset; treat it as slippery like Ice.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.conveyor",
+    "foundations.speed_pad"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "ice",
+    "friction",
+    "control",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do I control my character on ice in Roblox?",
+      "a": "Use short taps of movement instead of holding keys, start slowing down early, and aim to land in the middle of ice platforms, since you keep sliding after landing."
+    }
+  ]
+}

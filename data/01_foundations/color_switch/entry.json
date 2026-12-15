@@ -1,0 +1,83 @@
+{
+  "id": "foundations.color_switch",
+  "category": "foundations",
+  "name": "Colour switch platforms",
+  "aliases": [
+    "color blocks",
+    "colour blocks",
+    "switching platforms",
+    "color swap"
+  ],
+  "summary": "Two or more sets of platforms that take turns being solid, switched by a timer or a button.",
+  "sections": {
+    "recognize": "Platforms in two colours where one set is solid and the other transparent, often swapping with a sound.",
+    "ai_perception": "Two (or more) groups of platforms in different colours, usually one set opaque and the other transparent or ghosted. Compare consecutive frames: the sets swap, with a flash or a sound. Count frames or seconds between swaps to get the interval. The character falling in a frame right after a swap shows which set was solid. Easily fooled by colour decoration that is not tied to collision, and by a half-transparent set that is already solid or about to be; solid state follows CanCollide, not colour, and cannot be seen directly.",
+    "how_it_works": "A script toggles CanCollide and Transparency on each colour group. On a timer, the sets swap every few seconds; on a button, they swap when touched. Standing on a set when it switches off drops you.",
+    "when_to_use": "Watch a full cycle. Move onto the next colour just after it turns solid, and be off the current colour before it switches.",
+    "timing": "Count the switch interval and jump right after a swap, giving yourself the full window.",
+    "failures": [
+      "Falling during a swap -> jump on the beat just after the new colour turns solid",
+      "Pressing a switch button too early -> plan your path across both colours first"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Switch interval",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Timer in the script; no default"
+      },
+      {
+        "name": "Solid set",
+        "value": "set per game",
+        "note": "Transparency (0 visible, 1 invisible) and CanCollide (true solid) on each colour group"
+      },
+      {
+        "name": "Default air time",
+        "value": 0.54,
+        "unit": "s",
+        "note": "A default jump lasts about this long, so the window after a swap must exceed it to land on a platform you jump to"
+      },
+      {
+        "name": "Default jump travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "Root travel of a flat default jump"
+      }
+    ]
+  },
+  "physics": [
+    "air_time_flat",
+    "flat_jump_travel",
+    "walk_speed"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  ],
+  "related": [
+    "foundations.disappearing_platform",
+    "foundations.buttons_and_doors"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "techniques.timed_jump"
+  ],
+  "tags": [
+    "timing",
+    "colour",
+    "platform",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do colour switching platforms work?",
+      "a": "Each colour turns solid in turn on a timer or button. Jump onto a colour right after it turns solid and leave before it switches off."
+    }
+  ]
+}

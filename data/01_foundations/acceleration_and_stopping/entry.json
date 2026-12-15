@@ -10,7 +10,8 @@
   ],
   "summary": "Roblox characters reach full speed and stop almost instantly, so a run-up does not make a jump longer.",
   "sections": {
-    "how_it_works": "The default Humanoid controller accelerates to WalkSpeed almost at once and drops to zero almost at once when input stops, on normal materials. Because of this a jump taken from a standstill at the edge goes as far as one taken after a long run: distance is WalkSpeed × air time (16 × 0.54 ≈ 8.7 studs). It also means you can walk right to an edge and stop without sliding off, which is the basis of edge standing and precise landings.",
+    "ai_perception": "Compare the character's position across consecutive frames. At 60 fps and WalkSpeed 16 it moves about 0.27 studs per frame while a key is held and 0 the frame after release, with no easing in between. A character that keeps drifting after input stops is on a low-friction part (ice, see foundations.ice) or a conveyor, not on a normal floor. What can fool it: a moving platform or conveyor carries the character even when it is not pressing anything, so judge motion relative to the part under the feet.",
+    "how_it_works": "The default Humanoid controller accelerates to WalkSpeed almost at once and drops to zero almost at once when input stops, on normal materials. Because of this a jump taken from a standstill at the edge goes as far as one taken after a long run: root travel is WalkSpeed x air time (16 x 0.54 = about 8.7 studs; this is root travel, not the longest gap players clear, which is about 10 to 13 studs). It also means you can walk right to an edge and stop without sliding off, which is the basis of edge standing and precise landings.",
     "when_to_use": "Use the instant stop to land on small parts and to line up at an edge before a hard jump. Skip run-ups: walk to the edge, stop, line up, then jump while moving.",
     "inputs": {
       "pc": "Release the movement key to stop; tap it to inch forward.",
@@ -23,15 +24,61 @@
     ],
     "game_changes": "Ice, low-friction custom physics, conveyors and scripted momentum systems break the instant stop. Some newer games use a physics-based character controller with real acceleration; measure it before hard jumps."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Distance per frame at 60 fps",
+        "value": 0.27,
+        "unit": "studs",
+        "note": "16 / 60"
+      },
+      {
+        "name": "Time to reach full speed or stop on normal materials",
+        "value": "almost instant",
+        "note": "The foundations file gives no exact figure; it is set by the default controller and changes with materials and scripts"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel",
+    "travel_per_frame_60fps",
+    "friction_plastic",
+    "friction_ice"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
   "related": [
     "foundations.movement_physics",
     "foundations.air_control",
-    "obstacles.ice",
+    "foundations.ice",
     "foundations.hitbox"
+  ],
+  "requires": [
+    "foundations.movement_physics"
   ],
   "tags": [
     "momentum",

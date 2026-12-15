@@ -25,6 +25,10 @@
     "skills.practice_routine",
     "culture.rage_and_tilt"
   ],
+  "requires": [
+    "culture.rage_and_tilt",
+    "skills.practice_routine"
+  ],
   "tags": [
     "mindset",
     "pressure"

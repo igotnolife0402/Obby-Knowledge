@@ -12,6 +12,7 @@
   "summary": "Wedge parts form slopes the character can walk up unless they are steeper than MaxSlopeAngle, and they make jump timing and footing different from flat ground.",
   "sections": {
     "recognize": "Triangular WedgeParts and CornerWedgeParts, ramps, roofs and angled jump pads. Steep wedges often appear as 'slides' or as anti-shortcut angles.",
+    "ai_perception": "Wedges look like right triangles in side view; from above they look like plain rectangles, so check from the side. Estimate the slope angle from rise over run against the 5-stud-tall character. Whether it is walkable depends on MaxSlopeAngle, which a screenshot does not show: watch whether the character climbs it or slides back. What can fool it: a thin tip looks standable but gives almost no floor, and Ice on a wedge makes it a slide.",
     "how_it_works": "Humanoid.MaxSlopeAngle defaults to 89°, so almost any slope can be walked up; on steeper surfaces the Humanoid treats the part as a wall and slides off. Walking up a slope still moves you at WalkSpeed along the ground, so you gain height slowly. Jumping from a slope launches straight up relative to the world, not perpendicular to the slope. Landing on the thin tip of a wedge is hard because the floor check needs surface under the hitbox. Wedges also hide step-up: a thin edge can be stepped onto without jumping.",
     "when_to_use": "Walk up gentle wedges instead of jumping. Jump from the top of a slope to gain extra height for the next platform. Avoid landing on wedge tips; aim for the thick end.",
     "failures": [
@@ -21,14 +22,47 @@
     ],
     "game_changes": "Many games lower MaxSlopeAngle so wedges act as slides. Ice material on a wedge makes you slide down it."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Humanoid.MaxSlopeAngle default",
+        "value": 89,
+        "unit": "degrees",
+        "note": "steeper surfaces count as walls"
+      },
+      {
+        "name": "Walking speed up a slope",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "along the ground at WalkSpeed, so height is gained slowly"
+      },
+      {
+        "name": "WedgePart angle",
+        "value": "set per game",
+        "note": "Set by the builder's size and rotation; no default angle"
+      }
+    ]
+  },
+  "physics": [
+    "max_slope_angle",
+    "walk_speed"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "The claim that a jump from a slope launches straight up relative to the world is not stated in docs/roblox_foundations.txt; verify in game.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
   "related": [
     "foundations.step_up",
     "foundations.part_shapes",
     "foundations.movement_physics"
+  ],
+  "requires": [
+    "foundations.step_up"
   ],
   "tags": [
     "wedge",

@@ -9,6 +9,7 @@
   ],
   "summary": "Playing your own obby in Studio and with others to find impossible, unfair or broken jumps.",
   "sections": {
+    "ai_perception": "For an AI-readable course, playtesting also means checking what the camera shows: record a run and look at the frames to see whether each gap, hazard and checkpoint is visible before the jump, and that colours and sizes match what the labels say. Death clusters (many deaths at one spot) show unfair or unclear stages. A jump that works only for an experienced builder, or only because of a lucky camera angle, looks fine in a single clip but fails for others.",
     "how_it_works": "Studio's Play (F5) spawns you as a player; Play Here starts at the camera; Run simulates without a character. Test with default stats, with both R6 and R15 if the game allows both, and with the device emulator for phones. Every jump should be possible without tricks unless the stage is meant to need them.",
     "when_to_use": "After building every few stages, and again before publishing. Watch new players try it: where they die most shows unclear or unfair stages.",
     "failures": [
@@ -16,13 +17,71 @@
       "Stage impossible on mobile -> test with the device emulator"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Test with defaults unless the game changes them"
+      },
+      {
+        "name": "Default JumpHeight",
+        "value": 7.2,
+        "unit": "studs"
+      },
+      {
+        "name": "Default Gravity",
+        "value": 196.2,
+        "unit": "studs/s²"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "A gap near or above this needs a long-jump style technique, see obstacles.long_jump"
+      },
+      {
+        "name": "Max platform rise",
+        "value": 7,
+        "unit": "studs",
+        "note": "Highest platform top a default jump can reach, almost straight up"
+      },
+      {
+        "name": "Casual gap limit",
+        "value": "about 8",
+        "unit": "studs",
+        "note": "Gaps up to this clear with an ordinary running jump at default stats"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "jump_height",
+    "gravity",
+    "flat_jump_travel",
+    "max_rise",
+    "character_height_r6"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/studio/testing-modes"
+  ],
   "related": [
     "building.design_tips",
-    "building.difficulty_curve"
+    "building.difficulty_curve",
+    "building.ai_readable_design",
+    "building.checkpoint_script",
+    "building.kill_brick_script"
+  ],
+  "requires": [
+    "building.building_basics",
+    "building.anchoring_and_collision",
+    "foundations.r6_vs_r15"
   ],
   "tags": [
     "studio",

@@ -1,0 +1,122 @@
+{
+  "id": "foundations.fake_and_invisible_parts",
+  "category": "foundations",
+  "name": "Fake and invisible parts",
+  "aliases": [
+    "fake platform",
+    "fake part",
+    "invisible platform"
+  ],
+  "summary": "Parts whose look and collision disagree: solid-looking parts you fall through, or invisible parts that are solid.",
+  "sections": {
+    "recognize": "Fake: a platform that looks like the others but lets you sink through (troll obbies, decoys among real platforms). Invisible: nothing is visible, but the character stands on it or is blocked. Glass: see-through but solid. Troll obbies, suspiciously easy shortcuts and gaps that look impossible but hide a path are typical places. Particles, decals or a faint outline can give an invisible part away.",
+    "ai_perception": "Fake platform: the character's feet sink into the part or it falls through while the part stays visible. Before touching, look for small cues such as a slightly different colour or material than the real path. Invisible solid part: the character stands, walks or is blocked in mid-air with nothing visible, so the feet seem to float. Glass: see-through but the character stands on it. A fully transparent part cannot be seen in a screenshot at all, so rely on layout (a gap that must have a route), other players' paths, and a test with a slow step. Shadow cues are unverified. A part with particles, a decal or a faint outline in an otherwise empty gap may mark an invisible solid part.",
+    "how_it_works": "Two properties combine. CanCollide off with Transparency 0: a fake platform, visible but not solid, so the character falls through it (Touched can still fire if CanTouch is on). Transparency 1 with CanCollide on: an invisible solid wall or platform. Partial Transparency (or Glass material) with CanCollide on: a see-through platform that holds you. Fake parts are not only platforms: fake walls, kill bricks and checkpoints exist too. The Humanoid's floor check only sees parts that collide. Builders combine both tricks to hide the real path.",
+    "when_to_use": "Test unfamiliar platforms in troll or suspicious courses, watch how other players move, and look for the real path. An invisible solid part can also be the intended route in a hidden-path obby. In troll or 'find the path' stages, test parts by stepping on the edge first.",
+    "failures": [
+      "Trusting a platform with a different colour or material -> test it with a short step from a safe spot and look for another route",
+      "Walking into an invisible wall in mid-air and thinking it is a glitch -> invisible solids exist; walk around or along them",
+      "Treating glass as fake and avoiding it -> glass is usually solid; test it with a step",
+      "Falling through a fake platform onto a kill brick -> look under it before committing",
+      "Thinking a gap is impossible -> look for an invisible path, often in a straight line from the start"
+    ],
+    "variants": [
+      {
+        "setup": "Fake platform",
+        "description": "Visible part with CanCollide off; you fall through it."
+      },
+      {
+        "setup": "Invisible platform or wall",
+        "description": "Part with Transparency 1 and CanCollide on; solid but not visible. Invisible kill bricks are covered in foundations.kill_bricks."
+      },
+      {
+        "setup": "Glass platform",
+        "description": "Transparent or Glass-material part that is solid; used as a visual trick over drops."
+      },
+      {
+        "setup": "Fake checkpoint or goal",
+        "description": "A normal-looking checkpoint or finish part that does nothing or kills you."
+      }
+    ],
+    "game_changes": "Character stats do not change the trick. Some games add a tell, such as a different material."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "CanCollide",
+        "value": "set per game",
+        "note": "false = you pass through; true = solid"
+      },
+      {
+        "name": "Transparency",
+        "value": "set per game",
+        "note": "0 visible to 1 invisible; 1 hides the part completely"
+      },
+      {
+        "name": "CanTouch",
+        "value": true,
+        "note": "Default true; a fake part can still fire Touched although it is not solid"
+      },
+      {
+        "name": "Material",
+        "value": "set per game",
+        "note": "Glass looks see-through; the material does not decide collision"
+      }
+    ]
+  },
+  "physics": [
+    "character_height_r6",
+    "gravity"
+  ],
+  "steps": [
+    "Look for the real route first",
+    "Test a suspect part with one slow step near a safe edge",
+    "Watch other players",
+    "Do not trust unfamiliar parts over a kill drop"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "'Fake platform' and 'invisible platform' appear in a beginner obby guide (adellion.com). 'Troll part' is common in troll-obby talk but I did not verify it elsewhere. A second source also listed 'fake blocks', 'troll parts', 'non-collide parts' and 'fake floor'; these are descriptive and unverified, so they are not aliases. It claimed shadows and footstep dust show invisible ground; that is unverified.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://adellion.com/obby-beginner-tips"
+  ],
+  "related": [
+    "foundations.disappearing_platform",
+    "foundations.kill_bricks",
+    "foundations.teleporter",
+    "foundations.hitbox",
+    "courses.obby_types"
+  ],
+  "requires": [
+    "foundations.hitbox",
+    "foundations.humanoid_states"
+  ],
+  "tags": [
+    "fake",
+    "invisible",
+    "glass",
+    "troll",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "What is a fake platform in an obby?",
+      "a": "A platform that looks solid but has CanCollide off, so your character falls through it. It is a trap in troll obbies and a decoy among real platforms."
+    },
+    {
+      "q": "How can a part be invisible and still solid?",
+      "a": "Its Transparency is 1, so it cannot be seen, but CanCollide is still on, so the character walks on it or is blocked by it."
+    },
+    {
+      "q": "How do I tell if a glass platform is safe?",
+      "a": "Glass is usually solid even though you can see through it, but you cannot be sure from a screenshot. Test it with a short step from a safe spot."
+    },
+    {
+      "q": "How do you find invisible platforms in obbies?",
+      "a": "Watch other players, look for particles, decals or outlines, and carefully test the straight line across the gap with a slow step."
+    }
+  ]
+}

@@ -11,17 +11,67 @@
   ],
   "summary": "Completing an obby as fast as possible, usually timed and compared on leaderboards.",
   "sections": {
+    "ai_perception": "A run is judged by an on-screen timer or by video timing, so an agent can read time from timer text in frames or from frame count. Frame rate changes how sharp the time reading is: at 60 fps one frame is about 0.017 s. Fast routes show as skipped sections, wraps and wallhops, and clips or glitches look like passing through walls or teleporting. Variable frame rate or heavy compression in recorded video can make frame timing unreliable.",
     "how_it_works": "Runs are timed from a set start to the finish, by an in-game timer or a video. Categories set the rules: any% allows every trick and glitch the community accepts, glitchless bans glitches such as clips. Runners learn the fastest route, skips and consistent tricks like wraps and wallhops. Many runs are posted to community leaderboards such as speedrun.com.",
     "when_to_use": "Once you can finish the obby reliably; speed comes from routing and consistency, not rushing.",
     "reliability": "Exploits and lag switching are never allowed; whether glitches are allowed depends on the category."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Games often raise it; many tower games keep 16 to stay fair"
+      },
+      {
+        "name": "Physics rate",
+        "value": 240,
+        "unit": "Hz",
+        "note": "Independent of frame rate"
+      },
+      {
+        "name": "Distance per frame at 60 fps",
+        "value": 0.27,
+        "unit": "studs",
+        "note": "At WalkSpeed 16"
+      },
+      {
+        "name": "Common categories",
+        "value": "any%, glitchless",
+        "note": "Rules set per game or community; check the leaderboard rules"
+      },
+      {
+        "name": "Timer",
+        "value": "set per game",
+        "note": "In-game timer or video, depends on the run"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "physics_rate",
+    "travel_per_frame_60fps"
+  ],
   "difficulty": 5,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://www.speedrun.com"
+  ],
   "related": [
     "glitches.exploits_vs_glitches",
-    "culture.terminology"
+    "culture.terminology",
+    "glitches.frame_rate_effects",
+    "foundations.checkpoints"
+  ],
+  "requires": [
+    "culture.terminology",
+    "glitches.exploits_vs_glitches",
+    "techniques.wallhop",
+    "techniques.flick"
   ],
   "tags": [
     "speedrun",

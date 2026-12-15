@@ -1,0 +1,20 @@
+{
+  "_about": "Ordered difficulty tiers used in params.tiers. Names follow the tower obby (JToH) community scale; see courses.difficulty_scale. Tiers above Catastrophic are unofficial community tiers.",
+  "tiers": [
+    "Effortless",
+    "Easy",
+    "Medium",
+    "Hard",
+    "Difficult",
+    "Challenging",
+    "Intense",
+    "Remorseless",
+    "Insane",
+    "Extreme",
+    "Terrifying",
+    "Catastrophic",
+    "Horrific",
+    "Unreal",
+    "Nil"
+  ]
+}

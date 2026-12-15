@@ -7,11 +7,23 @@
     "jtoh difficulties",
     "tower difficulties"
   ],
-  "summary": "Tower obbies use a named difficulty scale from Effortless up to Catastrophic and beyond.",
+  "summary": "Tower obbies use a named difficulty scale from Effortless up to Catastrophic, plus unofficial community tiers Horrific, Unreal and Nil.",
   "sections": {
-    "how_it_works": "The most widely used obby difficulty scale comes from the tower obby community (Juke's Towers of Hell and similar games). In order: Effortless, Easy, Medium, Hard, Difficult, Challenging, Intense, Remorseless, Insane, Extreme, Terrifying, Catastrophic. Higher unofficial tiers such as Horrific and Unreal are used for extremely hard community towers. Each tier is usually split into sub-levels such as bottom, low, mid, high and peak. Many difficulty chart obbies use the same names and colors.",
+    "ai_perception": "Tiers are rarely shown in the frame. In difficulty chart obbies the tier is signalled by a stage colour or a sign with the tier name; in towers it comes from the tower's listed rating. Otherwise estimate the tier from what the frame shows: gap length in studs against the 5 stud character, wraparound or stickout size, and how little safe floor there is.",
+    "how_it_works": "The most widely used obby difficulty scale comes from the tower obby community (Juke's Towers of Hell and similar games). In order: Effortless, Easy, Medium, Hard, Difficult, Challenging, Intense, Remorseless, Insane, Extreme, Terrifying, Catastrophic. Above Catastrophic come the unofficial community tiers Horrific, Unreal and Nil, used for extremely hard community towers. Each tier is usually split into sub-levels such as bottom, low, mid, high and peak. Many difficulty chart obbies use the same names and colors. This exact list is stored in data/tiers.json. The obstacle entries (for example obstacles.long_jump and obstacles.wraparound) use these tier names in their params.tiers to give the typical size of the obstacle at each tier, and dist/spacing_by_tier.md is generated from those params.tiers by scripts/build.py. Tier ratings are community estimates and vary by about one tier between players.",
     "when_to_use": "Lower tiers are mostly simple gaps and trusses; middle tiers add wraparounds, precise jumps and timing; top tiers demand frame-tight flicks, wallhops and long chains with no mistakes."
   },
+  "sources": [
+    "data/tiers.json",
+    "https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties",
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "obstacles.long_jump",
+    "obstacles.wraparound",
+    "obstacles.stickout",
+    "building.design_tips"
+  ],
   "tags": [
     "difficulty",
     "towers",
@@ -21,11 +33,19 @@
   "qa": [
     {
       "q": "What is the order of obby difficulties?",
-      "a": "The common tower scale goes: Effortless, Easy, Medium, Hard, Difficult, Challenging, Intense, Remorseless, Insane, Extreme, Terrifying, Catastrophic. Community towers also use higher tiers like Horrific and Unreal."
+      "a": "The tower scale goes: Effortless, Easy, Medium, Hard, Difficult, Challenging, Intense, Remorseless, Insane, Extreme, Terrifying, Catastrophic. Unofficial community tiers above that are Horrific, Unreal and Nil."
     },
     {
       "q": "Which is harder, Remorseless or Insane?",
       "a": "Insane is harder. The order is Intense, then Remorseless, then Insane, then Extreme."
+    },
+    {
+      "q": "What are the unofficial tiers above Catastrophic?",
+      "a": "Horrific, Unreal and Nil, in that order. They are community tiers, not official ones, used for extremely hard community towers."
+    },
+    {
+      "q": "Where do the jump sizes for each difficulty come from?",
+      "a": "The obstacle entries give a size per tier in their params.tiers using these tier names, and dist/spacing_by_tier.md is generated from them. They are community estimates."
     }
   ]
 }

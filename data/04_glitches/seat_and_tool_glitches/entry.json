@@ -10,6 +10,7 @@
   "summary": "Sitting in seats or holding tools can move or push the character in unintended ways.",
   "sections": {
     "recognize": "Seats next to walls, and games that give out gear (sometimes these allow skips).",
+    "ai_perception": "A Seat or VehicleSeat part next to a wall, and a character sitting (Seated pose) then jumping out and appearing above the seat, possibly past the wall. For tools, a character holding gear and pressed against a wall with the tool part intersecting it. Depends on the game's gear and seat placement.",
     "how_it_works": "Seats weld the character to them, and jumping out places the character above the seat, which can move it past walls next to the seat. Held tools have their own parts that collide, so swinging or equipping a tool near a wall can push the character.",
     "reliability": "Depends on the game's setup; does not work in most games. Builders block it by not placing seats near walls and by making tool handles non-colliding."
   },
@@ -17,6 +18,18 @@
   "version": "both",
   "works_in_most_games": false,
   "considered_cheating": false,
+  "notes": "Counters left empty: original entry names no obstacle; it says it can move the character past walls next to a seat.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "glitches.corner_clip"
+  ],
+  "requires": [
+    "foundations.hitbox",
+    "foundations.humanoid_states"
+  ],
+  "counters": [],
   "tags": [
     "seat",
     "tool",

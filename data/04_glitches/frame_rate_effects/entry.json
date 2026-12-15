@@ -10,14 +10,55 @@
   ],
   "summary": "Frame rate changes how some movement tricks behave, which is why FPS matters in hard obbies.",
   "sections": {
+    "ai_perception": "Frame rate is not a visible object. From video frames, compare how much the character moves between frames: about 0.27 studs per frame at 60 fps and 0.067 at 240 fps at default WalkSpeed. A low or uneven frame rate shows as repeated or skipped frames and delayed jumps.",
     "how_it_works": "Roblox normally caps at 60 FPS, though newer clients let players choose higher caps in settings. Low FPS from lag can also make collisions miss or jumps feel delayed.",
     "timing": "Some movement tricks, especially flicks, wallhops and truss flicks, depend on what happens between frames, so their timing and strength change with frame rate.",
     "reliability": "Players and tower communities sometimes note whether a jump was done at 60 FPS or higher. Third-party FPS unlockers were historically a grey area; use built-in settings where possible."
   },
+  "params": {
+    "values": [
+      {
+        "name": "physics rate",
+        "value": 240,
+        "unit": "Hz",
+        "note": "independent of frame rate"
+      },
+      {
+        "name": "default frame cap",
+        "value": 60,
+        "unit": "fps",
+        "note": "newer clients let players choose higher caps"
+      },
+      {
+        "name": "distance per frame at 60 fps",
+        "value": 0.27,
+        "unit": "studs",
+        "note": "WalkSpeed 16"
+      }
+    ]
+  },
+  "physics": [
+    "physics_rate",
+    "travel_per_frame_60fps"
+  ],
   "difficulty": 3,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Counters left empty: frame rate changes how tricks behave, it gets past nothing.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "glitches.desync",
+    "techniques.wallhop",
+    "techniques.flick",
+    "techniques.truss_flick"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
+  "counters": [],
   "tags": [
     "fps",
     "frame rate",

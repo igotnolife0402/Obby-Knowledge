@@ -1,0 +1,77 @@
+{
+  "id": "foundations.dark_sections",
+  "category": "foundations",
+  "name": "Dark and low-visibility stages",
+  "aliases": [
+    "dark stage",
+    "blind stage",
+    "fog stage",
+    "lights out"
+  ],
+  "summary": "Stages with darkness, fog or flashing lights so you cannot easily see the next part.",
+  "sections": {
+    "recognize": "Lighting goes dark or foggy when you enter; parts glow faintly or only appear when lit.",
+    "ai_perception": "The whole frame turns dark, fogged or tinted, so ordinary platforms fade to near black at a short distance. Glowing (Neon) parts, particles and lit edges stay visible and mark either the path or hazards, so a glowing part is a cue but not proof which one it is. Compare brightness of the frame over time for flashing light cycles. Easily fooled by fog that hides distant platforms entirely (the camera sees nothing there), by dark decoys, and by neon decoration. Graphics quality changes how far fog is visible.",
+    "how_it_works": "The game changes Lighting (Brightness, ClockTime, FogEnd) locally or uses dark materials. Neon parts still glow in the dark, so hazards and paths are often neon. Graphics quality affects how far you can see in fog.",
+    "when_to_use": "Move slowly and use glowing parts as a guide. If allowed, raise graphics quality or brightness in your own settings to see further.",
+    "failures": [
+      "Jumping at nothing -> wait for the light cycle or use the glowing guide parts",
+      "Missing a part in fog -> walk to the edge and look before each jump"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Lighting.Brightness",
+        "value": "set per game",
+        "note": "Roblox property; lower is darker"
+      },
+      {
+        "name": "Lighting.ClockTime",
+        "value": "set per game",
+        "unit": "hours",
+        "note": "Time of day; night values are dark"
+      },
+      {
+        "name": "Lighting.FogEnd",
+        "value": "set per game",
+        "unit": "studs",
+        "note": "Distance at which fog is fully opaque"
+      },
+      {
+        "name": "Glowing parts",
+        "value": "Neon",
+        "note": "Material.Neon keeps glowing in the dark and is often used to mark the path or hazards"
+      }
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Lighting"
+  ],
+  "related": [
+    "obstacles.mazes",
+    "obstacles.leap_of_faith",
+    "skills.graphics_settings"
+  ],
+  "requires": [
+    "foundations.camera_and_shift_lock",
+    "foundations.studs_and_scale"
+  ],
+  "tags": [
+    "dark",
+    "visibility",
+    "fog",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do I see in dark obby stages?",
+      "a": "Follow glowing neon parts, move slowly, and try higher graphics quality, which can show more in fog."
+    }
+  ]
+}

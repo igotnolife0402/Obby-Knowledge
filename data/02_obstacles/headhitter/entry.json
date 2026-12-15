@@ -1,0 +1,96 @@
+{
+  "id": "obstacles.headhitter",
+  "category": "obstacles",
+  "name": "Headhitter jump",
+  "aliases": [
+    "ceiling jump",
+    "low ceiling jump",
+    "head hitter"
+  ],
+  "summary": "A jump under a low ceiling that cuts your jump height short.",
+  "sections": {
+    "recognize": "A part above the jump, a low ceiling.",
+    "ai_perception": "Look for a flat part directly above the jump path, close enough that the 5-stud character plus a jump would touch it. In a side view the gap between floor and ceiling looks only about two to three character heights; from behind, the ceiling can hide the landing or fill the top of the frame. Between frames, the character's rise stops abruptly and it drops sooner than normal. Transparent or invisible ceilings exist (see foundations.fake_and_invisible_parts), so a jump that is cut short by nothing visible may be one.",
+    "how_it_works": "A headhitter puts a part above the jump so your head hits it and you lose upward speed early. That shortens airtime and distance. Hitting the ceiling sends you down sooner, which some headhitters let you exploit for precise landings.",
+    "when_to_use": "Very low headhitters need you to walk off the edge instead of jumping.",
+    "timing": "Jump closer to the edge, and if possible jump from where the ceiling is highest.",
+    "failures": [
+      "Losing upward speed and distance on the ceiling -> jump closer to the edge, keep full speed, and jump from where the ceiling is highest if possible",
+      "Jumping early under the ceiling and bonking it before the edge -> walk to the edge first, then jump, so the ceiling is behind you when you rise"
+    ],
+    "variants": [
+      {
+        "setup": "Stickout headhitter",
+        "description": "A headhitter whose top platform is extended, so the ceiling sticks out past the edge of the platform you jump from instead of ending at it. The ceiling therefore also limits the air path out from the edge, as in obstacles.stickout. Name and layout come from the List of Jump Types on the JToH in Scratch wiki; its tier sizes are not documented in the sources used here."
+      }
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default jump rise",
+        "value": 7.2,
+        "unit": "studs",
+        "note": "JumpHeight default; a ceiling below the peak cuts this short"
+      },
+      {
+        "name": "R6 character height",
+        "value": 5,
+        "unit": "studs",
+        "note": "Head, torso and legs; the head reaches the ceiling before the feet reach the peak"
+      },
+      {
+        "name": "Ceiling clearance that starts to cut a default jump",
+        "value": "about 12.2",
+        "unit": "studs above the floor",
+        "note": "Derived: 5 studs of body plus 7.2 studs of rise. A ceiling lower than this clips the jump; the exact point depends on rig and avatar scale"
+      },
+      {
+        "name": "Ceiling height",
+        "value": "set per game",
+        "note": "Chosen by the builder; no default"
+      }
+    ]
+  },
+  "physics": [
+    "jump_height",
+    "character_height_r6",
+    "gravity",
+    "walk_speed"
+  ],
+  "steps": [
+    "Get full speed",
+    "Jump right at the edge",
+    "Hold forward; expect a flat, short arc"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "notes": "The 12.2 stud ceiling figure is derived from default sizes, not measured in game. How much speed is lost on a ceiling hit is not documented. The stickout headhitter is listed on the JToH in Scratch wiki; tiers for it are not documented here.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://jtoh-in-scratch.fandom.com/wiki/List_of_Jump_Types"
+  ],
+  "related": [
+    "foundations.movement_physics",
+    "obstacles.stickout",
+    "obstacles.wraparound",
+    "obstacles.long_jump"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "obstacles.long_jump",
+    "foundations.movement_physics",
+    "foundations.hitbox"
+  ],
+  "tags": [
+    "headhitter",
+    "ceiling",
+    "height"
+  ],
+  "qa": [
+    {
+      "q": "How do I do headhitter jumps?",
+      "a": "Get full speed and jump right at the very edge. The ceiling cuts your jump short, so you have less airtime than normal and cannot afford to jump early. Keep holding forward until you land."
+    }
+  ]
+}

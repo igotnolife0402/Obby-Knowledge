@@ -10,22 +10,81 @@
   "summary": "Waiting for a moving obstacle or platform to be in the right place, then jumping on the beat.",
   "sections": {
     "recognize": "Moving platforms, spinners, pushers, lasers, colour switches and anything that repeats on a cycle.",
+    "ai_perception": "Over several frames, watch the moving part and find its period: the time between repeats of the same position. A flat jump is about 32 frames at 60 fps; predict where the part will be 0.54 s after takeoff and compare with the landing. What can fool it: lag and ping make server-moved parts appear delayed or jittery, and some parts change pattern.",
     "how_it_works": "Most moving obstacles follow a fixed loop. A flat jump lasts about 0.54 s, so you must jump about half a second before the landing will be where you need it. Watching one full cycle tells you the safe window.",
     "when_to_use": "Every obstacle that moves on a loop. Wait rather than rush: the next cycle is only seconds away.",
+    "inputs": {
+      "pc": "Press Space at the cue; hold W the whole time.",
+      "mobile": "Tap the jump button at the cue while holding the stick forward.",
+      "controller": "Press A/Cross at the cue while holding the left stick forward."
+    },
     "timing": "Pick a fixed visual cue (for example the platform touching a wall) and jump when you see it. Jump about 0.5 s before the landing arrives.",
+    "camera": "Keep both the moving part and your landing in view; zoom out and use a side or high angle so you can see the whole cycle.",
     "failures": [
       "Jumping at the moment the platform arrives and missing -> jump half a second earlier",
       "Rushing into the first cycle -> watch one full loop first"
+    ],
+    "r6_vs_r15": "No documented difference; the timing depends on air time, not the rig.",
+    "reliability": "Works wherever moving parts follow a fixed loop; scripted random or changing patterns break it, and high ping makes what you see differ from the server. Not cheating."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Time to peak",
+        "value": 0.27,
+        "unit": "s"
+      },
+      {
+        "name": "Frames per flat jump at 60 fps",
+        "value": 32,
+        "unit": "frames",
+        "note": "0.54 x 60, about 32"
+      },
+      {
+        "name": "Part period, speed and path",
+        "value": "set per game",
+        "note": "Tweens, constraints or scripts decide it; no default"
+      },
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      }
     ]
   },
+  "physics": [
+    "air_time_flat",
+    "time_to_peak",
+    "walk_speed"
+  ],
   "difficulty": 3,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
-    "obstacles.moving_platform",
-    "obstacles.spinner",
-    "obstacles.pendulums"
+    "foundations.moving_platform",
+    "foundations.spinner",
+    "foundations.pendulums"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "foundations.movement_physics"
+  ],
+  "counters": [
+    "foundations.moving_platform",
+    "foundations.spinner",
+    "foundations.pendulums",
+    "foundations.pushers",
+    "foundations.lasers",
+    "foundations.color_switch"
   ],
   "tags": [
     "timing",

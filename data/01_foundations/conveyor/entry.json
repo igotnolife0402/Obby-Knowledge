@@ -1,0 +1,80 @@
+{
+  "id": "foundations.conveyor",
+  "category": "foundations",
+  "name": "Conveyor",
+  "aliases": [
+    "conveyor",
+    "moving floor",
+    "belt jump"
+  ],
+  "summary": "Jumping on or from conveyors that push your character.",
+  "sections": {
+    "recognize": "A long flat anchored part with arrows, stripes or a moving-belt texture pointing in one direction. Direction is often shown by texture or arrows on the conveyor.",
+    "ai_perception": "Look for a flat strip with repeated arrows, chevrons or stripes. If the texture scrolls between frames, the direction is the way the pattern moves; but many conveyors have a static texture, so judge by the character instead: with no input the character drifts along the strip. The part itself does not move, which separates it from a moving platform. Easily fooled by static arrow decals on a normal part (a conveyor look with no effect).",
+    "how_it_works": "Conveyors use AssemblyLinearVelocity on an anchored part to push anything standing on it. An anchored part does not move, but its AssemblyLinearVelocity acts as a surface velocity: the character's feet are dragged along it as if on a belt. Jumping off a conveyor keeps some of its push for the start of the jump. The strength is a per-game number set on that property; there is no default.",
+    "when_to_use": "Walking with a conveyor adds its speed to yours, letting you jump further. Walking against it slows you down. Read the conveyor's direction before committing.",
+    "failures": [
+      "Walking against a fast conveyor and making no progress -> step off to the side or time a jump to get across",
+      "Jumping late from a conveyor and falling short because the push ended at the edge -> jump from the very last stud, still moving with the belt",
+      "Mistaking a decorative arrow strip for a conveyor -> test with one step before relying on it"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "AssemblyLinearVelocity",
+        "value": "set per game",
+        "unit": "studs/s",
+        "note": "Set on the anchored part; the direction is the way the belt moves. No default."
+      },
+      {
+        "name": "Anchored",
+        "value": true,
+        "note": "Conveyor parts stay anchored; only the velocity is set"
+      },
+      {
+        "name": "Your WalkSpeed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Default; the belt speed adds to it when you walk with the belt (approximate)"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel"
+  ],
+  "steps": [
+    "Find which way the conveyor moves",
+    "Use it to gain speed if it moves your way",
+    "Jump from the edge and steer for the push"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "notes": "How much of the belt's speed carries into the jump is not documented; treat it as some of the push, not all.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  ],
+  "related": [
+    "foundations.moving_platform",
+    "foundations.ice",
+    "foundations.speed_pad"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "conveyor",
+    "moving",
+    "momentum",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do conveyors work in Roblox obbies?",
+      "a": "A conveyor is a part with a velocity set so it pushes anything standing on it. Walking with it makes you faster and lets you jump further; walking against it slows you down."
+    }
+  ]
+}

@@ -14,6 +14,7 @@
   "summary": "A trick that lets you jump again off the corner or edge of a wall by turning the camera about 45 degrees mid-air with shift lock.",
   "sections": {
     "recognize": "Where two walls meet, or at a wall edge, with a ledge too high for one jump.",
+    "ai_perception": "Needs a wall edge or a corner where two walls meet, with a ledge above that a single jump cannot reach (see jump up). In frames, the character is falling along the wall, the body rotates about 45 degrees toward the wall (the camera and character turn together with shift lock on), and the character rises again without standing on anything. Repeating shows a staircase of rises up the wall. A plain jump up shows a single arc; a truss climb shows the Climbing pose. A mid-air rise with no ground contact can look like an exploit, but wallhops only use normal controls.",
     "how_it_works": "A wallhop gives you a second jump from a wall. Roblox characters can only jump while the Humanoid thinks it is standing on something. During a roughly 45 degree shift lock turn against a wall edge, done on the way down from a jump, the character's body rotates into the wall and the Humanoid's floor check briefly finds it, so a jump is allowed. Repeating this climbs walls. It uses only normal controls and is not a hack.",
     "when_to_use": "Use it to climb to a ledge that is too high for one jump. Typical difficulty is 8/10.",
     "inputs": {
@@ -22,6 +23,12 @@
       "controller": "Right stick turn; very hard without shift lock."
     },
     "timing": "Face the wall and jump into it. On the way down, when your feet are roughly at the edge or intersection of the walls, turn the camera about 45 degrees with shift lock (or first person), press jump, and turn back.",
+    "camera": "Shift lock (or first person) so the character turns with the camera; the turn is about 45 degrees, then back.",
+    "failures": [
+      "Turn is not about 45 degrees -> use the comma and period alignment keys for a consistent 45 degree turn",
+      "Jump pressed at the wrong moment -> jump while the feet are at the wall edge or intersection on the way down",
+      "Standard setup fails on a headhitter or a sideways wall -> those need a different angle than the standard wallhop"
+    ],
     "variants": [
       {
         "setup": "Sideways wallhop",
@@ -32,8 +39,30 @@
         "description": "Needs a different angle than the standard wallhop."
       }
     ],
+    "r6_vs_r15": "The rig changes the hitbox and the exact behaviour of wall hops (see foundations.r6_vs_r15); the dataset does not say which rig is easier.",
     "reliability": "Allowed in many tower communities and some obbies are designed around it; banned as a skip in some games and treated as a skip by others. Timing, angle and success rate depend on wall shape, rig, frame rate and physics updates."
   },
+  "params": {
+    "values": [
+      {
+        "name": "camera turn",
+        "value": 45,
+        "unit": "degrees",
+        "note": "approximate"
+      },
+      {
+        "name": "alignment key step",
+        "value": 45,
+        "unit": "degrees",
+        "note": "comma then period while holding W"
+      }
+    ]
+  },
+  "physics": [
+    "alignment_key_step",
+    "jump_height",
+    "max_rise"
+  ],
   "steps": [
     "Turn on shift lock",
     "Face the wall edge and jump into it",
@@ -45,11 +74,24 @@
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Gaps: timing in seconds, success rate, mobile or controller specifics beyond 'hard'. The ground check explanation is the community explanation, not verified against Roblox source.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
+    "glitches.exploits_vs_glitches",
+    "foundations.r6_vs_r15",
+    "obstacles.headhitter"
+  ],
+  "requires": [
     "techniques.flick",
+    "foundations.camera_and_shift_lock",
     "foundations.alignment_keys",
     "foundations.humanoid_states",
-    "glitches.exploits_vs_glitches"
+    "foundations.hitbox"
+  ],
+  "counters": [
+    "obstacles.jump_up"
   ],
   "tags": [
     "wallhop",

@@ -10,7 +10,8 @@
   ],
   "summary": "How to play obbies well on a phone or tablet, where precise movement and camera control are harder.",
   "sections": {
-    "how_it_works": "The default touch controls are a dynamic thumbstick on the left and a jump button on the right; the camera turns by dragging on the screen. There is no default shift lock on mobile, so some games add a button. Holding the jump button re-jumps on landing like holding Space.",
+    "ai_perception": "Mobile frames show on-screen touch controls: the thumbstick appears at the bottom left and the jump button at the bottom right, and a thumb or finger can cover part of the course. The small screen makes parts and gaps look smaller, so measure against the 5-stud character instead of guessing. Camera drags in empty screen space turn the view smoothly; pinch zooms. A lower frame rate on weak devices can drop frames.",
+    "how_it_works": "The default touch controls are a dynamic thumbstick on the left and a jump button on the right; the camera turns by dragging on the screen. Shift lock is not on by default on mobile; some setups offer it through the settings menu and some games add a button. Holding the jump button re-jumps on landing like holding Space.",
     "when_to_use": "Use small thumbstick pushes for lineups, use a game's shift lock button when available, and play hard towers on a tablet or larger screen if possible.",
     "inputs": {
       "mobile": "Left thumb on the stick, right thumb on jump; drag with a third finger or the right thumb to turn the camera."
@@ -21,12 +22,47 @@
       "Accidental camera turns -> drag only in empty screen space"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Thumbstick",
+        "value": "left side of screen"
+      },
+      {
+        "name": "Jump button",
+        "value": "bottom right"
+      },
+      {
+        "name": "Camera",
+        "value": "drag on empty screen space; pinch to zoom"
+      },
+      {
+        "name": "Camera zoom range",
+        "value": "0.5 to 400",
+        "unit": "studs",
+        "note": "Default range"
+      }
+    ]
+  },
+  "physics": [
+    "camera_zoom_range",
+    "walk_speed"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Corrected: the earlier text said there is no default shift lock on mobile; docs/roblox_foundations.txt §9 says it is available through the settings menu on some setups.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.controls",
+    "techniques.tap_walking"
+  ],
+  "requires": [
+    "foundations.controls",
+    "foundations.camera_and_shift_lock",
     "techniques.tap_walking"
   ],
   "tags": [

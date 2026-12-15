@@ -12,6 +12,7 @@
   "summary": "Blocks, balls, cylinders, wedges and meshes all give a different standing area, and rounded shapes are much smaller to land on than they look.",
   "sections": {
     "recognize": "Spheres and cylinders used as stepping stones, poles, pipes, logs and mushroom-shaped meshes. Their visible size is larger than their safe landing area.",
+    "ai_perception": "Shape shows in silhouette and shading: round outlines and gradients mean a ball, cylinder or mesh, straight edges mean a block. Judge the standing area from above, not from the side. A mesh's visible detail may differ from its collision shape, which no screenshot shows. What can fool it: a rounded mesh with box collision looks rounder than it behaves, and a big ball looks like a big platform but only its top is usable.",
     "how_it_works": "Only the top of a curved surface is flat enough to stand on. On a ball, the safe area shrinks to a small circle near the top; landing off-centre makes you slide or tip off the side. A cylinder lying on its side acts like a thin beam along its length. A standing cylinder is a round platform: its corners are missing compared with a block of the same width. Mesh parts may use a simplified collision box (CollisionFidelity Box or Hull) that does not match what you see, so you can stand on 'air' or fall through visible detail.",
     "when_to_use": "Aim for the exact centre of round parts and land with little sideways movement. Treat side-lying cylinders as tightrope beams.",
     "camera": "Look from above (zoom out, tilt down) to judge the centre of a ball or cylinder.",
@@ -35,13 +36,44 @@
       }
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Safe standing area on a ball",
+        "value": "not documented",
+        "note": "Only the top is flat enough; the exact size depends on the ball and the approach"
+      },
+      {
+        "name": "MeshPart.CollisionFidelity",
+        "value": "set per game",
+        "note": "Default, Box, Hull or PreciseConvexDecomposition; Box and Hull differ from the visible shape"
+      },
+      {
+        "name": "R6 torso width",
+        "value": 2,
+        "unit": "studs",
+        "note": "about 4 with arms"
+      }
+    ]
+  },
+  "physics": [
+    "character_width_r6",
+    "default_part_size"
+  ],
   "difficulty": 3,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/MeshPart"
+  ],
   "related": [
-    "techniques.precision_jump",
-    "techniques.tightrope",
+    "obstacles.precision_jump",
+    "obstacles.tightrope",
+    "foundations.hitbox"
+  ],
+  "requires": [
     "foundations.hitbox"
   ],
   "tags": [

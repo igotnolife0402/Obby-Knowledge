@@ -9,13 +9,30 @@
   ],
   "summary": "Walking up small ledges without jumping because the Humanoid steps up automatically.",
   "sections": {
+    "ai_perception": "Look for a low ledge or stair in a frame: if the rise is clearly below the hip height of the character (the legs), the character walks up it with no jump pose. If the rise is larger the character plays the jump animation. Steps and small bumps are easy to misread as obstacles, so check the character's height next to them.",
     "how_it_works": "The Humanoid can step up onto small ledges and stairs without jumping, because it keeps the character at hip height above whatever the floor check finds. Small raised parts can be walked onto directly. This also means you sometimes get pulled up onto edges you only clipped.",
     "r6_vs_r15": "How high you can step depends on the rig and its hip height."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Maximum step height",
+        "value": "set per game",
+        "note": "depends on Humanoid.HipHeight and the rig; not a fixed documented number"
+      }
+    ]
+  },
   "difficulty": 1,
   "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
-    "glitches.step_boost"
+    "glitches.step_boost",
+    "foundations.hitbox"
+  ],
+  "requires": [
+    "foundations.hitbox"
   ],
   "tags": [
     "stairs",

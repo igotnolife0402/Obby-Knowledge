@@ -11,6 +11,7 @@
   ],
   "summary": "Obby inputs differ on PC, mobile and controller, and PC has the most precise tools.",
   "sections": {
+    "ai_perception": "Not visible as an object. The platform can be inferred from the on-screen UI (virtual thumbstick and jump button on mobile, hotbar and mouse cursor on PC) and from how the camera turns: smooth analog turning means controller or mobile, fast exact turns and 45 degree steps mean PC. Holding jump shows as the character landing and instantly jumping again.",
     "how_it_works": "On every platform movement is relative to the camera. Holding jump re-jumps automatically as soon as you land, which is used for fast jump chains.",
     "inputs": {
       "pc": "W A S D or arrow keys to move, Space to jump, hold right mouse button and drag to turn the camera, scroll or I/O to zoom, Shift toggles shift lock (if the game allows it), comma/period rotate the camera in 45 degree steps.",
@@ -18,6 +19,16 @@
       "controller": "Left stick to move, A (Xbox) or Cross (PlayStation) to jump, right stick to turn the camera. No default shift lock, and stick turning is slower than a mouse, so flick-based tricks are much harder."
     }
   },
+  "physics": [
+    "alignment_key_step"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.camera_and_shift_lock",
+    "foundations.alignment_keys"
+  ],
   "tags": [
     "controls",
     "pc",

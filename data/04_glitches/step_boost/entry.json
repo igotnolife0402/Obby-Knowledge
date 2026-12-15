@@ -9,17 +9,41 @@
   ],
   "summary": "Getting slightly more height by jumping while the Humanoid is stepping up a ledge.",
   "sections": {
+    "ai_perception": "A small ledge or stair the character is walking onto, with the jump pressed right as the character is being lifted by the step-up. In frames the character rises slightly higher than a normal jump, about the height of one step more. The effect is small and hard to see; compare peak height with the default 7.2 studs.",
     "how_it_works": "When the Humanoid steps up onto a small ledge it moves the character upward. Jumping at that moment can add the step-up movement to the jump, giving a little extra height.",
     "when_to_use": "It is small but can matter on jumps that are just barely too high.",
     "r6_vs_r15": "Results vary by rig.",
     "reliability": "Small and inconsistent. Results vary with physics changes, and depend on frame rate."
   },
+  "params": {
+    "values": [
+      {
+        "name": "default jump height",
+        "value": 7.2,
+        "unit": "studs",
+        "note": "baseline the boost adds to; the boost size is not documented"
+      }
+    ]
+  },
+  "physics": [
+    "jump_height",
+    "max_rise"
+  ],
   "difficulty": 6,
   "version": "both",
   "works_in_most_games": false,
   "considered_cheating": false,
-  "related": [
-    "foundations.step_up"
+  "notes": "Gap: the size of the boost is not documented. Counters obstacles.jump_up: original entry says it matters on jumps that are barely too high.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "requires": [
+    "foundations.step_up",
+    "foundations.humanoid_states",
+    "foundations.movement_physics"
+  ],
+  "counters": [
+    "obstacles.jump_up"
   ],
   "tags": [
     "step",

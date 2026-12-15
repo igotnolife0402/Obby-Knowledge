@@ -1,0 +1,88 @@
+{
+  "id": "foundations.buttons_and_doors",
+  "category": "foundations",
+  "name": "Buttons and doors",
+  "aliases": [
+    "button",
+    "key door",
+    "switch",
+    "lever",
+    "pressure plate"
+  ],
+  "summary": "Stages where you must press a button, step on a plate or collect a key to open a door or make platforms appear.",
+  "sections": {
+    "recognize": "Coloured buttons on the floor or walls, keys or orbs, doors or barriers matching their colour.",
+    "ai_perception": "Look for a part with a distinct colour or label on the floor or wall and a door, wall or barrier in the same colour. After the character touches the button, compare frames: the matching door becomes transparent or moves, or hidden platforms appear. If the path is blocked and no other route exists, a button, plate or key is probably elsewhere in the stage. Per-player doors change only on your screen, so another player's door may look different. Easily fooled by decorative buttons that do nothing and by a door that opened earlier for another player.",
+    "how_it_works": "Touching the button runs a script that opens a door, makes platforms solid or starts a timer. Many are per-player (only you see the change); others are shared for the whole server. Timed buttons close again after a few seconds. The trigger is usually the part's Touched event (the character's body part touches it) or a ClickDetector or ProximityPrompt; which one is used is chosen by the builder.",
+    "when_to_use": "Look for the button first when a path is blocked. On timed buttons, plan the route before pressing, then move straight away.",
+    "failures": [
+      "Door closes before you reach it -> learn the route first, then press and go",
+      "Nothing happens after pressing -> it may be server-wide and already active, or need a full step onto it"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Trigger",
+        "value": "Touched",
+        "note": "Usually the Touched event of the button part; ClickDetector and ProximityPrompt are also used (set per game)"
+      },
+      {
+        "name": "Open time",
+        "value": "set per game",
+        "unit": "s",
+        "note": "How long a timed door stays open; script wait, no default"
+      },
+      {
+        "name": "Door state change",
+        "value": "set per game",
+        "note": "Usually Transparency and CanCollide on the door part, or a moved position"
+      },
+      {
+        "name": "Scope",
+        "value": "per player or whole server",
+        "note": "Chosen by the builder; see how_it_works"
+      },
+      {
+        "name": "Default part size",
+        "value": "4 x 1 x 2",
+        "unit": "studs",
+        "note": "Size of a new Part, a common starting size for buttons"
+      }
+    ]
+  },
+  "physics": [
+    "default_part_size",
+    "walk_speed"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+    "https://create.roblox.com/docs/reference/engine/classes/ClickDetector",
+    "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt"
+  ],
+  "related": [
+    "foundations.special_parts",
+    "foundations.color_switch"
+  ],
+  "requires": [
+    "foundations.hitbox",
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "puzzle",
+    "button",
+    "door",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "Why is the door not opening in this obby?",
+      "a": "Most doors need a matching button, plate or key elsewhere in the stage. Find it and touch it fully."
+    }
+  ]
+}

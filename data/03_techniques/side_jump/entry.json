@@ -10,6 +10,7 @@
   "summary": "Jumping sideways with shift lock on, keeping the camera facing the wall or path while moving left or right.",
   "sections": {
     "recognize": "Jumps along a wall, between platforms placed to your side, or where facing the gap would hide the landing.",
+    "ai_perception": "With shift lock the body faces the camera direction while it moves sideways, so its facing and its path do not match: it appears to slide, with the camera slightly over the shoulder. In frames the path runs perpendicular to the body's facing. What can fool it: without shift lock the body turns into the movement, which looks like a forward jump.",
     "how_it_works": "With shift lock, A and D move the character directly sideways at full WalkSpeed while it keeps facing the camera, so the jump distance is the same as a forward jump. The body's narrow 1-stud side leads, which helps squeeze past walls.",
     "when_to_use": "Jumps along walls, wrap setups, and short sideways gaps where you want to keep watching something in front of you.",
     "inputs": {
@@ -17,20 +18,66 @@
       "mobile": "Use the game's shift lock button, then push the stick sideways and jump.",
       "controller": "No default shift lock; turn the camera so the target is sideways and move the stick sideways."
     },
+    "timing": "Same as a forward jump: press Space as the feet reach the edge while holding A or D. The 0.54 s flat jump still applies, so make sideways corrections in the last 0.1 to 0.2 s at most.",
     "camera": "Keep the camera pointing at the wall or path you are following, with the landing visible at the side of the screen.",
     "failures": [
       "Body turning into the jump -> shift lock was off",
       "Misjudging the distance -> the landing is at the edge of the screen; turn the camera a little toward it"
+    ],
+    "r6_vs_r15": "No documented difference in distance. On R6 the body is 2 studs wide and 1 stud deep, so the narrow side leads in a shift-lock side jump; R15 widths vary with body scale.",
+    "reliability": "Works in most games that allow shift lock; where it is disabled, turn the camera and use normal movement instead. Not considered cheating."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Sideways speed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "walking sideways uses the same WalkSpeed"
+      }
     ]
   },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel",
+    "character_width_r6"
+  ],
   "difficulty": 3,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.camera_and_shift_lock",
-    "techniques.wraparound",
+    "obstacles.wraparound",
     "foundations.character_facing"
+  ],
+  "requires": [
+    "foundations.camera_and_shift_lock",
+    "foundations.character_facing"
+  ],
+  "counters": [
+    "obstacles.wraparound",
+    "obstacles.zigzag_jumps"
   ],
   "tags": [
     "shift lock",

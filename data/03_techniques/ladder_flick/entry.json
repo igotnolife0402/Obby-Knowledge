@@ -8,6 +8,7 @@
   ],
   "summary": "A fast camera flick plus jump while climbing a ladder that launches you up off it, acting like an extra jump.",
   "sections": {
+    "ai_perception": "Look for a character in the Climbing pose on a ladder (arms up, body flat against the rungs, moving up). The cue is a sudden sideways body rotation plus a push off the ladder in the next frames, followed by an arc away from it. The arc ends higher or further than a plain jump off would. Ladders made of stacked rungs look like thin evenly spaced bars; a TrussPart looks like a lattice, so check which one it is.",
     "how_it_works": "The rotation pulls the character off the ladder while the climb is still active, which produces a jump from the ladder that goes higher or further than a normal jump off, acting like an extra jump.",
     "when_to_use": "Used to reach platforms above or beside the top of a ladder and in Tower of Hell and JToH-style towers.",
     "inputs": {
@@ -16,7 +17,22 @@
       "controller": "Right stick, much harder."
     },
     "timing": "Climb a ladder with shift lock on, then flick the camera fast to one side (commonly to the right) and press jump at the same moment.",
+    "camera": "Shift lock on while climbing; camera flicks quickly to one side (commonly right) as jump is pressed.",
+    "failures": [
+      "Launch is weaker or different than expected -> strength and timing vary between games, rigs and updates, so practise in the specific game",
+      "Jump and flick not at the same moment -> press jump at the instant the flick starts"
+    ],
+    "r6_vs_r15": "Results can differ between rigs; the exact difference is not documented here.",
     "reliability": "Strength and timing vary between games, rigs and Roblox updates. Behavior changes with physics updates; practice in the specific game."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "camera flick direction",
+        "value": "right (commonly)",
+        "note": "community description"
+      }
+    ]
   },
   "steps": [
     "Climb the ladder with shift lock on",
@@ -28,10 +44,22 @@
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Community descriptions only; no external source verified. Gap: r6_vs_r15 specifics.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "techniques.truss_flick",
+    "techniques.truss_jump"
+  ],
+  "requires": [
+    "foundations.trusses_and_ladders",
+    "foundations.camera_and_shift_lock",
     "techniques.flick",
-    "obstacles.trusses_and_ladders"
+    "foundations.humanoid_states"
+  ],
+  "counters": [
+    "foundations.trusses_and_ladders"
   ],
   "tags": [
     "ladder",

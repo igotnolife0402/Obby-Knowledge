@@ -1,0 +1,100 @@
+{
+  "id": "foundations.bounce_pad",
+  "category": "foundations",
+  "name": "Bounce pad",
+  "aliases": [
+    "jump pad",
+    "trampoline",
+    "launch pad",
+    "boost pad"
+  ],
+  "summary": "A pad that launches your character upward or forward.",
+  "sections": {
+    "recognize": "A flat pad, often bright and glowing (Neon material), sometimes with an arrow or spring look, that sits on the floor of a platform. Jump pads are usually about the size of a normal platform tile or smaller.",
+    "ai_perception": "Look for a brightly coloured flat tile (often green, blue or pink Neon) with an arrow or spring texture, often with a particle effect. The decisive cue is motion: right after the character touches it, the next frames show the character rising much faster and higher than a normal jump, with no jump input. A normal jump peaks about 7.2 studs (a bit more than the 5 stud character height); a pad launch peaks clearly higher. The same look is used by speed pads and teleporters, so confirm by watching the effect, not the colour. Steep camera angles hide the pad's top texture.",
+    "how_it_works": "Bounce pads set the character's velocity or JumpPower on touch to launch it. A script on the pad listens for Touched and then sets the character's AssemblyLinearVelocity (for example a new upward Y speed), or briefly raises Humanoid.JumpPower or JumpHeight and forces a jump. Hitting the pad with forward momentum usually carries that momentum into the launch. If the launch is a velocity v straight up, the rise is about v squared divided by (2 x gravity), so a launch of 100 studs/s at default gravity 196.2 rises about 25 studs (physics formula, not a measured Roblox value).",
+    "when_to_use": "Steer in the air to land on the target. Walk on at the angle and speed you want to keep, because forward momentum carries into the launch. Do not hold jump on pads that also modify jump strength unless you want to re-jump on landing.",
+    "failures": [
+      "Overshooting the target because you walked onto the pad too fast -> release forward in the air; air control is full by default, so you can slow to a stop mid-air",
+      "Landing short because you touched the pad's edge -> step onto the middle of the pad; some pads only fire once per touch and the launch direction can depend on where you hit it",
+      "Pad does nothing on the second try -> many pad scripts use a short cooldown (debounce); step off and on again"
+    ],
+    "variants": [
+      {
+        "setup": "Straight up",
+        "description": "Some bounce pads launch the character straight up."
+      },
+      {
+        "setup": "Forward",
+        "description": "Some bounce pads launch the character forward."
+      }
+    ],
+    "game_changes": "Launch strength is decided by the pad's script, so changed WalkSpeed, gravity or jump settings change the trajectory: lower Workspace.Gravity makes the same launch rise higher and last longer, higher WalkSpeed makes the forward travel longer. Speed or gravity coils stack with it."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Launch speed",
+        "value": "set per game",
+        "unit": "studs/s",
+        "note": "Set by the pad's script on AssemblyLinearVelocity (or via Humanoid.JumpPower / JumpHeight). No Roblox default exists."
+      },
+      {
+        "name": "Default jump for comparison",
+        "value": 7.2,
+        "unit": "studs",
+        "note": "Humanoid.JumpHeight default; a pad is only useful when it beats this"
+      },
+      {
+        "name": "Default gravity",
+        "value": 196.2,
+        "unit": "studs/s^2",
+        "note": "Workspace.Gravity; sets how high and how long a launch lasts"
+      },
+      {
+        "name": "Pad cooldown",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Usually a script debounce; no default"
+      }
+    ]
+  },
+  "physics": [
+    "gravity",
+    "jump_height",
+    "jump_power",
+    "walk_speed"
+  ],
+  "steps": [
+    "Walk or drop onto the pad",
+    "Steer in the air toward the target"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "notes": "Naming overlap: 'boost pad' is used for both bounce pads and speed pads by some players; this dataset keeps speed-changing pads in foundations.speed_pad. Exact launch numbers always depend on the game.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
+  "related": [
+    "foundations.speed_pad",
+    "foundations.coils_and_items",
+    "obstacles.jump_up"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "bounce",
+    "launch",
+    "pad",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "What is a jump pad in an obby?",
+      "a": "A jump pad or bounce pad launches you into the air when you touch it, usually higher than a normal jump. Steer in the air to land where you want."
+    }
+  ]
+}

@@ -9,9 +9,22 @@
   ],
   "summary": "Jumping off a truss to reach another truss or a platform.",
   "sections": {
+    "ai_perception": "Character in the Climbing pose on a truss, then a jump arc away from it in the following frames. The direction of the arc shows where the camera was aimed. The target is a platform or another truss within a short arc of the climbing character. Truss colour and size are set by the game (TrussPart), so rely on the lattice look.",
     "how_it_works": "While climbing a truss, pressing jump pushes you backward away from the truss. Truss-to-truss jumps chain climbs. At the top of a truss you can jump while still climbing to get a bit more height before landing on the platform above.",
     "when_to_use": "To reach a platform behind you, climb to the right height and jump. To reach a platform to the side, turn the camera (with shift lock) so the jump direction points where you want before jumping.",
-    "camera": "To jump to the side, turn the camera with shift lock so the jump direction points where you want before jumping."
+    "inputs": {
+      "pc": "Press Space while climbing; use W A S D and the camera to steer in the air.",
+      "mobile": "Press the jump button while climbing; steer with the thumbstick.",
+      "controller": "Press A (Xbox) or Cross (PlayStation) while climbing; steer with the left stick."
+    },
+    "timing": "Climb to the needed height first, then press jump. Jumping while still climbing at the top gives a bit more height before landing on the platform above.",
+    "camera": "To jump to the side, turn the camera with shift lock so the jump direction points where you want before jumping.",
+    "failures": [
+      "Jump pushes you backward, away from the target -> aim the camera (with shift lock for sideways) before jumping",
+      "Landing short of the platform above -> jump at the top of the truss to get a bit more height"
+    ],
+    "r6_vs_r15": "Not documented; no rig difference is known.",
+    "reliability": "Standard movement, works in most games that have trusses; not cheating."
   },
   "steps": [
     "Climb to the needed height",
@@ -20,9 +33,23 @@
   ],
   "difficulty": 3,
   "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "Gaps: jump distance off a truss, timing in seconds.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "techniques.truss_flick",
-    "obstacles.trusses_and_ladders"
+    "techniques.truss_glide"
+  ],
+  "requires": [
+    "foundations.trusses_and_ladders",
+    "foundations.camera_and_shift_lock",
+    "foundations.humanoid_states"
+  ],
+  "counters": [
+    "foundations.trusses_and_ladders"
   ],
   "tags": [
     "truss",

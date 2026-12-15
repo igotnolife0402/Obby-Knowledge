@@ -11,19 +11,48 @@
   "summary": "The number on the leaderboard that shows your current stage, usually saved so you keep your progress after leaving.",
   "sections": {
     "recognize": "A 'Stage' column on the player list in the top right.",
+    "ai_perception": "The counter is a 'Stage' number in the player list or leaderboard at the top right. In a frame sequence it goes up by one right after the character touches a new checkpoint, which is how an agent can confirm progress; read it with text recognition. It can be hidden or collapsed by the game or on small screens, and a lagging DataStore save is not visible at all, so a rejoin is the only proof it saved. The number can differ from the visible stage count when a game skips numbers or has bonus stages.",
     "how_it_works": "The game stores your stage in a leaderstats value and moves your spawn to that stage's checkpoint. Most games save it with DataStores, so rejoining puts you back on that stage. Some games do not save, or reset on purpose in hard modes.",
     "when_to_use": "Check it to confirm a checkpoint registered before you leave or attempt a risky section.",
     "failures": [
       "Progress lost after leaving -> the game does not save or saved before the last checkpoint; wait a moment after a checkpoint before leaving"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Leaderboard value name",
+        "value": "Stage",
+        "note": "Common convention: an IntValue named Stage inside a Folder named leaderstats on the Player; the name is chosen per game"
+      },
+      {
+        "name": "Saved stage",
+        "value": "set per game",
+        "note": "Stored with DataStoreService, if the game saves at all"
+      },
+      {
+        "name": "Save timing",
+        "value": "set per game",
+        "note": "Save on PlayerRemoving and at server shutdown is a common choice; see building.checkpoint_script"
+      }
+    ]
+  },
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "https://create.roblox.com/docs/players/leaderboards",
+    "https://create.roblox.com/docs/reference/engine/classes/DataStoreService"
+  ],
   "related": [
-    "obstacles.checkpoints",
-    "building.checkpoint_script"
+    "foundations.checkpoints",
+    "building.checkpoint_script",
+    "courses.stage_skips"
+  ],
+  "requires": [
+    "foundations.checkpoints",
+    "courses.what_is_an_obby"
   ],
   "tags": [
     "stage",

@@ -1,0 +1,91 @@
+{
+  "id": "foundations.lasers",
+  "category": "foundations",
+  "name": "Lasers and timed hazards",
+  "aliases": [
+    "laser",
+    "laser beam",
+    "timed laser",
+    "laser grid",
+    "blinking kill brick"
+  ],
+  "summary": "Kill beams that switch on and off or move on a pattern, requiring you to pass during the gap.",
+  "sections": {
+    "recognize": "Thin neon beams between two emitters, often red, that flicker or blink with a sound.",
+    "ai_perception": "Look for thin glowing (Neon) beams between two emitter parts, usually red. In consecutive frames the beam appears and disappears (a blink on a regular rhythm) or sweeps back and forth. Count frames between on and off to get the cycle. A faint or dim beam may still be dangerous. Easily fooled by decorative beams that never kill, and by a beam that looks off (Transparency high) but still kills because only its CanTouch or script check matters.",
+    "how_it_works": "A script toggles a thin kill part's Transparency and its touch check on a timer, or moves it back and forth. When on, touching it kills. Some only look off but still kill; watch carefully for a faint glow.",
+    "when_to_use": "Watch a full cycle, then move through right as it turns off. For moving lasers, jump or step over low beams.",
+    "timing": "Start moving just before it turns off so you are past it during the whole off window.",
+    "failures": [
+      "Dying as it turns back on -> start earlier and do not stop in its path",
+      "Walking into a 'dim' laser -> treat faint glow as still deadly"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "On time",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Timer in the script"
+      },
+      {
+        "name": "Off time",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Window to cross; measure it by watching a full cycle"
+      },
+      {
+        "name": "Transparency when off",
+        "value": "set per game",
+        "note": "1 is invisible; some beams only dim"
+      },
+      {
+        "name": "Safe margin",
+        "value": 1,
+        "unit": "stud",
+        "note": "Foundations rule of thumb: leave about 1 stud around kill parts; any body part touching counts"
+      },
+      {
+        "name": "Default walk speed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Distance you cover during the off window = 16 x seconds"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "health"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  ],
+  "related": [
+    "foundations.kill_bricks",
+    "techniques.timed_jump"
+  ],
+  "requires": [
+    "foundations.kill_bricks",
+    "foundations.hitbox",
+    "techniques.timed_jump"
+  ],
+  "tags": [
+    "laser",
+    "timing",
+    "kill brick",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do you get through lasers in obbies?",
+      "a": "Watch the on/off rhythm, then cross right as the laser turns off without stopping in its path."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "obstacles.chain_jumps",
+  "category": "obstacles",
+  "name": "Jump chains",
+  "aliases": [
+    "chain jumping",
+    "rhythm jumps",
+    "consecutive jumps"
+  ],
+  "summary": "Several jumps in a row with no stopping, where rhythm matters.",
+  "sections": {
+    "recognize": "Many stages are a series of identical jumps.",
+    "ai_perception": "Look for a row of near-identical platforms with equal spacing, often the same colour and size, going away from the camera. Between frames the character lands and leaves the ground again almost at once, so it is rarely standing still. Fixed spacing means one rhythm repeats; spacing that changes means the rhythm changes. From behind the character, platforms further ahead look smaller, so judge gap size against the 5-stud-tall character, not against screen pixels.",
+    "how_it_works": "Stopping between jumps loses speed and can make the next gap too long, so jumping as soon as you land keeps full speed.",
+    "timing": "Find the rhythm: jump as soon as you land so you keep full speed. Holding the jump button re-jumps automatically the moment the character lands, which makes the rhythm exact.",
+    "camera": "Keep the camera fixed with shift lock to stay straight.",
+    "failures": [
+      "Stopping between jumps loses speed and can make the next gap too long -> jump again right after landing and keep holding forward"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s",
+        "note": "Time between landings when chaining flat jumps at the same height"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear (see obstacles.long_jump)"
+      },
+      {
+        "name": "Gap spacing",
+        "value": "set per game",
+        "note": "Chosen by the builder with part positions; no default"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel"
+  ],
+  "steps": [
+    "Keep shift lock on and the camera fixed",
+    "Jump again right after landing",
+    "Keep holding forward"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "obstacles.normal_jump",
+    "obstacles.long_jump"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "foundations.movement_physics",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "rhythm",
+    "chain",
+    "speed"
+  ],
+  "qa": [
+    {
+      "q": "How do I do many jumps in a row without falling?",
+      "a": "Keep shift lock on with a fixed camera so you move straight, and jump again right after each landing to keep your speed. Do not stop between jumps."
+    }
+  ]
+}

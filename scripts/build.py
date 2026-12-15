@@ -6,6 +6,9 @@ Layout:
     data/<NN>_<category>/<slug>/images/x.png   an image
     data/<NN>_<category>/<slug>/images/x.txt   its description (same name, .txt)
 
+    data/physics.json                          default physics numbers entries point to
+    data/tiers.json                            ordered difficulty tier names for params.tiers
+
 The number prefix sets the learning order; the category name is the folder name without it.
 An entry's id is <category>.<slug>.
 """
@@ -25,10 +28,12 @@ SECTIONS = list(SECTION_PROPS)
 INPUT_KEYS = list(SECTION_PROPS["inputs"]["properties"])
 FOLDER_RE = re.compile(r"^(\d\d)_([a-z0-9_]+)$")
 ID_RE = re.compile(r"^[a-z0-9_]+\.[a-z0-9_]+$")
-IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+PHYSICS = json.loads((DATA / "physics.json").read_text(encoding="utf-8"))
+TIERS = json.loads((DATA / "tiers.json").read_text(encoding="utf-8"))["tiers"]
 SYSTEM = "You are an expert Roblox obby player. You know how every obstacle, jump, trick and mechanic works and how to complete it."
 TITLES = {
-    "recognize": "How to recognise it", "how_it_works": "How it works", "when_to_use": "When to use it",
+    "recognize": "How to recognise it", "ai_perception": "Spotting it from screenshots", "how_it_works": "How it works", "when_to_use": "When to use it",
     "inputs": "Inputs", "timing": "Timing", "camera": "Camera", "failures": "Common failures",
     "variants": "Setups", "r6_vs_r15": "R6 vs R15", "game_changes": "When the game changes the settings",
     "reliability": "Reliability and legitimacy",
@@ -59,6 +64,29 @@ def check_sections(s, where, errors):
                 errors.append(f"{where} sections.variants must be a list of {{setup, description}}")
         elif not isinstance(v, str) or not v.strip():
             errors.append(f"{where} sections.{k} must be a non-empty string")
+
+
+def check_params(pr, where, errors):
+    if not isinstance(pr, dict) or set(pr) - {"values", "tiers"}:
+        errors.append(f"{where} params may only hold values and tiers")
+        return
+    for v in pr.get("values", []):
+        if not isinstance(v, dict) or not v.get("name") or v.get("value") in (None, "") or set(v) - {"name", "value", "unit", "note"}:
+            errors.append(f"{where} params.values items need name and value (optional unit, note)")
+    tr = pr.get("tiers")
+    if tr is not None:
+        if not isinstance(tr, dict) or not tr.get("measure") or not tr.get("unit") or not tr.get("levels"):
+            errors.append(f"{where} params.tiers needs measure, unit and levels")
+            return
+        last = -1
+        for lv in tr["levels"]:
+            if lv.get("tier") not in TIERS:
+                errors.append(f"{where} params.tiers tier '{lv.get('tier')}' is not in data/tiers.json")
+                continue
+            i = TIERS.index(lv["tier"])
+            if i < last:
+                errors.append(f"{where} params.tiers levels must go from easiest to hardest")
+            last = i
 
 
 def collect_images(folder, e, where, errors):
@@ -128,24 +156,41 @@ def load():
             if d is not None and not (isinstance(d, int) and 1 <= d <= 10):
                 errors.append(f"{where} difficulty must be 1-10")
             check_sections(e["sections"], where, errors)
+            if "params" in e:
+                check_params(e["params"], where, errors)
+            for key in e.get("physics", []):
+                if key.startswith("_") or key not in PHYSICS:
+                    errors.append(f"{where} physics key '{key}' is not in data/physics.json")
             e["images"] = collect_images(folder, e, where, errors)
             e["_order"] = order
             entries.append(e)
     names = {}
     for e in entries:
-        for r in e.get("related", []):
-            if r not in seen:
-                errors.append(f"{e['id']}: related id '{r}' does not exist")
-            elif r == e["id"]:
-                errors.append(f"{e['id']}: related lists itself")
+        for field in ("related", "requires", "counters"):
+            for r in e.get(field, []):
+                if r not in seen:
+                    errors.append(f"{e['id']}: {field} id '{r}' does not exist")
+                elif r == e["id"]:
+                    errors.append(f"{e['id']}: {field} lists itself")
         for n in [e["name"]] + e["aliases"]:
             other = names.setdefault(n.lower(), e["id"])
             if other != e["id"]:
                 errors.append(f"{e['id']}: name/alias '{n}' is also used by {other}; merge them into one entry")
+    by_id = {e["id"]: e for e in entries}
+    for e in entries:
+        for c in e.get("counters", []):
+            if c in by_id and by_id[c]["category"] not in ("foundations", "obstacles"):
+                errors.append(f"{e['id']}: counters '{c}' must be a special part (foundations) or an obstacle")
+    for e in entries:
+        e["countered_by"] = sorted(x["id"] for x in entries if e["id"] in x.get("counters", []))
     return entries, errors
 
 
-def as_text(e):
+def fmt(v, unit=""):
+    return f"{v} {unit}".strip()
+
+
+def as_text(e, names=None):
     """Flatten an entry's sections into readable training text."""
     parts = [f"{e['name']}: {e['summary']}"]
     for k in SECTIONS:
@@ -161,11 +206,45 @@ def as_text(e):
         else:
             body = v
         parts.append(f"## {TITLES[k]}\n{body}")
+    pr = e.get("params", {})
+    if pr.get("values"):
+        parts.append("## Numbers\n" + "\n".join(
+            f"- {v['name']}: {fmt(v['value'], v.get('unit', ''))}" + (f" ({v['note']})" if v.get("note") else "") for v in pr["values"]))
+    if pr.get("tiers"):
+        tr = pr["tiers"]
+        parts.append(f"## {tr['measure'].capitalize()} by difficulty ({tr['unit']})\n" + "\n".join(
+            f"- {lv['tier']}: {lv['value']}" for lv in tr["levels"]) + (f"\n{tr['note']}" if tr.get("note") else ""))
+    if e.get("physics"):
+        parts.append("## Default physics it depends on\n" + "\n".join(
+            f"- {PHYSICS[k]['description']}: {fmt(PHYSICS[k]['value'], PHYSICS[k]['unit'])}" for k in e["physics"]))
+    names = names or {}
+    for field, title in (("requires", "Learn first"), ("counters", "Gets past"), ("countered_by", "Beaten with")):
+        if e.get(field):
+            parts.append(f"## {title}\n" + ", ".join(names.get(x, x) for x in e[field]))
     if e.get("steps"):
         parts.append("## Steps\n" + "\n".join(f"{i}. {s}" for i, s in enumerate(e["steps"], 1)))
     if e.get("notes"):
         parts.append(f"## Notes\n{e['notes']}")
     return "\n\n".join(parts)
+
+
+def write_spacing_table(entries):
+    """dist/spacing_by_tier.md: one row per tier, one column per obstacle measure (for builders and for the AI)."""
+    cols = [e for e in entries if e.get("params", {}).get("tiers")]
+    lines = ["# Obstacle spacing by difficulty tier", "",
+             "Generated by scripts/build.py from each entry's params.tiers. Default physics (WalkSpeed 16, JumpHeight 7.2, gravity 196.2). Community estimates: ratings vary by about one tier between players.", ""]
+    if cols:
+        lines.append("| Tier | " + " | ".join(f"{e['name']}: {e['params']['tiers']['measure']} ({e['params']['tiers']['unit']})" for e in cols) + " |")
+        lines.append("|---" * (len(cols) + 1) + "|")
+        for tier in TIERS:
+            row = [next((str(lv["value"]) for lv in e["params"]["tiers"]["levels"] if lv["tier"] == tier), "") for e in cols]
+            if any(row):
+                lines.append(f"| {tier} | " + " | ".join(row) + " |")
+        lines.append("")
+        for e in cols:
+            if e["params"]["tiers"].get("note"):
+                lines.append(f"- {e['name']}: {e['params']['tiers']['note']}")
+    (DIST / "spacing_by_tier.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -174,15 +253,16 @@ def main():
         print("\n".join(errors))
         sys.exit(1)
     entries.sort(key=lambda e: (e.pop("_order"), e["id"]))
+    names = {e["id"]: e["name"] for e in entries}
     DIST.mkdir(exist_ok=True)
     pairs = images = 0
     with open(DIST / "obby_knowledge.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for e in entries:
-            f.write(json.dumps({**e, "text": as_text(e)}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({**e, "text": as_text(e, names)}, ensure_ascii=False) + "\n")
     with open(DIST / "obby_qa.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for e in entries:
             convs = [(q["q"], q["a"]) for q in e["qa"]]
-            convs.append((f"Explain {e['name']} in Roblox obbies.", as_text(e)))
+            convs.append((f"Explain {e['name']} in Roblox obbies.", as_text(e, names)))
             for q, a in convs:
                 row = {"id": e["id"], "category": e["category"], "messages": [
                     {"role": "system", "content": SYSTEM},
@@ -199,6 +279,7 @@ def main():
                        "recognize": e["sections"].get("recognize", "")}
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 images += 1
+    write_spacing_table(entries)
     cats = []
     for e in entries:
         if e["category"] not in cats:

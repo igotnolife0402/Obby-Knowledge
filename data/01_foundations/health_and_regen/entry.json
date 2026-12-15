@@ -12,6 +12,7 @@
   "summary": "Characters have 100 health by default and slowly regenerate; kill bricks set health to 0 while damage parts only remove some.",
   "sections": {
     "recognize": "A health bar in the top right (if the game shows it); parts that hurt without killing, often dark red, purple or spiky.",
+    "ai_perception": "Many games show a health bar (green, shrinking toward red) at the top right or above the character; read it from the HUD, not the world. A damage part usually looks like a kill brick (red, orange, purple or spiky) but the bar drops in steps instead of the character dying. Regeneration is slow (about 1 health per second), so an empty bar takes about 100 s to refill. What can fool it: games hide or replace the default health UI.",
     "how_it_works": "Humanoid.MaxHealth is 100 by default. The default Health script heals 1% of MaxHealth every second (1 health/s) while not dead. A kill brick usually sets Health to 0 instantly. A damage part removes a fixed amount per touch, often with a short cooldown, so brushing it once may be survivable but standing on it drains you. There is no fall damage unless the game adds it. When Health reaches 0 the character dies and respawns after Players.RespawnTime (default 5 s).",
     "when_to_use": "On damage-part stages, check your health before a risky section and wait to regenerate if it is low. Cross damage floors quickly instead of standing on them.",
     "failures": [
@@ -20,14 +21,52 @@
     ],
     "game_changes": "Games can change MaxHealth, remove regeneration, add fall damage or make every hazard instant-kill."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default Health and MaxHealth",
+        "value": 100,
+        "unit": "hp"
+      },
+      {
+        "name": "Default regeneration",
+        "value": 1,
+        "unit": "hp/s",
+        "note": "1% of MaxHealth per second from the default Health script; not stated in the foundations file, so check the game"
+      },
+      {
+        "name": "Players.RespawnTime default",
+        "value": 5,
+        "unit": "s",
+        "note": "obbies often lower it to 0 to 2 s"
+      },
+      {
+        "name": "Damage per touch of a damage part",
+        "value": "set per game",
+        "note": "Chosen by the builder's script; there is no default"
+      }
+    ]
+  },
+  "physics": [
+    "health",
+    "respawn_time"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "The 1 health per second regeneration figure comes from the default Health script, not from docs/roblox_foundations.txt; it was not independently verified here.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
   "related": [
-    "obstacles.kill_bricks",
+    "foundations.kill_bricks",
     "foundations.resetting",
     "foundations.void_and_fall_height"
+  ],
+  "requires": [
+    "foundations.kill_bricks"
   ],
   "tags": [
     "health",

@@ -10,7 +10,8 @@
   "summary": "Roblox characters keep full steering in the air, so you can change direction and speed mid-jump at full WalkSpeed.",
   "sections": {
     "recognize": "Any jump: the moment your feet leave the ground you are using air control. It matters most on jumps that land on small, offset or moving parts.",
-    "how_it_works": "By default a Humanoid moves at full WalkSpeed (16 studs/s) in whatever direction is held, on the ground and in the air alike. There is no momentum to carry: releasing the key stops horizontal movement almost at once, and pressing a new direction changes course almost at once. Vertical movement is set only by the jump and gravity (196.2 studs/s²), so air control changes where you land, never how high you go. Over a 0.54 s flat jump you can cover up to about 8.7 studs in any mix of directions, for example 6 studs forward then 2 studs sideways.",
+    "ai_perception": "In frames after takeoff, the character's screen position keeps changing as long as a direction is held and stops moving horizontally the frame after release while it still falls. A bent path in the air (seen from above) means the player is steering. From behind, sideways drift is hard to see: judge it against the landing part. Depth is easy to misjudge from a low camera angle.",
+    "how_it_works": "By default a Humanoid moves at full WalkSpeed (16 studs/s) in whatever direction is held, on the ground and in the air alike. There is no momentum to carry: releasing the key stops horizontal movement almost at once, and pressing a new direction changes course almost at once. Vertical movement is set only by the jump and gravity (196.2 studs/s²), so air control changes where you land, never how high you go. Over a 0.54 s flat jump the root can move up to about 8.7 studs in any mix of directions, for example 6 studs forward then 2 studs sideways (root travel; edge to edge gaps skilled players clear are larger, about 10 to 13 studs).",
     "when_to_use": "Use it to correct a jump that is drifting off line, to curve around a pole or wall, to line up with a part that is not straight ahead, and to stop over a tiny landing. Do not rely on it to add distance: you cannot go faster than WalkSpeed in the air.",
     "inputs": {
       "pc": "WASD while airborne; tap A or D for small sideways corrections.",
@@ -26,14 +27,57 @@
     ],
     "game_changes": "Higher WalkSpeed gives more air control and more distance; lower gravity gives more air time, so more total steering. Some games script momentum or reduce air control; test a few jumps first."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Default Gravity",
+        "value": 196.2,
+        "unit": "studs/s^2"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Air control strength",
+        "value": "full",
+        "note": "Default is full WalkSpeed in any held direction; games that script momentum or reduce air control change it"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "gravity",
+    "air_time_flat",
+    "flat_jump_travel"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.movement_physics",
     "foundations.acceleration_and_stopping",
     "techniques.air_stop"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.acceleration_and_stopping"
   ],
   "tags": [
     "air control",

@@ -10,6 +10,7 @@
   ],
   "summary": "How obbies track a player's stage and respawn them at the right checkpoint.",
   "sections": {
+    "ai_perception": "From frames, a working checkpoint shows as a distinct pad or SpawnLocation (often recoloured on touch, but that is a builder choice) and the stage number in the leaderboard rises by one after touching it. After a death the character reappears at the last checkpoint, not at the start, which confirms it registered. A checkpoint that looks the same as decoration, or a touched checkpoint of a lower number that changes nothing, can fool an agent; if nothing changes after a touch, step off and on again. For AI-readable courses give each checkpoint the same colour and a tag (see building.ai_readable_design).",
     "how_it_works": "The common pattern: number each checkpoint part (1, 2, 3...). When a player touches one whose number is exactly their stage + 1, set their leaderstats Stage to it. When the character spawns (CharacterAdded), move it on top of the checkpoint matching their stage. Save Stage with a DataStore when they leave and load it when they join. SpawnLocations with teams are an older, simpler method.",
     "when_to_use": "Every obby with more than a few stages. Only accept the next stage number so players cannot skip by touching later checkpoints.",
     "failures": [
@@ -18,14 +19,58 @@
       "Progress not saving -> save on PlayerRemoving and on server shutdown"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Accepted stage",
+        "value": "current stage + 1",
+        "note": "Only the next number counts, so touching later checkpoints cannot skip stages"
+      },
+      {
+        "name": "SpawnLocation ForceField Duration (default)",
+        "value": 10,
+        "unit": "s",
+        "note": "Blocks damage from weapons but not kill-brick scripts that set Health directly"
+      },
+      {
+        "name": "Respawn delay (default)",
+        "value": 5,
+        "unit": "s",
+        "note": "Players.RespawnTime; obbies often lower it to 0 to 2 s"
+      },
+      {
+        "name": "Spawn height above checkpoint",
+        "value": "set per game",
+        "note": "A few studs above the part so the character does not spawn inside it"
+      }
+    ]
+  },
+  "physics": [
+    "respawn_time",
+    "health"
+  ],
   "difficulty": 3,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/SpawnLocation",
+    "https://create.roblox.com/docs/reference/engine/classes/DataStoreService"
+  ],
   "related": [
-    "obstacles.checkpoints",
+    "foundations.checkpoints",
     "courses.stage_counter",
-    "building.building_basics"
+    "building.building_basics",
+    "building.ai_readable_design",
+    "building.kill_brick_script",
+    "courses.stage_skips"
+  ],
+  "requires": [
+    "building.building_basics",
+    "building.anchoring_and_collision",
+    "foundations.checkpoints",
+    "courses.stage_counter"
   ],
   "tags": [
     "studio",

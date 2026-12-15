@@ -9,20 +9,75 @@
   ],
   "summary": "Ordering stages so the obby gets harder gradually, with easier breaks, instead of random spikes.",
   "sections": {
-    "how_it_works": "Players learn each mechanic best when it first appears in an easy form, then harder versions. A good curve rises slowly, adds one new idea at a time, and puts short easy stages after hard ones so players recover. Long, hard stages without checkpoints feel unfair.",
+    "ai_perception": "An AI can judge where it is on the curve by measuring parts against the 5-stud character: gap length in studs, wall or overhang size, and moving-part speed, then comparing with the per-tier sizes in dist/spacing_by_tier.md. Stage length and the number of checkpoints show pacing; a long stretch with no checkpoint is a spike. Sizes that look easy can be hard because of camera angle or moving parts, and the table covers only plain-part jump layouts, not special parts such as ice or kill bricks.",
+    "how_it_works": "Players learn each mechanic best when it first appears in an easy form, then harder versions. A good curve rises slowly, adds one new idea at a time, and puts short easy stages after hard ones so players recover. Long, hard stages without checkpoints feel unfair.\n\nSizes per tier: for a jump layout, the gap or overhang sizes for each difficulty tier are in dist/spacing_by_tier.md, generated from the params.tiers of obstacles.long_jump, obstacles.stickout and obstacles.wraparound (for example, the long jump gap grows from 0 to 2 studs at Effortless to about 13 studs at the top tiers). They are community estimates and the sources disagree by about one tier. Tier names are in data/tiers.json and are explained in courses.difficulty_scale. These sizes assume default WalkSpeed 16, JumpHeight 7.2 and Gravity 196.2; if the game changes them, re-measure.",
     "when_to_use": "When ordering stages and when placing checkpoints. Put the hardest jump near the start of a stage rather than the end, so failure costs less time.",
     "failures": [
       "Players quit at one stage -> it is a spike; split it or move it later",
       "Obby feels boring -> introduce a new mechanic every few stages"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Difficulty tiers",
+        "value": 15,
+        "unit": "tiers",
+        "note": "Effortless to Nil, listed in data/tiers.json; names follow the tower obby (JToH) community scale"
+      },
+      {
+        "name": "Per-tier sizes",
+        "value": "see dist/spacing_by_tier.md",
+        "note": "Generated from params.tiers of obstacles.long_jump, obstacles.stickout and obstacles.wraparound"
+      },
+      {
+        "name": "Casual gap limit",
+        "value": "about 8",
+        "unit": "studs",
+        "note": "Normal gaps in casual obbies with default stats (docs/roblox_foundations.txt §4)"
+      },
+      {
+        "name": "Hard flat gap range in towers",
+        "value": "10 to 13",
+        "unit": "studs",
+        "note": "Edge to edge, default stats; flat jump root travel is only 8.7 studs"
+      },
+      {
+        "name": "Difficulty per stage",
+        "value": "set per game",
+        "note": "Chosen by the builder; use the tier names and sizes above as a guide"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "jump_height",
+    "gravity",
+    "flat_jump_travel",
+    "max_rise"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "dist/spacing_by_tier.md",
+    "data/tiers.json"
+  ],
   "related": [
     "building.design_tips",
-    "courses.difficulty_scale"
+    "courses.difficulty_scale",
+    "obstacles.long_jump",
+    "obstacles.stickout",
+    "obstacles.wraparound",
+    "building.ai_readable_design",
+    "building.playtesting"
+  ],
+  "requires": [
+    "building.building_basics",
+    "courses.difficulty_scale",
+    "obstacles.long_jump"
   ],
   "tags": [
     "design",

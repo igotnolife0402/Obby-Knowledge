@@ -1,46 +1,115 @@
 {
   "id": "foundations.swimming",
   "category": "foundations",
-  "name": "Swimming in water",
+  "name": "Water and swimming",
   "aliases": [
     "terrain water",
     "swim",
-    "water stage"
+    "water stage",
+    "swimming",
+    "water"
   ],
-  "summary": "Roblox terrain water switches the character into a swimming state where it floats and moves in 3D, unlike blue parts that only look like water.",
+  "summary": "Roblox Terrain water switches the character into a swimming state where it floats and moves in 3D, unlike blue parts that only look like water.",
   "sections": {
-    "recognize": "Terrain water has waves, transparency and a surface you sink into. A flat blue part named 'water' is usually just a floor or a kill brick.",
-    "how_it_works": "When a Humanoid enters terrain water it changes to the Swimming state. It floats, moves in the direction the camera is pointing when you hold forward (so you can swim up and down by looking), and jump pushes upward. Leaving the water at the surface returns it to normal movement. Swimming speed is roughly the WalkSpeed scale, but exact numbers are not documented. Parts are never swimmable: a blue part only behaves as whatever the builder scripted, often a kill brick.",
-    "when_to_use": "Look up and hold forward to rise, then jump at the surface to climb onto a ledge. Do not jump into blue parts assuming they are safe water.",
+    "recognize": "A blue or green volume of Terrain water, usually in a pool, lake or river stage, with waves and a surface line. It is part of Terrain, not a plain part. A flat blue part named 'water' is usually just a floor or a kill brick.",
+    "ai_perception": "Look for a transparent blue or green surface with waves or reflections and a visible waterline. When the character enters, the frames show a swimming pose and the character floats at the surface instead of standing; no feet touch the ground. Under water the screen tints. Easily fooled by blue glass or plastic that looks like water but is solid, and by a kill brick coloured as water.",
+    "how_it_works": "Terrain water puts the Humanoid in the Swimming state. Pressing jump rises in the water and the movement keys swim in the camera direction (docs/roblox_foundations.txt, section 8). Swim speed is not documented in the foundations file; treat it as slower than walking. By default the character does not drown or take damage; obbies add that with scripts (a timer, a kill part, or a Swimming-state check). Water appearance is set on Terrain (WaterColor, WaterTransparency, WaterWaveSize, WaterWaveSpeed, WaterReflectance). Water made of normal parts is not Terrain water and does not make you swim. Looking up while holding forward swims upward; leaving the water at the surface returns normal movement.",
+    "when_to_use": "Swim across to the next shore, then leave at a low edge or ledge by jumping. Obbies rarely rely on swimming, but some water stages exist. Look up and hold forward to rise, then jump at the surface to climb onto a ledge. Do not jump into blue parts assuming they are safe water.",
     "inputs": {
       "pc": "W toward where the camera looks; Space to rise.",
       "mobile": "Thumbstick plus jump to rise.",
       "controller": "Left stick plus A/Cross to rise."
     },
     "failures": [
-      "Unable to climb out onto a ledge -> swim to the surface right next to it and jump",
-      "Dying in 'water' -> it was a scripted kill part, not terrain water"
+      "Stuck at a high ledge -> swim to a lower edge or ramp; jump at the ledge to climb out",
+      "Dying because a script kills in water -> do not stay in; leave quickly",
+      "Swimming the wrong way because the camera direction is the swim direction -> point the camera where you want to go",
+      "Expecting a normal jump in water -> jump rises instead; time your exit jump at the edge",
+      "Dying in 'water' -> it may be a scripted kill part, not Terrain water"
     ],
-    "game_changes": "Games can add oxygen timers, currents or damage to water by script."
+    "variants": [
+      {
+        "setup": "Swim stage",
+        "description": "Water between platforms that you must cross by swimming."
+      },
+      {
+        "setup": "Deadly water",
+        "description": "Water treated as a kill zone by a script."
+      },
+      {
+        "setup": "Fake water",
+        "description": "A blue part that looks like water but is solid or deadly; see foundations.fake_and_invisible_parts."
+      }
+    ],
+    "game_changes": "How WalkSpeed and jump settings affect swimming is not documented here. The game can disable swimming or add oxygen timers, currents or damage by script."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Humanoid state",
+        "value": "Swimming",
+        "note": "Entered in Terrain water"
+      },
+      {
+        "name": "Swim speed",
+        "value": "not documented",
+        "note": "Slower than walking; depends on WalkSpeed in an undocumented way"
+      },
+      {
+        "name": "Water properties",
+        "value": "set per game",
+        "note": "Terrain.WaterColor, WaterTransparency, WaterWaveSize, WaterWaveSpeed, WaterReflectance"
+      },
+      {
+        "name": "Drowning",
+        "value": "none by default",
+        "note": "Games add it with scripts (verify in the target game)"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "gravity"
+  ],
+  "steps": [
+    "Enter the water",
+    "Point the camera where you want to go and hold forward",
+    "Press jump to rise to the surface",
+    "Leave at a low edge"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
-  "notes": "Swim speed and buoyancy depend on engine version and are not documented; measure them in the game.",
+  "notes": "Swim speed and exact water physics are not documented in this dataset. 'Swimming' is a state, so it is kept as an alias. That drowning needs a script reflects Roblox having no built-in drowning; verify in the target game. Swim speed and buoyancy depend on engine version and are not documented; measure them in the game.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
   "related": [
     "foundations.humanoid_states",
-    "obstacles.kill_bricks"
+    "foundations.kill_bricks",
+    "foundations.fake_and_invisible_parts"
+  ],
+  "requires": [
+    "foundations.humanoid_states",
+    "foundations.controls"
   ],
   "tags": [
     "water",
     "swimming",
-    "terrain"
+    "terrain",
+    "special part"
   ],
   "qa": [
     {
-      "q": "How do you swim up in Roblox?",
-      "a": "Point the camera up and hold forward, or press jump to rise. At the surface, jump to get out onto a ledge."
+      "q": "How do you swim in a Roblox obby?",
+      "a": "Walk into Terrain water and your character swims. Movement keys swim in the camera direction, so point the camera up and hold forward to rise, or press jump. At the surface, jump to get out onto a ledge."
+    },
+    {
+      "q": "Can you drown in Roblox water?",
+      "a": "Not by default; there is no built-in drowning. Some obbies add it with scripts or use water as a kill zone."
     },
     {
       "q": "Why did the water kill me?",

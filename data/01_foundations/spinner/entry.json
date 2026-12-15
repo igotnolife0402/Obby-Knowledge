@@ -1,0 +1,99 @@
+{
+  "id": "foundations.spinner",
+  "category": "foundations",
+  "name": "Spinner",
+  "aliases": [
+    "spinner",
+    "rotating bar",
+    "kill spinner"
+  ],
+  "summary": "Jumping over or timing around a rotating kill bar.",
+  "sections": {
+    "recognize": "A rotating bar, often a kill brick, sweeping across a platform or around a central post.",
+    "ai_perception": "Look for a long thin bar attached to a central hub, usually red or neon. Between frames the bar's angle changes while the hub stays put; the bar's tip travels faster than its middle. Estimate the period by counting frames between two passes of the same angle. The bar's height above the floor (low enough to jump, too tall to jump) decides the solution. Fooled by static decoration that looks like a bar, and by a spinner whose tip is partly off-screen.",
+    "how_it_works": "A spinner sweeps a rotating bar across a platform. It is usually an anchored part rotated by a script (CFrame every frame) or a part driven by a HingeConstraint motor or AngularVelocity, so it spins around a hub. The tip moves faster than the middle: tip speed = angular speed (rad/s) x distance from the hub in studs. Often the bar is also a kill brick (foundations.kill_bricks), but some only push you off the platform.",
+    "when_to_use": "Either jump straight up just before it reaches you so it passes under your feet, or move through the gap after it passes.",
+    "timing": "Jump just before the bar reaches you. A default jump keeps you in the air about 0.54 s, so the bar must pass under you within that window. Tall spinners need a well-timed jump at the peak.",
+    "failures": [
+      "Jumping too early and landing on the bar -> wait until the bar is one body width away",
+      "Standing still in the path and being swept off or killed -> keep moving and pick the gap after the bar passes",
+      "Standing near the tip where the bar moves fastest -> stay near the hub, where the bar is slow"
+    ],
+    "variants": [
+      {
+        "setup": "Tall spinner",
+        "description": "Needs a well-timed jump at the peak."
+      },
+      {
+        "setup": "On a rotating platform",
+        "description": "Some spinners are on rotating platforms that also carry you."
+      }
+    ],
+    "game_changes": "Higher WalkSpeed gives you less time to line up; higher jump or lower gravity gives you more air time per jump, which makes tall spinners easier."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Angular speed",
+        "value": "set per game",
+        "unit": "rad/s",
+        "note": "HingeConstraint.AngularVelocity or AngularVelocity.AngularVelocity, or the per-frame CFrame turn in the script"
+      },
+      {
+        "name": "Bar length / radius",
+        "value": "set per game",
+        "unit": "studs"
+      },
+      {
+        "name": "Bar height above floor",
+        "value": "set per game",
+        "unit": "studs",
+        "note": "Compare with default jump rise 7.2 studs"
+      },
+      {
+        "name": "Default air time",
+        "value": 0.54,
+        "unit": "s",
+        "note": "The window for jumping over a bar"
+      }
+    ]
+  },
+  "physics": [
+    "air_time_flat",
+    "jump_height",
+    "walk_speed"
+  ],
+  "steps": [
+    "Watch the spinner's speed",
+    "Jump just before the bar reaches you",
+    "Land after it passes"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/HingeConstraint",
+    "https://create.roblox.com/docs/reference/engine/classes/AngularVelocity"
+  ],
+  "related": [
+    "foundations.kill_bricks",
+    "foundations.moving_platform",
+    "foundations.seesaw"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.hitbox"
+  ],
+  "tags": [
+    "spinner",
+    "timing",
+    "hazard",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do I get past spinners in an obby?",
+      "a": "Watch the spinner's speed, then jump just before the bar reaches you so it passes under your feet, or follow behind it after it passes."
+    }
+  ]
+}

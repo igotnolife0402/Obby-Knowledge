@@ -8,6 +8,7 @@
   ],
   "summary": "Obbies come in several formats: stage, tower, difficulty chart, troll, escape, speedrun, and themed obbies.",
   "sections": {
+    "ai_perception": "The format shows in the first frames: numbered stage signs and checkpoint pads mean a stage obby; one tall column with few checkpoints means a tower; colour-coded stage bands mean a difficulty chart obby. Troll obbies are not recognisable from one frame because the fake floors and invisible kill parts look like normal parts (see foundations.fake_and_invisible_parts).",
     "how_it_works": "Obbies come in several formats, listed under variants.",
     "variants": [
       {
@@ -41,6 +42,14 @@
     ],
     "game_changes": "Many games also sell skip-stage passes, speed coils and gravity coils."
   },
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "courses.tower_obbies",
+    "foundations.checkpoints",
+    "foundations.fake_and_invisible_parts"
+  ],
   "tags": [
     "basics",
     "genre",

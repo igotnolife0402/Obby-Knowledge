@@ -9,6 +9,7 @@
   ],
   "summary": "Working out exactly why each death happened and changing one thing on the next try.",
   "sections": {
+    "ai_perception": "A death is visible as the character breaking apart, a health bar emptying, and then the camera and character resetting to the checkpoint. To find the cause, look at the last frames before the death: where the character was relative to the platform edge at takeoff, whether movement was still held, the camera angle, and whether any moving part was near. Too-early or too-late jumps show as the takeoff point being far from or past the edge. Lag can look like a rubber-band jump back, which can fool this analysis.",
     "how_it_works": "Most deaths fall into a few causes: jumped too early or late, released forward too early, wrong camera angle, misjudged distance, rushed a moving obstacle, or lag. Naming the cause tells you the fix. Changing one thing per attempt shows what works.",
     "when_to_use": "After every death on a hard jump, and especially after three deaths in a row at the same spot.",
     "failures": [
@@ -16,13 +17,55 @@
       "Blaming lag every time -> check whether the jump was really the problem first"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Deaths in a row before analysing",
+        "value": 3,
+        "unit": "deaths",
+        "note": "Existing guidance: after three deaths in a row at the same spot"
+      },
+      {
+        "name": "Respawn delay (default)",
+        "value": 5,
+        "unit": "s",
+        "note": "Players.RespawnTime; obbies often lower it to 0 to 2 s"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s",
+        "note": "Compare your timing with this at default stats"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs"
+      }
+    ]
+  },
+  "physics": [
+    "respawn_time",
+    "air_time_flat",
+    "flat_jump_travel",
+    "walk_speed"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "skills.practice_routine",
     "glitches.desync"
+  ],
+  "requires": [
+    "foundations.ledge_jump_timing",
+    "foundations.air_control",
+    "foundations.resetting",
+    "foundations.checkpoints"
   ],
   "tags": [
     "practice",

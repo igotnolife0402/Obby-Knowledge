@@ -1,75 +1,315 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Obby Knowledge entry",
-  "description": "One technique, obstacle or concept. The sections are the fixed questions an AI needs answered to recognise it and complete it in a real obby.",
+  "description": "One special part, obstacle, technique or concept. The sections are the fixed questions an AI needs answered to recognise it and complete it in a real obby.",
   "type": "object",
-  "required": ["id", "category", "name", "aliases", "summary", "sections", "tags", "qa"],
+  "required": [
+    "id",
+    "category",
+    "name",
+    "aliases",
+    "summary",
+    "sections",
+    "tags",
+    "qa"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$", "description": "<category>.<folder name>" },
-    "category": { "type": "string", "description": "Folder name without its number prefix, e.g. techniques for 03_techniques" },
-    "name": { "type": "string" },
-    "aliases": { "type": "array", "items": { "type": "string" }, "description": "Names players really use; never invented ones" },
-    "summary": { "type": "string", "description": "One sentence" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$",
+      "description": "<category>.<folder name>"
+    },
+    "category": {
+      "type": "string",
+      "description": "Folder name without its number prefix, e.g. techniques for 03_techniques"
+    },
+    "name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Names players really use; never invented ones"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence"
+    },
     "sections": {
       "type": "object",
-      "required": ["how_it_works"],
+      "required": [
+        "how_it_works"
+      ],
       "additionalProperties": false,
       "properties": {
-        "recognize": { "type": "string", "description": "How to spot it in a course: shapes, sizes, colours, layout, what the camera sees" },
-        "how_it_works": { "type": "string", "description": "The mechanics: what happens and why, with real numbers" },
-        "when_to_use": { "type": "string", "description": "Situations where this is the right choice, and when not to use it" },
+        "recognize": {
+          "type": "string",
+          "description": "How to spot it in a course: shapes, sizes, colours, layout, what the camera sees"
+        },
+        "ai_perception": {
+          "type": "string",
+          "description": "How an AI spots it from screenshots or video frames: screen-space cues, colours, motion between frames, what is hidden by the camera, and what can fool it"
+        },
+        "how_it_works": {
+          "type": "string",
+          "description": "The mechanics: what happens and why, with real numbers"
+        },
+        "when_to_use": {
+          "type": "string",
+          "description": "Situations where this is the right choice, and when not to use it"
+        },
         "inputs": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "pc": { "type": "string" },
-            "mobile": { "type": "string" },
-            "controller": { "type": "string" }
+            "pc": {
+              "type": "string"
+            },
+            "mobile": {
+              "type": "string"
+            },
+            "controller": {
+              "type": "string"
+            }
           }
         },
-        "timing": { "type": "string", "description": "When to press what, in seconds or relative to the jump" },
-        "camera": { "type": "string", "description": "Where the camera should be and what it has to do" },
-        "failures": { "type": "array", "items": { "type": "string" }, "description": "Each item: what goes wrong -> how to fix it" },
+        "timing": {
+          "type": "string",
+          "description": "When to press what, in seconds or relative to the jump"
+        },
+        "camera": {
+          "type": "string",
+          "description": "Where the camera should be and what it has to do"
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Each item: what goes wrong -> how to fix it"
+        },
         "variants": {
           "type": "array",
           "description": "Different setups of the same technique (not separate techniques)",
           "items": {
             "type": "object",
-            "required": ["setup", "description"],
+            "required": [
+              "setup",
+              "description"
+            ],
             "additionalProperties": false,
-            "properties": { "setup": { "type": "string" }, "description": { "type": "string" } }
+            "properties": {
+              "setup": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
           }
         },
-        "r6_vs_r15": { "type": "string", "description": "How the rig changes it" },
-        "game_changes": { "type": "string", "description": "How changed WalkSpeed, gravity, jump or items change it" },
-        "reliability": { "type": "string", "description": "Does it still work, was it patched, does it work in most games, is it considered cheating" }
+        "r6_vs_r15": {
+          "type": "string",
+          "description": "How the rig changes it"
+        },
+        "game_changes": {
+          "type": "string",
+          "description": "How changed WalkSpeed, gravity, jump or items change it"
+        },
+        "reliability": {
+          "type": "string",
+          "description": "Does it still work, was it patched, does it work in most games, is it considered cheating"
+        }
       }
     },
-    "steps": { "type": "array", "items": { "type": "string" } },
-    "difficulty": { "type": "integer", "minimum": 1, "maximum": 10 },
-    "version": { "enum": ["R6", "R15", "both"] },
-    "works_in_most_games": { "type": "boolean" },
-    "considered_cheating": { "type": "boolean" },
-    "notes": { "type": "string", "description": "Caveats, patch history, uncertainty" },
-    "related": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$" } },
-    "tags": { "type": "array", "items": { "type": "string" } },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Measurable numbers for this part or obstacle",
+      "properties": {
+        "values": {
+          "type": "array",
+          "description": "Sizes, speeds, periods and limits",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tiers": {
+          "type": "object",
+          "required": [
+            "measure",
+            "unit",
+            "levels"
+          ],
+          "additionalProperties": false,
+          "description": "How the main measure scales with difficulty (tier names from data/tiers.json)",
+          "properties": {
+            "measure": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "levels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "tier",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "tier": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "physics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Keys of data/physics.json this entry depends on"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "version": {
+      "enum": [
+        "R6",
+        "R15",
+        "both"
+      ]
+    },
+    "works_in_most_games": {
+      "type": "boolean"
+    },
+    "considered_cheating": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Caveats, patch history, uncertainty"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "URLs or files the facts come from"
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+      },
+      "description": "Entries to learn first: the foundations and techniques this needs"
+    },
+    "counters": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+      },
+      "description": "Obstacles or special parts this technique or glitch gets past (the build adds the reverse as countered_by)"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "qa": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["q", "a"],
+        "required": [
+          "q",
+          "a"
+        ],
         "additionalProperties": false,
-        "properties": { "q": { "type": "string" }, "a": { "type": "string" } }
+        "properties": {
+          "q": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          }
+        }
       }
     },
     "images": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["file"],
-        "properties": { "file": { "type": "string" }, "description": { "type": "string" } }
+        "required": [
+          "file"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
       }
     }
   }

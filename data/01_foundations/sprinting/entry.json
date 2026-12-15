@@ -11,7 +11,8 @@
   "summary": "There is no default sprint in Roblox; some obbies add one by raising WalkSpeed while a key is held, which makes jumps longer.",
   "sections": {
     "recognize": "A 'Sprint' button on screen, a stamina bar, or a game tip saying Shift or Ctrl to run.",
-    "how_it_works": "Default movement is always WalkSpeed 16. A sprint script usually raises WalkSpeed to about 20 to 32 while held. Because jump distance is WalkSpeed × air time, sprinting at 24 turns an 8.7 stud max jump into about 13 studs. If Shift is used for sprint, the game may move shift lock to another key or turn it off.",
+    "ai_perception": "Look for a Sprint button, a stamina bar or a key tip, or for motion: a sprinting character covers more distance per frame (at WalkSpeed 24 about 0.4 studs per frame at 60 fps versus 0.27) and animations speed up. Without UI, compare distance per frame against the 0.27 stud baseline. What can fool it: speed pads and coils also change speed without a sprint key.",
+    "how_it_works": "Default movement is always WalkSpeed 16. A sprint script usually raises WalkSpeed to about 20 to 32 while held. Because jump distance is WalkSpeed × air time, sprinting at 24 turns the 8.7 studs of flat root travel into about 13 studs of root travel (24 x 0.54; the gap clearable edge to edge is larger, since players already clear about 10 to 13 studs at WalkSpeed 16). If Shift is used for sprint, the game may move shift lock to another key or turn it off.",
     "when_to_use": "Sprint for long gaps and timed sections; walk for precision jumps, because higher speed makes landings harder to stop on.",
     "failures": [
       "Overshooting a small landing while sprinting -> let go of sprint before precise jumps",
@@ -19,14 +20,60 @@
     ],
     "game_changes": "Stamina systems drain while sprinting; plan where to rest."
   },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Sprint WalkSpeed",
+        "value": "set per game",
+        "unit": "studs/s",
+        "note": "Humanoid.WalkSpeed while sprinting; scripts commonly use about 20 to 32 (foundations file)"
+      },
+      {
+        "name": "Flat jump root travel at WalkSpeed 24",
+        "value": 12.96,
+        "unit": "studs",
+        "note": "24 x 0.54"
+      },
+      {
+        "name": "Distance per frame at WalkSpeed 24, 60 fps",
+        "value": 0.4,
+        "unit": "studs",
+        "note": "24 / 60"
+      },
+      {
+        "name": "Flat jump air time",
+        "value": 0.54,
+        "unit": "s"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel",
+    "travel_per_frame_60fps"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "notes": "Corrected: sprinting at 24 gives about 13 studs of root travel, not a new maximum gap; the 8.7 stud figure is root travel at WalkSpeed 16, not the longest gap.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
   "related": [
     "foundations.movement_physics",
     "foundations.coils_and_items",
     "foundations.camera_and_shift_lock"
+  ],
+  "requires": [
+    "foundations.movement_physics"
   ],
   "tags": [
     "sprint",

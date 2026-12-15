@@ -1,0 +1,82 @@
+{
+  "id": "obstacles.normal_jump",
+  "category": "obstacles",
+  "name": "Normal jump",
+  "aliases": [
+    "basic jump",
+    "regular jump"
+  ],
+  "summary": "A standard jump from one platform to another nearby platform.",
+  "sections": {
+    "ai_perception": "The next platform is close, with a gap that looks short against the character (clearly under two character heights). Both platforms are usually at about the same height. Between frames the character takes off near the edge, rises, and lands with little loss of speed. Nothing blocks the path, so there is no overhang, wall or ceiling to avoid.",
+    "how_it_works": "The basic obby jump. Walk toward the next platform and press jump while still on your platform. Default characters rise about 7.2 studs. Keep holding forward while in the air to carry momentum.",
+    "when_to_use": "For short gaps, jumping early from the middle of the platform is fine; for longer gaps, jump close to the edge.",
+    "inputs": {
+      "pc": "Space to jump.",
+      "mobile": "The jump button.",
+      "controller": "A to jump."
+    }
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default jump rise",
+        "value": 7.2,
+        "unit": "studs"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear (see obstacles.long_jump)"
+      },
+      {
+        "name": "Normal gap in casual obbies",
+        "value": "below about 8",
+        "unit": "studs",
+        "note": "From the foundations file: casual obbies keep normal gaps below about 8 studs so a running jump clears them"
+      },
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      }
+    ]
+  },
+  "physics": [
+    "jump_height",
+    "walk_speed",
+    "flat_jump_travel",
+    "air_time_flat"
+  ],
+  "steps": [
+    "Face the next platform",
+    "Hold forward to build speed",
+    "Press jump near the edge",
+    "Keep holding forward until you land"
+  ],
+  "difficulty": 1,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "obstacles.long_jump",
+    "obstacles.precision_jump",
+    "foundations.controls"
+  ],
+  "requires": [
+    "foundations.controls",
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "basic",
+    "jump"
+  ],
+  "qa": [
+    {
+      "q": "How do you jump in a Roblox obby?",
+      "a": "Hold forward toward the next platform and press jump near the edge of the one you are on: Space on PC, the jump button on mobile, or A on a controller. Keep holding forward until you land."
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # 03 techniques
 
-Every jump and movement technique a player performs, from the normal jump to wraparounds, flicks and wallhops. One entry per technique: different setups of the same technique go in that entry's variants, never in new entries (every wraparound setup is in techniques.wraparound).
+Movement skills the player performs, as opposed to the layouts they are used on: wallhops, flicks (camera, ladder and truss flicks), truss jumps and truss glides, walking off edges, air stops, side and backwards jumps, tap walking, timed jumps, and more.
 
-Every entry should fill recognize (what course setup calls for it), when_to_use, inputs for pc/mobile/controller, timing, camera, failures and steps.
+Every entry fills `inputs` for PC, mobile and controller, `timing`, `camera`, `failures`, `r6_vs_r15` and `reliability`, and lists:
+
+- `counters`: the obstacles (`02_obstacles`) or special parts (`01_foundations`) it gets past
+- `requires`: what to learn first
+- `physics`: the keys of `data/physics.json` it depends on

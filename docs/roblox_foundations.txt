@@ -51,7 +51,8 @@ Useful sizes in studs
   Default "SpawnLocation"                12 × 1 × 12 studs
   Studio grid step (default)             1 stud (move), often set to 0.5 or 0.25
   A typical easy obby gap                3 to 6 studs
-  A hard flat gap with default stats     7 to 8+ studs (limit is about 8.7)
+  A hard flat gap with default stats     10 to 13 studs in tower obbies (see
+                                         section 4: the root travels about 8.7)
 
 
 ------------------------------------------------------------------------------
@@ -177,11 +178,17 @@ Air time (flat ground, default values)
 Horizontal jump distance (flat ground)
   distance = WalkSpeed × air time
   16 × 0.54 ≈ 8.7 studs of travel while airborne.
-  The longest flat gap a default character can clear is therefore about 8 to
-  8.7 studs edge to edge in practice. The character's own width and the exact
-  takeoff point (jumping right at the edge versus early) decide whether a gap
-  near the limit is possible. Obby builders who use default stats keep normal
-  gaps below about 8 studs.
+  This is how far the character's root travels, not the longest gap players
+  clear. Tower obby players with default stats clear gaps of about 10 to 13
+  studs edge to edge (community difficulty lists rate a 10 stud long jump
+  around Hard to Intense and 12.5 to 13 studs around Terrifying and above).
+  The extra distance comes from the body overhanging the takeoff edge and the
+  landing edge, and on "climbable" jumps from landing below the target's top
+  and being carried up onto it, which adds air time. The exact contribution of
+  each is not documented; treat it as an estimate. Players call gaps the
+  target cannot be climbed onto "unclimbable"; they are rated harder.
+  Casual obbies with default stats keep normal gaps below about 8 studs so
+  that an ordinary running jump clears them.
 
 Jumping up to a higher platform
   A default character can land on platforms up to about 7 studs higher than
@@ -389,7 +396,8 @@ frame rate when timing matters.
   JumpPower                         50 studs/s       ≈ 14 m/s launch speed
   Jump launch speed (actual, est.)  ≈ 53 studs/s     ≈ 14.9 m/s
   Air time (flat jump)              ≈ 0.54 s         -
-  Max flat jump distance            ≈ 8.7 studs      ≈ 2.4 m
+  Flat jump root travel             ≈ 8.7 studs      ≈ 2.4 m
+  Longest gaps players clear        ≈ 10 to 13 studs edge to edge (skill)
   Character height (R6)             5 studs          1.4 m
   Default Part size                 4 × 1 × 2 studs  1.12 × 0.28 × 0.56 m
   Health                            100              -
@@ -407,8 +415,10 @@ frame rate when timing matters.
 1. Measure first. Before relying on defaults, read or estimate the game's
    WalkSpeed, jump height and gravity (watch how high and far one jump goes).
 2. Estimate a gap: if the gap (edge to edge) is under about 8 studs at the
-   same height with default stats, a running jump will clear it. Over that,
-   it needs a lower landing, a speed boost, or a technique.
+   same height with default stats, an ordinary running jump clears it. From
+   about 8 to 13 studs it needs a precise long jump from the very edge (see
+   section 4). Over that, it needs a lower landing, a speed boost, or a
+   technique.
 3. Time the jump at the edge: jump as late as possible near the edge to
    use the full air time, and keep holding forward until landing.
 4. Account for height: higher targets need shorter gaps; lower targets allow
@@ -428,5 +438,10 @@ DevForum, "Converting JumpHeight to JumpPower":
   https://devforum.roblox.com/t/converting-jumpheight-to-jumppower/3261394
 DevForum, "workspace:CalculateJumpPower and workspace:CalculateJumpHeight":
   https://devforum.roblox.com/t/workspacecalculatejumppower-and-workspacecalculatejumpheight/1565071
+Difficulty Chart Obby Community Wiki, "Obstacle Difficulties" (long jump, wrap
+  and stickout sizes per tier):
+  https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties
+JToH Wiki discussion, "Jump difficulty" (player ratings of long jumps, wraps
+  and stickouts): https://jtoh.fandom.com/f/p/4400000000000197212
 DevForum, "Calculating maximum player jump distance":
   https://devforum.roblox.com/t/calculating-maximum-player-jump-distance/455105

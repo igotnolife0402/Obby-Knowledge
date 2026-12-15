@@ -1,0 +1,82 @@
+{
+  "id": "obstacles.precision_jump",
+  "category": "obstacles",
+  "name": "Precision jump",
+  "aliases": [
+    "small part jump",
+    "tiny platform jump",
+    "pixel jump"
+  ],
+  "summary": "A jump onto a very small part where you must land and stop exactly.",
+  "sections": {
+    "recognize": "Small parts such as 1x1 stud blocks, poles or thin beams.",
+    "ai_perception": "Look for tiny parts (blocks near 1 x 1 studs, poles, thin beams) compared with the 2-stud-wide, 5-stud-tall character. The character looks bigger than the target. Aim at the part's centre in the frame, not at its edge. From a high or far camera, small parts shrink to a few pixels and can disappear; zoom in or use first person. Shadows under the part help judge where it ends. Between frames, a good attempt shows the character slowing just before landing.",
+    "how_it_works": "Because the floor check comes from under the root part, you only need the center of your character above the part. Short taps of forward give more control than holding.",
+    "inputs": {
+      "pc": "PC uses W A S D to move, Space to jump, right mouse drag or mouse movement in shift lock to turn, and Shift to toggle shift lock.",
+      "mobile": "Mobile uses the left thumbstick and the jump button; there is no reliable built-in shift lock on most mobile setups, so many obbies add an on-screen shift lock button.",
+      "controller": "Controller uses the left stick to move, A (Xbox) or Cross (PlayStation) to jump, and the right stick to turn the camera; there is no default shift lock on controller."
+    },
+    "timing": "Jump with less run-up so you do not overshoot, and release forward (or tap backward) right before landing to stop on the part.",
+    "camera": "Use shift lock or first person to line up exactly."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Smallest part named",
+        "value": "1 x 1",
+        "unit": "studs",
+        "note": "Example size from the entry's description; no default"
+      },
+      {
+        "name": "HumanoidRootPart size",
+        "value": "2 x 2 x 1",
+        "unit": "studs",
+        "note": "Only the root's centre has to be above the part"
+      },
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      }
+    ]
+  },
+  "physics": [
+    "root_part_size",
+    "walk_speed",
+    "flat_jump_travel"
+  ],
+  "steps": [
+    "Line up straight with shift lock or first person",
+    "Use a short run-up",
+    "Jump and tap forward instead of holding",
+    "Release forward just before landing"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.hitbox",
+    "foundations.camera_and_shift_lock",
+    "obstacles.normal_jump"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "foundations.hitbox",
+    "foundations.camera_and_shift_lock",
+    "foundations.controls"
+  ],
+  "tags": [
+    "precision",
+    "small parts",
+    "control"
+  ],
+  "qa": [
+    {
+      "q": "How do I land on tiny parts in an obby?",
+      "a": "Line up exactly using shift lock or first person, use only a short run-up, tap forward instead of holding it, and let go of forward right before landing so you stop on the part. Only the center of your character needs to be above it."
+    }
+  ]
+}

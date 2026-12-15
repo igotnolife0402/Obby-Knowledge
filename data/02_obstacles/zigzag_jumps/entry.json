@@ -1,0 +1,92 @@
+{
+  "id": "obstacles.zigzag_jumps",
+  "category": "obstacles",
+  "name": "Zigzag jumps",
+  "aliases": [
+    "zig zag",
+    "zigzag",
+    "alternating jumps",
+    "left right jumps"
+  ],
+  "summary": "A row of platforms that alternates left and right, needing diagonal jumps and quick changes of direction.",
+  "sections": {
+    "recognize": "Platforms staggered left-right-left, often small, sometimes over lava.",
+    "ai_perception": "From behind the character, platforms look staggered left and right of the centre line and shrink with distance. Judge each hop by the diagonal distance between platform edges, not the forward distance; a high or top-down camera makes the diagonal easy to read. Across frames the character's path changes side after each landing. What can fool it: perspective makes the sideways offset of distant platforms look smaller than it is.",
+    "how_it_works": "Each jump is a diagonal jump; with normalized diagonal input you still travel at WalkSpeed, so the straight-line distance between platform edges is what matters, not the forward distance. Changing direction mid-air is instant, so you can start turning toward the next platform before landing.",
+    "when_to_use": "Use shift lock and keep the camera facing down the row; press W plus A or D for each jump.",
+    "inputs": {
+      "pc": "Shift lock on, hold W, switch between A and D each jump.",
+      "mobile": "Push the stick diagonally, switching sides each jump.",
+      "controller": "Left stick diagonally, alternating."
+    },
+    "failures": [
+      "Overshooting sideways -> release the side key as you land",
+      "Losing rhythm -> stop on each platform for a moment"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear: players clear about 10 to 13 studs edge to edge (see obstacles.long_jump)"
+      },
+      {
+        "name": "Diagonal speed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "diagonal input is normalised, so W plus A is still 16 studs/s"
+      },
+      {
+        "name": "Straight-line limit (root travel)",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "the straight-line distance sqrt(forward² + sideways²) between takeoff and landing points on flat ground; edge to edge gaps players clear are larger"
+      },
+      {
+        "name": "Platform size and offset",
+        "value": "set per game",
+        "note": "Chosen by the builder with part positions; no default"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "obstacles.chain_jumps",
+    "obstacles.corner_jump",
+    "techniques.side_jump"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "foundations.air_control",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "diagonal",
+    "rhythm",
+    "jump"
+  ],
+  "qa": [
+    {
+      "q": "How do you do zigzag jumps in Roblox?",
+      "a": "Use shift lock facing down the row, hold W, and switch between A and D for each jump. Stop briefly if you lose the rhythm."
+    }
+  ]
+}

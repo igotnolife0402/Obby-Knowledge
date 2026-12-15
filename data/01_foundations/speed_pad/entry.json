@@ -1,0 +1,115 @@
+{
+  "id": "foundations.speed_pad",
+  "category": "foundations",
+  "name": "Speed pad",
+  "aliases": [
+    "speed square",
+    "speed boost"
+  ],
+  "summary": "A part that raises your speed or pushes you forward when you touch it.",
+  "sections": {
+    "recognize": "A flat pad, strip or square, often with arrows, a lightning symbol or text like 50% Speed. The Roblox Obby Wiki mentions coloured squares that say 50% Speed near the end of some obbies. Bright arrows, chevrons or striped strips on the floor before a long gap are common.",
+    "ai_perception": "Look for a coloured pad with arrows or speed text. Telling it from a conveyor (a strip that drags you while you stand on it) and a bounce pad (which launches upward): after touching a speed pad the character moves further per frame than before and keeps doing so after leaving the pad. At WalkSpeed 16 the character covers about 0.27 studs per frame at 60 fps; faster speeds cover proportionally more. Easily fooled by decorative arrows and by running downhill.",
+    "how_it_works": "A script on the pad listens for Touched and then either sets Humanoid.WalkSpeed to a higher value (and resets it after a time or when you leave), or gives a push by setting AssemblyLinearVelocity or adding a force. A WalkSpeed change applies to the whole character until reset, so the effect can last after you leave the pad. Jump distance is WalkSpeed times air time, so a boost lengthens jumps (WalkSpeed 32 gives about 17.3 studs of travel in a default 0.54 s jump) but makes landings harder to control. Air control stays full, so small inputs move you much further while boosted.",
+    "when_to_use": "Take the pad when the course needs the extra distance or time matters. Avoid it when you need precision afterwards: wait until the effect ends, or slow down early. Expect the speed to return to normal suddenly.",
+    "failures": [
+      "Overshooting a landing because of the extra speed -> release forward in the air; air control is full by default",
+      "Missing the pad because it is on the edge of the path -> walk through the middle",
+      "Speed effect ends mid-jump -> start the jump soon after touching the pad",
+      "Falling off a narrow part at high speed -> slow down before thin beams and ice"
+    ],
+    "variants": [
+      {
+        "setup": "WalkSpeed pad",
+        "description": "Sets Humanoid.WalkSpeed for a time or until reset by another script."
+      },
+      {
+        "setup": "Velocity push pad",
+        "description": "Gives a push by changing AssemblyLinearVelocity; the effect fades like a launch."
+      },
+      {
+        "setup": "Slow pad",
+        "description": "Lowers WalkSpeed instead; used as a hazard."
+      }
+    ],
+    "game_changes": "A boosted WalkSpeed may stack with or overwrite the current one depending on the script, and coils also change it (see foundations.coils_and_items). Higher speed lengthens jumps and shortens reaction time."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Boosted WalkSpeed",
+        "value": "set per game",
+        "unit": "studs/s",
+        "note": "Value written to Humanoid.WalkSpeed; no default"
+      },
+      {
+        "name": "Effect duration",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Script timer or until reset; no default"
+      },
+      {
+        "name": "Normal WalkSpeed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Default"
+      },
+      {
+        "name": "Jump travel at WalkSpeed 32",
+        "value": 17.3,
+        "unit": "studs",
+        "note": "32 x 0.54 s air time (derived from the foundations formula)"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat",
+    "flat_jump_travel",
+    "travel_per_frame_60fps"
+  ],
+  "steps": [
+    "Step on the middle of the pad",
+    "Run and jump using the extra speed",
+    "Slow down early before small landings"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "'Speed square' comes from the Roblox Obby Wiki. 'Speed pad' and 'speed boost' are common wording (speed and jump pads appear in adellion.com's guide). This dataset keeps speed pads here and launching pads in foundations.bounce_pad. A second source also listed 'speed strip' and 'boost floor'; these are descriptive and unverified, so they are not aliases.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://obby.fandom.com/wiki/Obstacle_course",
+    "https://adellion.com/obby-beginner-tips",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
+  "related": [
+    "foundations.coils_and_items",
+    "foundations.bounce_pad",
+    "foundations.conveyor",
+    "foundations.ice",
+    "foundations.movement_physics",
+    "foundations.sprinting"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "speed",
+    "pad",
+    "walkspeed",
+    "boost",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "What does a speed pad do in an obby?",
+      "a": "It makes you faster, either by setting your WalkSpeed higher for a while or by pushing you forward. Faster speed means longer jumps, but harder landings."
+    },
+    {
+      "q": "How is a speed pad different from a conveyor?",
+      "a": "A conveyor only moves you while you stand on it; a speed pad changes your own speed or gives a push that lasts after you leave the pad."
+    }
+  ]
+}

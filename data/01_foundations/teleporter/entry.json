@@ -1,0 +1,110 @@
+{
+  "id": "foundations.teleporter",
+  "category": "foundations",
+  "name": "Teleporter",
+  "aliases": [
+    "teleport pad",
+    "portal"
+  ],
+  "summary": "A part that instantly moves your character to another place in the map or to another game.",
+  "sections": {
+    "recognize": "A pad, ring, door or glowing frame (often Neon, with swirling particles or a beam) at the end of a section or on a shortcut. Parts labelled TP also occur.",
+    "ai_perception": "Look for a glowing pad or ring with particles, often a different colour from nearby platforms. The proof is frame to frame: the character's position jumps across the map between two frames with no travel in between, and the camera snaps with it. A death respawn also looks like a jump, so check that the character did not die first (break-apart, fade, kill brick). A teleport to another game shows a loading screen. Easily fooled by lookalike bounce pads or checkpoints.",
+    "how_it_works": "A script on the part listens for Touched. When a character touches it, the script sets the character's CFrame (for example PivotTo or HumanoidRootPart.CFrame) to a target position, or calls TeleportService to send the player to another place. It usually has a short cooldown so you are not teleported again at once. Setting CFrame does not by itself change velocity, so speed from before the touch may continue (not certain in every game). Your movement input continues after the teleport, so if you arrive while holding forward you keep walking, which can walk you off a small arrival pad.",
+    "when_to_use": "Walk into it to use a shortcut or advance. Do not touch decoy teleporters in troll obbies that send you back to the start. Expect hazards at the other end.",
+    "failures": [
+      "Teleported back to the start by a troll teleporter -> look for hints such as the wrong colour or a hidden route, and watch another player first",
+      "Landing at the edge of the target because you kept moving -> release movement after arriving",
+      "Nothing happens when touching it again -> the cooldown has not ended; step off, wait and step back on",
+      "Teleport to another game shows a loading screen and you lose the current course -> only use it when you want to leave"
+    ],
+    "variants": [
+      {
+        "setup": "Pad or portal inside a map",
+        "description": "Moves you to another spot of the same place; used for shortcuts, stage skips and returning to a hub."
+      },
+      {
+        "setup": "Teleport to another place",
+        "description": "Uses TeleportService to send you to another game or server; some obbies use slides or doors for this (the Roblox Obby Wiki calls such obbies teleport places)."
+      },
+      {
+        "setup": "Teleport tool",
+        "description": "A held tool that moves you where you click; the Obby Wiki says these are rare now because Roblox updates broke them."
+      }
+    ],
+    "game_changes": "Does not depend on WalkSpeed, gravity or jump settings, except that momentum you carry may continue after arrival."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Target position",
+        "value": "set per game",
+        "unit": "studs",
+        "note": "Set by the script (CFrame)"
+      },
+      {
+        "name": "Cooldown",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Debounce in the script; no default"
+      },
+      {
+        "name": "Trigger",
+        "value": "Touched",
+        "note": "Part.Touched event on a body part"
+      },
+      {
+        "name": "Cross-game teleport",
+        "value": "TeleportService",
+        "note": "Used for slides or portals to other places"
+      }
+    ]
+  },
+  "physics": [
+    "stud"
+  ],
+  "steps": [
+    "Identify the pad by its glow or particles",
+    "Check that it is not a decoy",
+    "Walk into it",
+    "Stop moving after arrival and re-aim"
+  ],
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "'Teleport pad' and 'portal' are common player words, but the only source I confirmed is the Roblox Obby Wiki, which mentions teleport places and teleport tools. A second source also listed 'teleport' and 'tp pad'; 'tp' is common chat shorthand but unverified, so it is not an alias.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/TeleportService",
+    "https://obby.fandom.com/wiki/Obstacle_course"
+  ],
+  "related": [
+    "foundations.checkpoints",
+    "foundations.fake_and_invisible_parts",
+    "foundations.special_parts"
+  ],
+  "requires": [
+    "foundations.humanoid_states"
+  ],
+  "tags": [
+    "teleporter",
+    "teleport",
+    "portal",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "What does a teleporter do in an obby?",
+      "a": "It moves your character to another spot as soon as you touch it, for example to the next stage or back to a hub. Some teleport you to another game."
+    },
+    {
+      "q": "Why did a teleporter send me back to the start?",
+      "a": "Troll obbies use decoy teleporters that send you backwards. The script just moves your character to a target position, so the destination decides everything."
+    },
+    {
+      "q": "Why did the teleporter kill me?",
+      "a": "You kept holding forward and walked off the arrival point, or the destination was a trap. Release movement as you teleport."
+    }
+  ]
+}

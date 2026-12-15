@@ -11,6 +11,7 @@
   "summary": "Tower obbies are vertical climbs, often with no checkpoints, where one fall can send you back down.",
   "sections": {
     "recognize": "A single tall climb split into floors; many floors have kill bricks below them.",
+    "ai_perception": "A tower shows as a single tall structure in frames with a long fall below the player; the camera pitched up or down shows floors stacked vertically. Fewer checkpoint pads than a stage obby is the cue for the no-checkpoint style.",
     "how_it_works": "A tower obby is a single tall climb split into floors. Towers are rated with the named difficulty scale.",
     "when_to_use": "Because progress is lost on a fall, consistency matters more than speed.",
     "variants": [
@@ -32,10 +33,20 @@
       }
     ]
   },
+  "physics": [
+    "fallen_parts_destroy_height"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "courses.difficulty_scale",
-    "techniques.wraparound",
-    "techniques.wallhop"
+    "obstacles.wraparound",
+    "techniques.wallhop",
+    "obstacles.long_jump"
+  ],
+  "requires": [
+    "courses.difficulty_scale"
   ],
   "tags": [
     "towers",

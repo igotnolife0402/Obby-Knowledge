@@ -1,0 +1,111 @@
+{
+  "id": "foundations.seesaw",
+  "category": "foundations",
+  "name": "Seesaw",
+  "aliases": [
+    "see-saw",
+    "wobbly platform"
+  ],
+  "summary": "A platform on a hinge or free to rotate that tilts under your weight.",
+  "sections": {
+    "recognize": "A plank, log or platform resting on a central bar or pivot, or a platform that sits at an angle and rocks when stepped on.",
+    "ai_perception": "Look for a long platform with a visible central pivot or rod, or platforms that are not parallel to the floor. In consecutive frames the platform's angle changes when the character steps on it: the side with the character goes down and the other goes up. Easily fooled by a plank placed at a fixed angle (it never changes) and by a CFrame-rotated part that tilts on a timer regardless of the character.",
+    "how_it_works": "The classic setup is an unanchored plank connected to an anchored pivot by a HingeConstraint, so it rotates around one axis. The character is a physics body: standing on the plank adds weight, so that side tips. A second setup is a script that tilts an anchored part by changing its CFrame on a timer or when touched; it does not react to weight. The tilt range is set by the hinge limits (LimitsEnabled, LowerAngle, UpperAngle) or by the script. The steepest slope a humanoid can walk up is Humanoid.MaxSlopeAngle (default 89 degrees). The far end drops as you walk toward it, which can slide you off or turn a jump into a downward drop. Other players on the same seesaw also move it.",
+    "when_to_use": "Cross near the pivot where the tilt is smallest and keep moving. Jump off when the plank is level or the far end is at your height. Walk quickly over the pivot and jump from near the centre before the far end drops too much; avoid crowded shared seesaws.",
+    "failures": [
+      "Stepping on the low end and sliding off -> approach from the high end or the middle and keep your weight over the pivot",
+      "Jumping while the plank tilts away so the jump goes sideways -> jump when it is closest to level",
+      "Standing at the tip, which tilts the plank the most -> stay near the pivot",
+      "Two players on one seesaw make it hard to predict -> wait for it to settle"
+    ],
+    "variants": [
+      {
+        "setup": "Physics seesaw",
+        "description": "Unanchored plank on a HingeConstraint; tilts with the weight on it."
+      },
+      {
+        "setup": "Scripted tilting platform",
+        "description": "Anchored part rotated by a script on a timer or by Touched; the tilt does not depend on weight."
+      },
+      {
+        "setup": "Wobbly platform",
+        "description": "A platform on a loose constraint that rocks when stepped on."
+      }
+    ],
+    "game_changes": "Raised WalkSpeed makes the plank tip faster and gives less time to cross; raised jump height lets you clear the tilt entirely; gravity changes how fast it tips."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Constraint",
+        "value": "HingeConstraint",
+        "note": "Connects an anchored pivot to an unanchored plank"
+      },
+      {
+        "name": "Tilt limits",
+        "value": "set per game",
+        "unit": "degrees",
+        "note": "HingeConstraint.LimitsEnabled with LowerAngle and UpperAngle, or the angle in the script"
+      },
+      {
+        "name": "Plank mass",
+        "value": "set per game",
+        "note": "From size and material density; a heavier plank tilts less under one character"
+      },
+      {
+        "name": "MaxSlopeAngle",
+        "value": 89,
+        "unit": "degrees",
+        "note": "Steepest slope a humanoid can walk up"
+      }
+    ]
+  },
+  "physics": [
+    "max_slope_angle",
+    "gravity",
+    "walk_speed"
+  ],
+  "steps": [
+    "Watch which way it tips",
+    "Step on near the high end or the pivot",
+    "Keep moving across",
+    "Jump or step off when it is level"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "I found no single standard community term for this part, so the aliases are descriptive wording. Tilt limits are chosen by the builder. A second source also listed 'tilting platform', 'physics platform' and 'balance platform'; these are descriptive and unverified, so they are not aliases.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/HingeConstraint",
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+  ],
+  "related": [
+    "foundations.moving_platform",
+    "foundations.spinner",
+    "foundations.falling_platform",
+    "glitches.fling"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.humanoid_states"
+  ],
+  "tags": [
+    "seesaw",
+    "tilting",
+    "wobbly",
+    "physics",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do I cross a seesaw platform in an obby?",
+      "a": "Step on near the pivot or the high end and keep moving, because your weight tips the plank toward you. Jump off when it is closest to level."
+    },
+    {
+      "q": "Why does a tilting platform throw me off?",
+      "a": "The plank rotates around a hinge when you stand on it, so the side you stand on drops. Standing at the tip tilts it the most; staying near the pivot tilts it least."
+    }
+  ]
+}

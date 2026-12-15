@@ -11,10 +11,61 @@
   ],
   "summary": "A stud is Roblox's unit of length; officially 1 stud = 28 cm.",
   "sections": {
-    "recognize": "Useful sizes: R6 character 5 studs tall and about 2 wide, default new Part 4 x 1 x 2, default SpawnLocation 12 x 1 x 12, easy obby gaps 3 to 6 studs, hard default-stat gaps 7 to 8+ studs (limit about 8.7).",
+    "recognize": "Useful sizes: R6 character 5 studs tall and about 2 wide, default new Part 4 x 1 x 2, default SpawnLocation 12 x 1 x 12, easy obby gaps 3 to 6 studs, hard casual default-stat gaps 7 to 8+ studs (flat root travel about 8.7; tower players clear about 10 to 13 studs, see obstacles.long_jump).",
+    "ai_perception": "Use the 5 stud tall R6 character as a ruler in a frame: a gap of about 8 studs is about 1.6 character heights, and a default Part is 4 × 1 × 2, so a part about as long as 2 character widths is 4 studs. Perspective makes things nearer the camera look larger, so compare objects at the same depth, and prefer frames from above or the side.",
     "how_it_works": "Every size, distance and speed in Roblox is measured in studs, named after the bumps on old Roblox bricks spaced 1 stud apart. The current official Roblox scale is 1 stud = 0.28 m (1 m is about 3.57 studs, 1 ft is about 1.09 studs), which makes a default 5 stud character about 1.4 m tall. An older convention of 1 stud = 5 cm is still common on forums and wikis; it is where the default gravity of 196.2 comes from (196.2 x 0.05 = 9.81 m/s^2, Earth gravity), but it is outdated."
   },
+  "params": {
+    "values": [
+      {
+        "name": "1 stud",
+        "value": 0.28,
+        "unit": "m",
+        "note": "official avatar scale"
+      },
+      {
+        "name": "R6 height",
+        "value": 5,
+        "unit": "studs"
+      },
+      {
+        "name": "Default Part size",
+        "value": "4 × 1 × 2",
+        "unit": "studs"
+      },
+      {
+        "name": "Default SpawnLocation size",
+        "value": "12 × 1 × 12",
+        "unit": "studs"
+      },
+      {
+        "name": "Easy obby gap",
+        "value": "3 to 6",
+        "unit": "studs"
+      },
+      {
+        "name": "Casual obby gap limit",
+        "value": "about 8",
+        "unit": "studs",
+        "note": "with default stats"
+      }
+    ]
+  },
+  "physics": [
+    "stud",
+    "character_height_r6",
+    "default_part_size",
+    "spawn_location_size",
+    "flat_jump_travel"
+  ],
   "notes": "Roblox lets creators use their own stud interpretation as long as it is consistent; 0.28 m is the official avatar scale.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://roblox.fandom.com/wiki/Stud_(unit)"
+  ],
+  "related": [
+    "foundations.movement_physics"
+  ],
   "tags": [
     "units",
     "stud",

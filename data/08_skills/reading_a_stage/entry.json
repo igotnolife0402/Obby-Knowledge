@@ -10,7 +10,8 @@
   ],
   "summary": "Looking at the whole stage before moving, to find the route, the hard jumps and the safe spots.",
   "sections": {
-    "how_it_works": "Zooming out and rotating the camera shows the full route, any hidden paths and the hardest jump. Knowing what comes next lets you line up on safe ground and avoid stopping on timed or hazardous parts.",
+    "ai_perception": "From a still frame or short clip, an AI reads a stage in two passes. Layout: estimate each gap, drop, climb and overhang in studs against the 5-stud character, find the hardest layout, and note the checkpoint at the end. Special parts: look for the colours and looks of hazards, ice, conveyors and moving parts, and for motion between frames that reveals moving, spinning or disappearing parts. What the camera hides: far parts in fog, parts behind walls and low ceilings, and the back of overhangs. What can fool it: fake or invisible parts (a hidden kill part looks like empty air), identical-looking safe and kill parts, and perspective that makes a gap look shorter or longer than it is.",
+    "how_it_works": "Zooming out and rotating the camera shows the full route, any hidden paths and the hardest jump. Knowing what comes next lets you line up on safe ground and avoid stopping on timed or hazardous parts.\n\nRead a stage in two passes. First read the layout: the jump shapes made of plain parts (obstacles such as a long jump, wraparound or stickout) and their sizes. Then spot the special parts: kill bricks, ice, conveyors, moving or disappearing parts and fakes (foundations) and note what each does before you touch it. Compare measured gaps with what the default jump can do: an ordinary running jump clears gaps under about 8 studs, longer gaps up to 13 studs need a precise long jump, and a platform up to about 7 studs higher can be reached only almost straight up. Keep about 1 stud of margin from kill bricks.",
     "when_to_use": "At the start of every new stage, and again after each death to see what went wrong.",
     "camera": "Zoom out fully and orbit around the stage. Look for the checkpoint to know where the stage ends.",
     "failures": [
@@ -18,13 +19,78 @@
       "Stopping on a disappearing part -> plan where your rest spots are before starting"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Ordinary jump gap",
+        "value": "under about 8",
+        "unit": "studs",
+        "note": "Same height, default stats"
+      },
+      {
+        "name": "Precise long jump gap",
+        "value": "about 8 to 13",
+        "unit": "studs",
+        "note": "Edge to edge, needs the very edge and good timing"
+      },
+      {
+        "name": "Max platform rise",
+        "value": 7,
+        "unit": "studs"
+      },
+      {
+        "name": "Kill brick margin",
+        "value": 1,
+        "unit": "stud",
+        "note": "Any body part counts"
+      },
+      {
+        "name": "Character height",
+        "value": 5,
+        "unit": "studs",
+        "note": "R6; use it as the size reference"
+      },
+      {
+        "name": "Camera zoom range",
+        "value": "0.5 to 400",
+        "unit": "studs",
+        "note": "Default range"
+      }
+    ]
+  },
+  "physics": [
+    "flat_jump_travel",
+    "max_rise",
+    "character_height_r6",
+    "stud",
+    "camera_zoom_range"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "dist/spacing_by_tier.md"
+  ],
   "related": [
     "foundations.camera_and_shift_lock",
-    "skills.learning_from_deaths"
+    "skills.learning_from_deaths",
+    "foundations.special_parts",
+    "foundations.kill_bricks",
+    "foundations.fake_and_invisible_parts",
+    "obstacles.long_jump",
+    "building.ai_readable_design"
+  ],
+  "requires": [
+    "foundations.camera_and_shift_lock",
+    "foundations.studs_and_scale",
+    "foundations.special_parts",
+    "foundations.checkpoints",
+    "foundations.fake_and_invisible_parts",
+    "obstacles.long_jump",
+    "obstacles.wraparound",
+    "obstacles.stickout"
   ],
   "tags": [
     "strategy",

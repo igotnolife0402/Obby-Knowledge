@@ -11,7 +11,8 @@
   ],
   "summary": "Default Roblox characters walk at 16 studs/s, jump 7.2 studs high (JumpPower 50) under 196.2 gravity.",
   "sections": {
-    "how_it_works": "Roblox defaults: Humanoid.WalkSpeed = 16 studs/s, Workspace.Gravity = 196.2 studs/s^2, Humanoid.JumpHeight = 7.2 studs (used when UseJumpPower is false, the default in new places) or Humanoid.JumpPower = 50 (used when UseJumpPower is true, common in older games). The two jump defaults are close but not exactly equal: the simple formula 50^2 / (2 x 196.2) gives 6.37 studs, while the engine's own CalculateJumpHeight is reported to give about 7.16 studs, so treat the default jump as about 7.2 studs of rise with a launch speed of about 53 studs/s. From these numbers a flat jump takes about 0.27 s to reach its peak and about 0.54 s in total, and at full WalkSpeed the character travels about 8.7 studs horizontally in that time, so the longest flat gap a default character can clear is about 8 to 8.7 studs edge to edge. Movement has almost no acceleration: full speed is reached and lost almost instantly, and air control is full. Diagonal input is normalized, so W + D is not faster. There is no default fall damage, no double jump and no coyote time. Real-life scale (official 1 stud = 0.28 m): WalkSpeed is about 4.5 m/s (10 mph), the jump is about 2.0 m, gravity is about 54.9 m/s^2 (about 5.6 x Earth). The 196.2 figure comes from the old 1 stud = 5 cm convention, where it equals Earth's 9.81 m/s^2.",
+    "ai_perception": "With default stats the numbers give simple frame checks: at 60 fps the character walks about 0.27 studs per frame and a flat jump lasts about 0.54 s, roughly 32 frames, with the peak about 16 frames after takeoff. If the observed horizontal speed or jump height differs, the game changed WalkSpeed, JumpHeight or gravity. Measure rise against the 5 stud character: a default jump lifts the feet about 7.2 studs, a little more than the character's own height. A gap that looks about 8.7 studs or less edge to edge in a frame is the flat travel limit of the root; players still clear about 10 to 13 studs by body overhang and landing on climbable parts, so do not treat 8.7 as a hard limit when judging whether a jump is possible.",
+    "how_it_works": "Roblox defaults: Humanoid.WalkSpeed = 16 studs/s, Workspace.Gravity = 196.2 studs/s^2, Humanoid.JumpHeight = 7.2 studs (used when UseJumpPower is false, the default in new places) or Humanoid.JumpPower = 50 (used when UseJumpPower is true, common in older games). The two jump defaults are close but not exactly equal: the simple formula 50^2 / (2 x 196.2) gives 6.37 studs, while the engine's own CalculateJumpHeight is reported to give about 7.16 studs, so treat the default jump as about 7.2 studs of rise with a launch speed of about 53 studs/s. From these numbers a flat jump takes about 0.27 s to reach its peak and about 0.54 s in total, and at full WalkSpeed the character travels about 8.7 studs horizontally in that time, so a flat jump moves the character's root about 8.7 studs. That figure is the root's travel, not the longest gap: body overhang at takeoff and landing, and catching a climbable landing below its top, let skilled tower players clear about 10 to 13 studs edge to edge (see obstacles.long_jump). Casual obbies with default stats keep normal gaps under about 8 studs. Movement has almost no acceleration: full speed is reached and lost almost instantly, and air control is full. Diagonal input is normalized, so W + D is not faster. There is no default fall damage, no double jump and no coyote time. Real-life scale (official 1 stud = 0.28 m): WalkSpeed is about 4.5 m/s (10 mph), the jump is about 2.0 m, gravity is about 54.9 m/s^2 (about 5.6 x Earth). The 196.2 figure comes from the old 1 stud = 5 cm convention, where it equals Earth's 9.81 m/s^2.",
     "timing": "Releasing forward mid-air stops horizontal movement, so keep holding forward.",
     "variants": [
       {
@@ -25,13 +26,105 @@
     ],
     "game_changes": "Games often change these: casual and speed obbies raise WalkSpeed to 20 to 30, coils raise speed or lower gravity, while towers and competitive obbies keep defaults so every jump is fair."
   },
+  "params": {
+    "values": [
+      {
+        "name": "WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Gravity",
+        "value": 196.2,
+        "unit": "studs/s²"
+      },
+      {
+        "name": "JumpHeight",
+        "value": 7.2,
+        "unit": "studs",
+        "note": "UseJumpPower false"
+      },
+      {
+        "name": "JumpPower",
+        "value": 50,
+        "unit": "studs/s",
+        "note": "UseJumpPower true"
+      },
+      {
+        "name": "Launch speed",
+        "value": 53.2,
+        "unit": "studs/s",
+        "note": "estimate, sqrt(2 × 196.2 × 7.2)"
+      },
+      {
+        "name": "Time to peak",
+        "value": 0.27,
+        "unit": "s"
+      },
+      {
+        "name": "Flat air time",
+        "value": 0.54,
+        "unit": "s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "root travel, not the longest gap; tower players clear about 10 to 13 studs"
+      },
+      {
+        "name": "Max rise",
+        "value": 7,
+        "unit": "studs",
+        "note": "highest platform top a default jump can land on"
+      },
+      {
+        "name": "Air time for a 10 stud drop",
+        "value": 0.67,
+        "unit": "s",
+        "note": "about 10.7 studs of travel"
+      },
+      {
+        "name": "Travel per frame at 60 fps",
+        "value": 0.27,
+        "unit": "studs"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "gravity",
+    "jump_height",
+    "jump_power",
+    "jump_launch_speed",
+    "time_to_peak",
+    "air_time_flat",
+    "flat_jump_travel",
+    "max_rise",
+    "drop_10_air_time",
+    "travel_per_frame_60fps",
+    "stud"
+  ],
   "steps": [
     "Launch speed ~ sqrt(2 x 196.2 x 7.2) ~ 53.2 studs/s",
     "Time to peak ~ 53.2 / 196.2 ~ 0.27 s",
     "Flat air time ~ 0.54 s",
     "Horizontal travel ~ 16 x 0.54 ~ 8.7 studs"
   ],
-  "notes": "The exact JumpPower-to-JumpHeight conversion inside the engine is undocumented; measure in-game when precision matters.",
+  "notes": "The exact JumpPower-to-JumpHeight conversion inside the engine is undocumented; measure in-game when precision matters. The 8.7 studs is the travel of the root during a flat jump; gaps of about 10 to 13 studs are cleared in tower obbies (docs/roblox_foundations.txt section 4).",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://devforum.roblox.com/t/converting-jumpheight-to-jumppower/3261394",
+    "https://devforum.roblox.com/t/calculating-maximum-player-jump-distance/455105"
+  ],
+  "related": [
+    "obstacles.long_jump",
+    "obstacles.normal_jump",
+    "foundations.studs_and_scale"
+  ],
+  "requires": [
+    "foundations.studs_and_scale"
+  ],
   "tags": [
     "physics",
     "walkspeed",
@@ -54,7 +147,7 @@
     },
     {
       "q": "How far can you jump in a Roblox obby?",
-      "a": "With default stats about 8 to 8.7 studs on flat ground. You are in the air about 0.54 seconds and move 16 studs per second. Jumping down to a lower platform lets you go further."
+      "a": "With default stats a flat jump moves your character about 8.7 studs (16 studs/s for about 0.54 s). That is root travel, not the longest gap: skilled tower players clear about 10 to 13 studs edge to edge by using body overhang at the edges and climbable landings. Casual obbies keep gaps under about 8 studs. Jumping down to a lower platform adds distance."
     },
     {
       "q": "What is the default gravity in Roblox?",

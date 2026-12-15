@@ -1,0 +1,87 @@
+{
+  "id": "foundations.pushers",
+  "category": "foundations",
+  "name": "Pushers and sweepers",
+  "aliases": [
+    "sweeper",
+    "push block",
+    "pusher",
+    "sliding wall",
+    "kick wall"
+  ],
+  "summary": "Moving walls or bars that slide across a path and push or knock you off.",
+  "sections": {
+    "recognize": "Blocks moving back and forth across a walkway, low sweeping bars, walls that shoot out from the side.",
+    "ai_perception": "Look for a wall, bar or block next to a walkway with a gap or track it slides along. Across 2 to 3 frames it moves across the path and back. Compare with a conveyor, which moves the character while it stands on it (nothing slides across the path), and with a speed pad, which has no moving wall. A character pushed sideways or flung in one frame is the sign it hit a pusher. Easily fooled by decorative walls that never move and by sweepers that are also kill bricks (colour).",
+    "how_it_works": "The part is moved by a tween or a physics constraint. Moving solid parts push the character because the Humanoid cannot occupy the same space; fast ones can fling you. Some pushers are also kill bricks. Jumping over a low sweeper works because your feet rise about 7.2 studs at default jump height.",
+    "when_to_use": "Wait just after a pusher passes, then cross. For low sweepers, jump just before it reaches you. For side pushers, stay on the side away from the wall.",
+    "timing": "Start moving the moment the pusher passes your line; watch one full cycle first.",
+    "failures": [
+      "Getting knocked off the edge -> cross right after it passes, not as it comes",
+      "Jumping too early over a sweeper -> jump when it is about 2 studs away"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Cycle time",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Time for one out-and-back move; watch one cycle"
+      },
+      {
+        "name": "Push strength",
+        "value": "set per game",
+        "note": "Set by the part's speed or by a force or AssemblyLinearVelocity"
+      },
+      {
+        "name": "Jump height",
+        "value": 7.2,
+        "unit": "studs",
+        "note": "Default JumpHeight; enough to clear a low sweeper if timed"
+      },
+      {
+        "name": "Safe jump distance",
+        "value": 2,
+        "unit": "studs",
+        "note": "Existing guidance: jump when the sweeper is about 2 studs away (estimate, not measured)"
+      }
+    ]
+  },
+  "physics": [
+    "jump_height",
+    "walk_speed",
+    "air_time_flat"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/TweenService",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  ],
+  "related": [
+    "foundations.spinner",
+    "foundations.moving_platform",
+    "glitches.fling"
+  ],
+  "requires": [
+    "foundations.hitbox",
+    "foundations.movement_physics",
+    "techniques.timed_jump"
+  ],
+  "tags": [
+    "moving",
+    "timing",
+    "pusher",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How do you get past pushers in obbies?",
+      "a": "Watch one cycle, then cross immediately after the pusher passes your line. Jump over low sweepers just before they reach you."
+    }
+  ]
+}

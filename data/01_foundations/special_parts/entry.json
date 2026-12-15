@@ -1,0 +1,100 @@
+{
+  "id": "foundations.special_parts",
+  "category": "foundations",
+  "name": "Special parts overview",
+  "aliases": [
+    "obby mechanics",
+    "mechanic parts",
+    "special parts",
+    "obby parts"
+  ],
+  "summary": "Special parts are parts with a mechanic beyond a plain anchored solid block, such as kill bricks, conveyors, ice, spinners and teleporters.",
+  "sections": {
+    "recognize": "A special part looks like a platform or block but changes how the character moves, survives or progresses when touched or stood on. Colour, material, texture, glow, arrows or motion usually hint at it; see each entry for its look.",
+    "ai_perception": "Treat every part as plain until a cue says otherwise. Cues from single screenshots: bright red or orange or Neon (kill), pale glossy blue (ice), arrows or stripes (conveyor, speed pad or bounce pad), thin lattice (truss), a long thin bar on a hub (spinner), glowing swirl or ring (teleporter), a numbered pad (checkpoint). Cues from several frames: the part moves, rotates, fades, falls or tilts, or the character is carried, pushed or teleported. A solid-looking part the character sinks into, or an invisible part that holds the character, is a fake or invisible part. Colour alone often fools: many of these look alike, so confirm by effect.",
+    "how_it_works": "The special parts, each with its own entry: kill bricks (kill on touch); checkpoints (set your respawn); ice (low friction, you slide); conveyors (push through surface velocity); bounce pads / jump pads (launch you); speed pads (change WalkSpeed or push you); moving platforms (sliding, elevators, rotating); spinners (rotating bars); seesaws (tilting platforms on a hinge); disappearing and fading platforms (timer or touch); falling platforms (drop after you touch them); teleporters (move you); trusses and ladders (climb); water (swim); and fake or invisible parts (CanCollide off, Transparency 1 solids, glass). Almost all of them work the same way in Roblox: a script reacts to the Touched event, or changes Anchored, CanCollide, Transparency, CFrame, velocity, WalkSpeed or Health. Jump layouts made only from plain parts (gaps, thin beams, wraparounds around walls, low ceilings called headhitters) are not special parts: see obstacles.",
+    "when_to_use": "Use this entry as the index: identify which mechanic you face, then read that entry for how to get past it. One course can combine several, for example a moving platform with kill bricks.",
+    "failures": [
+      "Treating a special part as a plain block (trusting a fake platform, ignoring a conveyor) -> test with one step, or watch another player or a full cycle first",
+      "Trusting colour alone to name a mechanic -> confirm by watching the effect on the character"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Properties special parts change",
+        "value": "Anchored, CanCollide, Transparency, CFrame, AssemblyLinearVelocity, Material / CustomPhysicalProperties, Humanoid.WalkSpeed, Humanoid.Health",
+        "note": "Almost every mechanic is one of these; the numbers are set per game"
+      },
+      {
+        "name": "Default character height (R6)",
+        "value": 5,
+        "unit": "studs",
+        "note": "Use it to judge part sizes on screen"
+      },
+      {
+        "name": "Default Health",
+        "value": 100,
+        "unit": "hp"
+      }
+    ]
+  },
+  "physics": [
+    "stud",
+    "walk_speed",
+    "gravity",
+    "jump_height",
+    "friction_ice",
+    "health"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://obby.fandom.com/wiki/Obstacle_course",
+    "https://adellion.com/obby-beginner-tips"
+  ],
+  "related": [
+    "foundations.kill_bricks",
+    "foundations.checkpoints",
+    "foundations.ice",
+    "foundations.conveyor",
+    "foundations.bounce_pad",
+    "foundations.speed_pad",
+    "foundations.moving_platform",
+    "foundations.spinner",
+    "foundations.seesaw",
+    "foundations.disappearing_platform",
+    "foundations.falling_platform",
+    "foundations.teleporter",
+    "foundations.trusses_and_ladders",
+    "foundations.swimming",
+    "foundations.fake_and_invisible_parts",
+    "obstacles.long_jump",
+    "obstacles.tightrope",
+    "obstacles.wraparound",
+    "obstacles.headhitter"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.hitbox"
+  ],
+  "tags": [
+    "special parts",
+    "mechanics",
+    "building",
+    "basics"
+  ],
+  "qa": [
+    {
+      "q": "What are special parts in an obby?",
+      "a": "Special parts do something beyond being a plain solid block: kill bricks, checkpoints, ice, conveyors, bounce pads, speed pads, moving platforms, spinners, seesaws, disappearing and falling platforms, teleporters, trusses and ladders, water, and fake or invisible parts."
+    },
+    {
+      "q": "What is a spinner in an obby?",
+      "a": "A spinner is a rotating bar, usually a kill brick, that sweeps around a platform. You have to jump over it or time your movement to avoid it."
+    },
+    {
+      "q": "Are gaps and wraparounds special parts?",
+      "a": "No. Gaps, thin beams, wraparounds and headhitters are jump layouts built from plain parts, so they are covered under obstacles, not special parts."
+    }
+  ]
+}

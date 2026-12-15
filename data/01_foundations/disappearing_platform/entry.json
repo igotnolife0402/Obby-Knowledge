@@ -1,0 +1,127 @@
+{
+  "id": "foundations.disappearing_platform",
+  "category": "foundations",
+  "name": "Disappearing platform",
+  "aliases": [
+    "fading platform"
+  ],
+  "summary": "A platform that fades out and becomes non-solid after a delay or after you touch it, then usually comes back.",
+  "sections": {
+    "recognize": "A platform that blinks, flashes or gradually becomes see-through, often in a row that vanishes in a pattern. A warning colour or partial transparency often shows it is about to go. It can also shrink or change colour after you touch it.",
+    "ai_perception": "Look for the platform's Transparency changing between frames: opaque, then semi-transparent, then invisible, and a character standing on it starts to fall. A platform with a different look (glass-like, flashing, other colour) in an otherwise solid path is suspicious. Rows where a different platform is gone in each frame suggest a timed pattern, so compare 2 to 3 frames. Easily fooled by a platform that is already transparent at the start (solid glass or a fake; see foundations.fake_and_invisible_parts).",
+    "how_it_works": "Either a script reacts to Touched (wait, then set Transparency to 1 and CanCollide to false, wait, then restore both) or a timer toggles it in a loop. While CanCollide is false the part is not solid and the character falls through. The part usually stays Anchored. Some versions fade in steps as a warning. All numbers are chosen by the builder. This is a safe platform that vanishes, not a kill brick (vanishing kill bricks are a variant in foundations.kill_bricks). Once CanCollide is false you fall through even if the part still looks partly visible. Touch-triggered versions start counting when you land (another source guessed 0.5 to 2 s; unverified, the builder chooses); cycle versions vanish on a fixed rhythm for everyone.",
+    "when_to_use": "Keep moving: never stand still on one. Land on a platform that is solid, and be ready to jump to the next before yours disappears. On timed cycles, watch the cycle and start as the next platform reappears. Plan the whole row before stepping on the first platform.",
+    "timing": "Jump off within the first half of the fade (a guideline, since the delay is set per game). On cycle versions, count the beat out loud.",
+    "failures": [
+      "Waiting on a platform until it disappears -> move on as soon as you land",
+      "Jumping to a platform that is already fading -> wait for the next cycle",
+      "Landing on a platform that has not yet come back and falling through -> time with the cycle, not with other players",
+      "Another player's touch triggers the fade early -> count on less time than the stated delay",
+      "Falling through while lining up on the first platform -> line up before it, not on it"
+    ],
+    "variants": [
+      {
+        "setup": "Touch-triggered",
+        "description": "Vanishes some time after you step on it (Touched), then returns."
+      },
+      {
+        "setup": "Timed cycle",
+        "description": "Toggles on a fixed loop whether or not anyone touches it."
+      },
+      {
+        "setup": "Pattern or path",
+        "description": "A group where only some platforms are solid at once, forming a safe path that changes."
+      },
+      {
+        "setup": "Fading in steps",
+        "description": "Transparency rises gradually as a warning before CanCollide turns off."
+      }
+    ],
+    "game_changes": "Higher WalkSpeed and jump settings give more room to cross before it disappears. Lag can make the platform vanish earlier or later on your screen than on the server."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Delay before vanishing",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Script wait after Touched or on a timer"
+      },
+      {
+        "name": "Time gone",
+        "value": "set per game",
+        "unit": "s"
+      },
+      {
+        "name": "Transparency when gone",
+        "value": 1,
+        "note": "0 is fully visible, 1 is invisible; some versions use a partial value as a warning"
+      },
+      {
+        "name": "CanCollide when gone",
+        "value": false,
+        "note": "The character passes through it"
+      },
+      {
+        "name": "Default air time",
+        "value": 0.54,
+        "unit": "s",
+        "note": "How long a default jump lasts, for planning the next landing"
+      }
+    ]
+  },
+  "physics": [
+    "air_time_flat",
+    "flat_jump_travel",
+    "walk_speed"
+  ],
+  "steps": [
+    "Watch one cycle",
+    "Land and keep moving",
+    "Jump before the platform fades",
+    "Land on the next solid one"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "'Disappearing platform' and 'fake platform' appear in a beginner obby guide (adellion.com) and fading obstacles in a build guide (rocode.app); 'vanishing platform' and 'timed platform' are common wording but I did not verify them as standard terms. Other wording from a second source ('vanishing blocks', 'timed platforms', 'disappearing blocks') is descriptive and unverified, so it is not listed as aliases.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://adellion.com/obby-beginner-tips",
+    "https://www.rocode.app/guides/how-to-make-an-obby-game"
+  ],
+  "related": [
+    "foundations.falling_platform",
+    "foundations.fake_and_invisible_parts",
+    "foundations.kill_bricks",
+    "obstacles.chain_jumps",
+    "techniques.timed_jump",
+    "foundations.special_parts"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "disappearing",
+    "fading",
+    "timed",
+    "platform",
+    "special part",
+    "fade"
+  ],
+  "qa": [
+    {
+      "q": "How do disappearing platforms work in an obby?",
+      "a": "A script makes the platform transparent and non-solid after a delay or after you touch it, so you fall through, then brings it back. Keep moving instead of standing on it."
+    },
+    {
+      "q": "How do I get past fading platforms?",
+      "a": "Watch the cycle once, then run and jump from platform to platform without stopping. If a platform is already fading, wait for the next one."
+    },
+    {
+      "q": "Why did I fall through a platform I could still see?",
+      "a": "Its collision turned off before it finished fading, so it was already not solid."
+    }
+  ]
+}

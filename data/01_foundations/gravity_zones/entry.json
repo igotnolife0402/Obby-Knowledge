@@ -1,0 +1,90 @@
+{
+  "id": "foundations.gravity_zones",
+  "category": "foundations",
+  "name": "Low gravity zones",
+  "aliases": [
+    "low gravity",
+    "moon gravity",
+    "gravity zone",
+    "space stage"
+  ],
+  "summary": "Sections where the game lowers gravity, so jumps go higher and last longer.",
+  "sections": {
+    "recognize": "Space or moon themes, floating rocks, a sign saying low gravity, or jumps that suddenly feel floaty.",
+    "ai_perception": "Hard to see in one frame. Cues: space or moon theming, floating rocks, a sign. The proof is motion: a jump that rises higher and stays in the air longer than a normal jump (about 0.27 s up and 0.54 s total at default gravity) means lower gravity; falls that are slow instead of fast point the same way. Measure the arc over several frames when it matters. Easily fooled by a jump coil, a bounce pad or a speed boost, which also change the arc; the zone edge shows when it changes mid-run.",
+    "how_it_works": "A local script lowers Workspace.Gravity (values such as 50 to 100 are examples; the builder chooses) while you are in the zone. Jump height scales up as gravity goes down and air time grows. When the game uses JumpPower (a fixed launch speed), halving gravity doubles both jump height and air time. When it uses JumpHeight, the height stays the same but air time still grows by about 1.4 times. Longer air time means much longer horizontal jumps.",
+    "when_to_use": "Make fewer, longer jumps. Expect to drift: correct with small air control taps and plan landings early.",
+    "failures": [
+      "Overshooting platforms -> release forward earlier than usual",
+      "Getting used to low gravity and missing the next normal jump -> remember gravity returns when you leave the zone"
+    ],
+    "game_changes": "Gravity coils do the same for a single player."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Workspace.Gravity",
+        "value": "set per game",
+        "unit": "studs/s^2",
+        "note": "Default 196.2; the zone sets a lower value"
+      },
+      {
+        "name": "Default gravity",
+        "value": 196.2,
+        "unit": "studs/s^2"
+      },
+      {
+        "name": "Default air time",
+        "value": 0.54,
+        "unit": "s",
+        "note": "At default gravity and default jump"
+      },
+      {
+        "name": "Air time scale at half gravity (JumpHeight mode)",
+        "value": 1.41,
+        "note": "About 1.41 times longer when the game keeps a fixed JumpHeight, because air time scales with 1 / sqrt(gravity) at fixed height (derived). In JumpPower mode the launch speed stays the same, so air time doubles (derived from t = 2v / g)."
+      },
+      {
+        "name": "Jump height at half gravity (JumpPower mode)",
+        "value": 14.4,
+        "unit": "studs",
+        "note": "Doubles from about 7.2 (derived from height = v^2 / 2g; the engine's extra factor is not documented)"
+      }
+    ]
+  },
+  "physics": [
+    "gravity",
+    "jump_height",
+    "jump_power",
+    "air_time_flat",
+    "flat_jump_travel"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/Workspace"
+  ],
+  "related": [
+    "foundations.movement_physics",
+    "foundations.coils_and_items"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.air_control"
+  ],
+  "tags": [
+    "gravity",
+    "jump",
+    "space",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "How does low gravity change jumping in Roblox?",
+      "a": "You stay in the air longer, so jumps go further, and with JumpPower they also go higher. Release forward earlier to avoid overshooting."
+    }
+  ]
+}

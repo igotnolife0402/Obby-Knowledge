@@ -17,10 +17,23 @@
       "Moving parts lag -> keep them anchored where possible"
     ]
   },
+  "physics": [
+    "walk_speed",
+    "jump_height",
+    "flat_jump_travel",
+    "health",
+    "respawn_time"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "building.design_tips",
-    "obstacles.kill_bricks",
-    "obstacles.checkpoints"
+    "foundations.kill_bricks",
+    "foundations.checkpoints"
+  ],
+  "requires": [
+    "foundations.movement_physics"
   ],
   "tags": [
     "building",

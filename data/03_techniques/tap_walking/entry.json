@@ -12,6 +12,7 @@
   "summary": "Tapping a movement key for a split second to move a tiny distance, used to line up exactly at an edge.",
   "sections": {
     "recognize": "Before any hard or precise jump, when your character must stand at an exact spot or angle.",
+    "ai_perception": "Look for tiny position changes: a 0.05 s tap moves the character about 0.8 studs (about 0.16 of its 5-stud height), so it changes position for a few frames and stops. A series of small steps with pauses is characteristic. Read the intent from the feet's position relative to the edge over time. What can fool it: on ice the character keeps sliding after each tap.",
     "how_it_works": "Because movement starts and stops almost instantly, a tap of about 0.05 s moves you about 0.8 studs at WalkSpeed 16, and a faster tap moves less. A series of taps lets you creep right up to an edge or shift sideways by a fraction of a stud without falling off.",
     "when_to_use": "Lining up wraps, precision jumps, edge standing and the start of a tightrope. Not needed for easy jumps.",
     "inputs": {
@@ -19,12 +20,46 @@
       "mobile": "Short flicks of the thumbstick; very hard to make tiny, use small pushes near the centre.",
       "controller": "Small, quick nudges of the left stick."
     },
+    "timing": "A tap of about 0.05 s moves about 0.8 studs at WalkSpeed 16; at 60 fps one frame is about 0.27 studs. Tap, wait for the character to stop (almost instant), look, then tap again.",
     "camera": "Use shift lock so A and D move you sideways without turning the body.",
     "failures": [
       "Walking off the edge while lining up -> tap more lightly and look down at your feet",
       "Body turning when tapping sideways -> turn on shift lock"
+    ],
+    "r6_vs_r15": "No documented difference in tap distance (it follows WalkSpeed). On R6 the hitbox is about 2 studs wide; R15 differs by body scale.",
+    "reliability": "Works in most games with default movement; harder on mobile and with analogue sticks. Does not work well on ice or conveyors. Not considered cheating."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Default WalkSpeed",
+        "value": 16,
+        "unit": "studs/s"
+      },
+      {
+        "name": "Distance of a 0.05 s tap",
+        "value": 0.8,
+        "unit": "studs",
+        "note": "16 x 0.05"
+      },
+      {
+        "name": "Distance per frame at 60 fps",
+        "value": 0.27,
+        "unit": "studs",
+        "note": "16 / 60"
+      },
+      {
+        "name": "Tap duration",
+        "value": 0.05,
+        "unit": "s",
+        "note": "from the existing entry; shorter taps move less"
+      }
     ]
   },
+  "physics": [
+    "walk_speed",
+    "travel_per_frame_60fps"
+  ],
   "steps": [
     "Walk most of the way to the edge",
     "Turn on shift lock",
@@ -36,10 +71,23 @@
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.acceleration_and_stopping",
-    "techniques.precision_jump",
+    "obstacles.precision_jump",
     "foundations.hitbox"
+  ],
+  "requires": [
+    "foundations.acceleration_and_stopping",
+    "foundations.camera_and_shift_lock",
+    "foundations.hitbox"
+  ],
+  "counters": [
+    "obstacles.precision_jump",
+    "obstacles.tightrope",
+    "obstacles.wraparound"
   ],
   "tags": [
     "lineup",

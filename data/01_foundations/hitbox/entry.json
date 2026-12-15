@@ -13,6 +13,7 @@
   ],
   "summary": "Your character collides through its body parts and is held up by the HumanoidRootPart and hip height.",
   "sections": {
+    "ai_perception": "The HumanoidRootPart is invisible, so the AI must judge from the visible body. A character can look like it is hovering with most of its body over an edge and still be standing: do not treat that as falling unless the character is also dropping between frames. Judging edges from a screenshot: compare the edge with the character's 5 stud height and 2 stud torso width, and note that the floor check is under the root part (about the torso centre), so a character whose torso centre is still over the part is supported even if the feet are off. Arms add width (about 4 studs with arms) and touch walls and kill bricks first, so leave about 1 stud of margin beside kill bricks. Thin parts viewed from behind can look wider or narrower than they are because of perspective.",
     "how_it_works": "The HumanoidRootPart is the invisible central part that moves the character. The Humanoid keeps the root part floating at HipHeight above the ground, so standing on a part depends on a floor check under the character rather than just the legs. This is why you can stand with most of your body hanging off an edge as long as the floor check still finds the part. Walls and kill bricks are touched by the actual body parts. Thin parts can be easier to land on than they look, but hitting their side stops you. The HumanoidRootPart is 2 x 2 x 1 studs.",
     "when_to_use": "Understanding that you can stand on the very edge of a part is the basis of corner and edge jumps that give extra distance. Edge standing is not a bug in the strict sense, but it lets players jump from further out than intended and stand on things that look too small. It is the reason gap and corner jumps go further than builders expect.",
     "failures": [
@@ -20,6 +21,55 @@
     ],
     "r6_vs_r15": "An R6 character is 5 studs tall (head 1, torso 2, legs 2) and about 2 studs wide; R15 is about the same but varies with avatar body scale."
   },
+  "params": {
+    "values": [
+      {
+        "name": "HumanoidRootPart size",
+        "value": "2 × 2 × 1",
+        "unit": "studs"
+      },
+      {
+        "name": "R6 character height",
+        "value": 5,
+        "unit": "studs",
+        "note": "head 1, torso 2, legs 2"
+      },
+      {
+        "name": "R6 torso width",
+        "value": 2,
+        "unit": "studs",
+        "note": "about 4 with arms; 1 stud deep"
+      },
+      {
+        "name": "Kill brick safety margin",
+        "value": 1,
+        "unit": "stud",
+        "note": "Recommended margin, because any body part registers a touch"
+      },
+      {
+        "name": "HipHeight",
+        "value": "set per game",
+        "note": "Humanoid.HipHeight is set by the rig; R15 varies with body scale"
+      }
+    ]
+  },
+  "physics": [
+    "root_part_size",
+    "character_height_r6",
+    "character_width_r6",
+    "stud"
+  ],
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.r6_vs_r15",
+    "foundations.studs_and_scale",
+    "obstacles.long_jump"
+  ],
+  "requires": [
+    "foundations.studs_and_scale"
+  ],
   "tags": [
     "hitbox",
     "collision",

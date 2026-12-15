@@ -1,0 +1,67 @@
+{
+  "id": "obstacles.leap_of_faith",
+  "category": "obstacles",
+  "name": "Leap of faith",
+  "aliases": [
+    "lof",
+    "blind jump"
+  ],
+  "summary": "A jump where the landing spot is hidden and you must trust where it is.",
+  "sections": {
+    "recognize": "The landing is out of view, below a ledge, behind a wall or in darkness. Many good obbies signal leaps of faith with arrows or signs.",
+    "ai_perception": "In the frame there is no landing part visible beyond the edge: only sky, void, darkness or the back of a wall. Look for signs, arrows, part outlines or shadows, and for particles or colour hints placed by the builder. Moving the camera between frames reveals the landing, so check the same spot from several angles. What can fool an AI: fake or invisible parts (see foundations.fake_and_invisible_parts) look like a landing but are not solid.",
+    "how_it_works": "In a leap of faith the landing spot is hidden and you must trust where it is.",
+    "when_to_use": "Treat it as a jump you must commit to. In troll obbies expect fake platforms (see foundations.fake_and_invisible_parts).",
+    "timing": "Remember layouts from earlier attempts.",
+    "camera": "Zoom the camera out or rotate it to peek, look for shadows or part outlines."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Distance to the hidden landing",
+        "value": "set per game",
+        "note": "Chosen by the builder"
+      },
+      {
+        "name": "Camera zoom range",
+        "value": "0.5 to 400",
+        "unit": "studs",
+        "note": "Default CameraMinZoomDistance to CameraMaxZoomDistance; used to peek"
+      }
+    ]
+  },
+  "physics": [
+    "camera_zoom_range",
+    "flat_jump_travel"
+  ],
+  "steps": [
+    "Peek with the camera from different angles first",
+    "Look for shadows, outlines or signs",
+    "Commit to a straight jump in the indicated direction"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.camera_and_shift_lock",
+    "foundations.fake_and_invisible_parts"
+  ],
+  "requires": [
+    "obstacles.normal_jump",
+    "foundations.camera_and_shift_lock",
+    "foundations.fake_and_invisible_parts"
+  ],
+  "tags": [
+    "blind",
+    "lof",
+    "camera"
+  ],
+  "qa": [
+    {
+      "q": "What is a leap of faith in Roblox obbies?",
+      "a": "It is a jump where you cannot see the landing, for example dropping off a ledge into darkness. You have to trust it. Rotating or zooming the camera often lets you peek first."
+    }
+  ]
+}

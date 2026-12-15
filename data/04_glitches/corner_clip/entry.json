@@ -10,6 +10,7 @@
   "summary": "Getting your character through a wall at a corner by pressing into it and flicking the camera.",
   "sections": {
     "recognize": "The corner where two parts meet, or a thin wall. It works best on thin parts.",
+    "ai_perception": "A thin wall or a corner where two parts meet, with the character pressed into it facing the corner. Frames show the camera turning 180 degrees, then the character snapping around, then part of the body appearing on the far side of the wall and the whole body ending up behind it. Compare with a normal walk: a character never ends up past a solid wall without a gap.",
     "how_it_works": "A corner clip pushes the character through the corner where two parts meet or through a thin wall. A common method: make your character face the corner, turn the camera 180 degrees, then toggle shift lock so the character snaps around while pressed into the corner; part of the body ends up past the wall and physics pushes the rest through.",
     "camera": "Turn the camera 180 degrees while the character is pressed into the corner, then toggle shift lock.",
     "failures": [
@@ -19,6 +20,20 @@
     "r6_vs_r15": "Mostly associated with R6; mostly done on R6.",
     "reliability": "Unreliable. Results depend heavily on the game and on physics updates. Builders prevent it with thick walls and no small gaps at corners. The method varies between communities."
   },
+  "params": {
+    "values": [
+      {
+        "name": "camera turn",
+        "value": 180,
+        "unit": "degrees",
+        "note": "before toggling shift lock"
+      }
+    ]
+  },
+  "physics": [
+    "character_width_r6",
+    "root_part_size"
+  ],
   "steps": [
     "Walk into the corner so the character faces it",
     "Turn the camera 180 degrees",
@@ -29,10 +44,22 @@
   "version": "both",
   "works_in_most_games": false,
   "considered_cheating": false,
+  "notes": "Counters obstacles.wraparound reflects the brief (walls); the original entry does not name an obstacle. Method varies between communities.",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "glitches.emote_clip",
-    "foundations.r6_vs_r15",
     "glitches.exploits_vs_glitches"
+  ],
+  "requires": [
+    "techniques.flick",
+    "foundations.camera_and_shift_lock",
+    "foundations.hitbox",
+    "foundations.r6_vs_r15"
+  ],
+  "counters": [
+    "obstacles.wraparound"
   ],
   "tags": [
     "clip",

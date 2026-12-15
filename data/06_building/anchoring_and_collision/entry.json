@@ -10,6 +10,7 @@
   ],
   "summary": "The part properties every obby piece depends on: Anchored keeps it in place, CanCollide makes it solid, CanTouch lets touch scripts fire.",
   "sections": {
+    "ai_perception": "Anchored, CanCollide and CanTouch are properties, not looks, so a single frame cannot show them. Motion shows Anchored: an unanchored part drops or shifts when the game starts or when touched. CanCollide false cannot be seen at all; clues are slight transparency, a different material look, or the character sinking into it (a fake part, see foundations.fake_and_invisible_parts). CanTouch false only shows through behaviour, such as a kill brick that does nothing. Transparency changes the look only, so an invisible part may still be solid.",
     "how_it_works": "Anchored = true stops gravity and physics from moving a part; forgetting it makes platforms fall when the game starts. CanCollide = false lets players pass through (used for fake parts and decorations). CanTouch controls whether Touched events fire, which kill bricks and checkpoints need. Transparency only changes how it looks.",
     "when_to_use": "Anchor every static obby part. Turn CanCollide off on decorations players should not snag on. Keep CanTouch on for scripted parts.",
     "failures": [
@@ -18,13 +19,57 @@
       "Players snag on decorations -> turn their CanCollide off"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Anchored (new Part default)",
+        "value": false,
+        "note": "Unanchored parts fall with Workspace.Gravity; builders anchor static obby parts"
+      },
+      {
+        "name": "CanCollide (default)",
+        "value": true
+      },
+      {
+        "name": "CanTouch (default)",
+        "value": true,
+        "note": "Must stay on for Touched events used by kill bricks and checkpoints"
+      },
+      {
+        "name": "Transparency (default)",
+        "value": 0,
+        "note": "1 is invisible; it does not change collision"
+      },
+      {
+        "name": "Default Part size",
+        "value": "4 × 1 × 2",
+        "unit": "studs"
+      }
+    ]
+  },
+  "physics": [
+    "gravity",
+    "default_part_size",
+    "stud"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  ],
   "related": [
     "building.building_basics",
-    "obstacles.fake_parts"
+    "foundations.fake_and_invisible_parts",
+    "building.ai_readable_design",
+    "foundations.special_parts",
+    "foundations.kill_bricks"
+  ],
+  "requires": [
+    "building.building_basics",
+    "foundations.studs_and_scale"
   ],
   "tags": [
     "studio",

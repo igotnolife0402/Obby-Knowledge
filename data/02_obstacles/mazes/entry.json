@@ -11,6 +11,7 @@
   "summary": "Stages where the challenge is finding the way, not jumping, often with dead ends or hidden kill bricks.",
   "sections": {
     "recognize": "Tall walls forming corridors, often with fog, darkness or decoy exits.",
+    "ai_perception": "Look for long rows of tall walls forming corridors, often one colour, with fog or darkness. From the default camera the walls hide the route; zooming out (up to 400 studs by default) and tilting down gives a top-down view in which the layout reads like a floor plan. Dead ends and hidden kill bricks are rarely visible from the ground; a ceiling or a camera lock hides the overview. What can fool it: repeated walls and textures make loops look new, and decoy exits look real.",
     "how_it_works": "Mazes test navigation. Zooming the camera out often lets you see over the walls unless the game locks the camera or adds a ceiling. Many simple mazes can be solved by keeping one hand on a wall (always turning the same way).",
     "when_to_use": "Zoom out to scout the route first. If the camera is locked, use the wall-follow rule and remember turns.",
     "camera": "Max zoom and tilt the camera down to look over the walls.",
@@ -19,13 +20,52 @@
       "Hitting a hidden kill brick in a dead end -> stay on the main path the scout showed"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Camera zoom range",
+        "value": "0.5 to 400",
+        "unit": "studs",
+        "note": "default CameraMinZoomDistance to CameraMaxZoomDistance; games may lock or limit it"
+      },
+      {
+        "name": "Wall height that blocks a jump over it",
+        "value": "above about 7",
+        "unit": "studs",
+        "note": "default jump rise is 7.2 studs"
+      },
+      {
+        "name": "Corridor width",
+        "value": "set per game",
+        "note": "Must exceed the R6 torso width of 2 studs; whether the arms (about 4 studs wide with arms) collide is not documented, so measure"
+      },
+      {
+        "name": "Wall height, layout and number of kill bricks",
+        "value": "set per game",
+        "note": "Chosen by the builder; no default"
+      }
+    ]
+  },
+  "physics": [
+    "camera_zoom_range",
+    "jump_height",
+    "max_rise",
+    "character_width_r6"
+  ],
   "difficulty": 2,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "foundations.camera_and_shift_lock",
-    "obstacles.dark_sections"
+    "foundations.dark_sections"
+  ],
+  "requires": [
+    "foundations.camera_and_shift_lock",
+    "foundations.dark_sections"
   ],
   "tags": [
     "maze",

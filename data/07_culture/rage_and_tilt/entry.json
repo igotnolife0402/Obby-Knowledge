@@ -10,6 +10,7 @@
   ],
   "summary": "Getting frustrated after many deaths, which makes play worse; obbies are famous for it.",
   "sections": {
+    "ai_perception": "Tilt shows in play as a rising death count at one spot, much shorter attempts, early or repeated jumps, and the camera swinging wildly between tries. An AI agent can treat those as signs to change its approach, not to repeat the same inputs. Rage games themselves look like long hard sections with no checkpoint and a fall that sends the player back far. These are heuristics, not hard rules, and a calm run can also die often on a truly hard jump.",
     "how_it_works": "Repeated failure raises frustration, which leads to rushed, harder inputs and more deaths. 'Rage games' are designed to provoke this, often with long stages, no checkpoints and falls back to earlier sections.",
     "when_to_use": "Notice when deaths come faster than learning; take a break, then come back and practise the specific jump.",
     "failures": [
@@ -17,13 +18,36 @@
       "Quitting forever -> come back with a plan for the jump that stopped you"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Respawn delay (default)",
+        "value": 5,
+        "unit": "s",
+        "note": "Players.RespawnTime; rage games are often built with long stages and no checkpoints, while many obbies shorten the delay to 0 to 2 s"
+      }
+    ]
+  },
+  "physics": [
+    "respawn_time"
+  ],
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "skills.staying_calm",
-    "culture.terminology"
+    "culture.terminology",
+    "skills.learning_from_deaths",
+    "skills.practice_routine",
+    "courses.obby_types"
+  ],
+  "requires": [
+    "culture.terminology",
+    "courses.what_is_an_obby"
   ],
   "tags": [
     "mindset",

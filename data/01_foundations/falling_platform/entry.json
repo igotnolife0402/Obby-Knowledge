@@ -1,0 +1,114 @@
+{
+  "id": "foundations.falling_platform",
+  "category": "foundations",
+  "name": "Falling platform",
+  "aliases": [],
+  "summary": "A platform that drops away after you touch it.",
+  "sections": {
+    "recognize": "A platform that looks like a normal one but may shake or change colour once touched; often in rows of similar blocks. Cracked or crumbly textures, or a creak sound, can hint at it.",
+    "ai_perception": "Normally looks like a plain platform, so one screenshot rarely shows it. In the frames after the character lands, the platform moves downward (and may shake or turn red) with the character on it. A row of identical blocks where some are already missing or lower is a hint. Compare its height with neighbours over 2 to 3 frames. Easily fooled by moving platforms (a repeated up and down loop is a moving platform, not a falling one).",
+    "how_it_works": "A script reacts to Touched: after a delay it sets Anchored to false so gravity takes over, or it tweens the part down. An unanchored part falls at default gravity (196.2 studs/s^2): about 6.1 studs in 0.25 s, 24.5 studs in 0.5 s and 98.1 studs in 1 s. It is removed when it passes Workspace.FallenPartsDestroyHeight (default -500) or when the script resets it. Because the character falls with it, you must jump off before it drops far. Some versions respawn after a few seconds. A falling part keeps its collision, so you can still jump off it while it drops; another source says a jump from a dropping part rises less relative to the world, which is not verified here.",
+    "when_to_use": "Land, then jump to the next platform at once. Use it as a one-use step; it may not have respawned if you return. The earlier you jump off a dropping part, the more height you keep (unverified).",
+    "failures": [
+      "Standing still and falling with it -> jump off right after landing",
+      "A platform falls before you land because another player touched it -> have a different platform in mind",
+      "Landing on a platform that is already dropping -> check its height against its neighbours before you jump",
+      "Coming back to a platform that has not respawned -> plan a one-way route",
+      "Short jump off a dropping part -> jump earlier, before it gains speed"
+    ],
+    "variants": [
+      {
+        "setup": "Unanchored drop",
+        "description": "The script sets Anchored to false after a delay; gravity pulls it down."
+      },
+      {
+        "setup": "Tweened drop",
+        "description": "The script moves the part down with a tween or CFrame, possibly at constant speed."
+      },
+      {
+        "setup": "Shaking warning",
+        "description": "The platform shakes or changes colour for a moment before it falls."
+      }
+    ],
+    "game_changes": "Lower gravity makes an unanchored platform fall slower, giving more time to leave it; higher WalkSpeed lets you cross a row faster than it can drop."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Delay before dropping",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Script wait after Touched"
+      },
+      {
+        "name": "Anchored after trigger",
+        "value": false,
+        "note": "The usual method: Anchored is set to false"
+      },
+      {
+        "name": "Gravity",
+        "value": 196.2,
+        "unit": "studs/s^2",
+        "note": "Workspace.Gravity default; fall distance = 98.1 x t^2"
+      },
+      {
+        "name": "Fall distance after 0.5 s",
+        "value": 24.5,
+        "unit": "studs",
+        "note": "At default gravity, no air resistance"
+      },
+      {
+        "name": "Destroy height",
+        "value": -500,
+        "unit": "studs",
+        "note": "Workspace.FallenPartsDestroyHeight default"
+      }
+    ]
+  },
+  "physics": [
+    "gravity",
+    "fallen_parts_destroy_height",
+    "air_time_flat"
+  ],
+  "steps": [
+    "Land on it",
+    "Jump immediately to the next platform",
+    "Do not return to it"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "'Falling blocks' and 'collapsing platform' are descriptive; I could not verify them as exact community terms. Delay and drop method are chosen by the builder. A second source also listed 'unanchored parts', 'dropping platforms' and 'crumbling floor'; these are descriptive and unverified, so they are not aliases.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/BasePart"
+  ],
+  "related": [
+    "foundations.disappearing_platform",
+    "foundations.seesaw",
+    "foundations.moving_platform",
+    "obstacles.chain_jumps"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "foundations.humanoid_states"
+  ],
+  "tags": [
+    "falling",
+    "collapse",
+    "platform",
+    "special part",
+    "timing"
+  ],
+  "qa": [
+    {
+      "q": "What is a falling platform in an obby?",
+      "a": "A platform that drops after you touch it. A script unanchors it or moves it down, so it falls with gravity."
+    },
+    {
+      "q": "How do I cross falling platforms?",
+      "a": "Land and jump straight to the next one without stopping. Staying still means you fall with the platform."
+    }
+  ]
+}

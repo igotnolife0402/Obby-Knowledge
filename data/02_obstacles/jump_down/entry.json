@@ -1,0 +1,79 @@
+{
+  "id": "obstacles.jump_down",
+  "category": "obstacles",
+  "name": "Jump to a lower platform",
+  "aliases": [
+    "drop jump",
+    "downward jump",
+    "long drop"
+  ],
+  "summary": "Jumping to a lower platform gives extra air time so longer gaps are possible.",
+  "sections": {
+    "ai_perception": "The target platform sits visibly below the one you stand on. From the side the height drop is easy to compare with the 5-stud character: a drop of two character heights is about 10 studs. From behind or above, depth is hard to read, so the landing can look closer than it is. Between frames the falling character speeds up quickly, so it covers more ground late in the jump than early.",
+    "how_it_works": "Falling further keeps you in the air longer. Example with default stats: a platform 10 studs lower gives about 0.27 s up plus about 0.4 s down, around 0.67 s total, so about 10.7 studs of horizontal travel at 16 studs/s, compared with about 8.7 studs of root travel on a flat jump (players still clear more than 8.7 studs on flat gaps; see obstacles.long_jump). Falls do not hurt by default, but you gain speed quickly (98 studs/s after half a second).",
+    "failures": [
+      "Overshooting the lower platform, a common mistake because you gain speed quickly -> expect the longer air time and release forward earlier",
+      "Misjudging the drop height from a high camera -> check from the side, where the height difference reads clearly against the character"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Drop of 10 studs: air time",
+        "value": 0.67,
+        "unit": "s",
+        "note": "about 0.27 s up plus about 0.4 s down"
+      },
+      {
+        "name": "Drop of 10 studs: root travel",
+        "value": 10.7,
+        "unit": "studs",
+        "note": "at 16 studs/s"
+      },
+      {
+        "name": "Flat jump root travel",
+        "value": 8.7,
+        "unit": "studs",
+        "note": "16 studs/s x 0.54 s. This is how far the root moves, not the longest gap players clear (see obstacles.long_jump)"
+      },
+      {
+        "name": "Fall speed after 0.5 s",
+        "value": 98,
+        "unit": "studs/s",
+        "note": "gravity 196.2 x 0.5 s"
+      }
+    ]
+  },
+  "physics": [
+    "drop_10_air_time",
+    "gravity",
+    "walk_speed",
+    "flat_jump_travel",
+    "air_time_flat"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
+  "related": [
+    "foundations.movement_physics",
+    "techniques.walk_off",
+    "obstacles.long_jump"
+  ],
+  "requires": [
+    "foundations.movement_physics",
+    "obstacles.long_jump"
+  ],
+  "tags": [
+    "drop",
+    "distance",
+    "physics"
+  ],
+  "qa": [
+    {
+      "q": "Can I jump further if the platform is lower?",
+      "a": "Yes. A lower landing gives more air time. With default stats a platform 10 studs lower lets the root travel about 10.7 studs instead of about 8.7 on a flat jump (skilled players clear more than that edge to edge; see long jump)."
+    }
+  ]
+}

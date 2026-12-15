@@ -9,8 +9,18 @@
   ],
   "summary": "A glossary of common obby words used by players.",
   "sections": {
-    "how_it_works": "Stage: one section between checkpoints. CP: checkpoint. Kill brick / lava: part that kills on touch. Wrap / wraparound: jumping around the edge of a wall. Flick: quick camera turn mid-air or on a truss. Wallhop: jumping off a wall using a camera flick. Headhitter: a ceiling that cuts your jump short. LoF: leap of faith, a blind jump. Clip: going through a wall. Skip: bypassing part of a stage. Speedrun: completing as fast as possible. Tower / citadel / mini tower: tower obby lengths. Soul Crushing: the old name used for top JToH difficulty towers. Troll obby: a deceptive obby. Fling: being launched by physics. Desync: what you see differs from the server. Rage quit: leaving after dying repeatedly. FFA: free for all."
+    "how_it_works": "Stage: one section between checkpoints. CP: checkpoint. Kill brick / lava: part that kills on touch. Wrap / wraparound: jumping around the edge of a wall. Flick: quick camera turn mid-air or on a truss. Wallhop: jumping off a wall using a camera flick. Headhitter: a ceiling that cuts your jump short. LoF: leap of faith, a blind jump. Clip: going through a wall. Skip: bypassing part of a stage. Speedrun: completing as fast as possible. Tower / citadel / mini tower: tower obby lengths. Soul Crushing: the old name used for top JToH difficulty towers. Troll obby: a deceptive obby. Fling: being launched by physics. Desync: what you see differs from the server. Rage quit: leaving after dying repeatedly. FFA: free for all. Stickout: a wraparound where the blocking part sticks out past the platform edge by N studs (see obstacles.stickout). Climbable / unclimbable: a long jump is climbable when its target part can be climbed onto, so you can land below the top and be carried up; an unclimbable long jump has a target that cannot be climbed onto, so you must land on top, which makes it harder."
   },
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://jtoh.fandom.com/f/p/4400000000000197212"
+  ],
+  "related": [
+    "obstacles.stickout",
+    "obstacles.long_jump",
+    "obstacles.wraparound",
+    "courses.difficulty_scale"
+  ],
   "tags": [
     "slang",
     "glossary",
@@ -28,6 +38,14 @@
     {
       "q": "What does CP mean in obbies?",
       "a": "CP means checkpoint."
+    },
+    {
+      "q": "What is a stickout in an obby?",
+      "a": "A stickout is a wrap where the blocking part sticks out past the platform edge by a number of studs, so you must go around it to reach the platform."
+    },
+    {
+      "q": "What does unclimbable mean for a long jump?",
+      "a": "An unclimbable long jump is one whose target cannot be climbed onto, so you cannot land below the top and be carried up; you must land on top of it. These are rated harder than climbable ones."
     }
   ]
 }

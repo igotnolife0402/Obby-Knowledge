@@ -10,6 +10,7 @@
   ],
   "summary": "Repeating one hard jump or section until it becomes consistent, instead of replaying the whole course each time.",
   "sections": {
+    "ai_perception": "Practice shows as repeated short attempts at the same spot: the same start position, the same camera angle, a death or success, then a reset. The success rate can be counted over attempts. A custom checkpoint or practice mode may show as a marker or a UI button. Different start positions between attempts make the results misleading.",
     "how_it_works": "Consistency comes from repetition of the same inputs from the same position. Many tower games and practice places let you set a custom checkpoint or use practice mode, so you can repeat a single jump without replaying the stage.",
     "when_to_use": "When a jump works less than about half the time. Practise until it works most times in a row, then move on.",
     "failures": [
@@ -17,13 +18,36 @@
       "Getting tired and getting worse -> take a short break"
     ]
   },
+  "params": {
+    "values": [
+      {
+        "name": "Practise when success is below",
+        "value": 50,
+        "unit": "%",
+        "note": "Existing guidance: when a jump works less than about half the time"
+      },
+      {
+        "name": "Practice checkpoint",
+        "value": "set per game",
+        "note": "Provided by the game, for example a custom checkpoint or practice mode"
+      }
+    ]
+  },
   "difficulty": 1,
   "version": "both",
   "works_in_most_games": true,
   "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt"
+  ],
   "related": [
     "skills.learning_from_deaths",
     "skills.staying_calm"
+  ],
+  "requires": [
+    "skills.learning_from_deaths",
+    "foundations.checkpoints",
+    "foundations.resetting"
   ],
   "tags": [
     "practice",

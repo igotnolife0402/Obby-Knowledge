@@ -1,0 +1,100 @@
+{
+  "id": "foundations.moving_platform",
+  "category": "foundations",
+  "name": "Moving platform",
+  "aliases": [
+    "moving part",
+    "elevator",
+    "sliding platform"
+  ],
+  "summary": "Timing a jump onto a platform that moves.",
+  "sections": {
+    "recognize": "Platforms that slide, rise, fall or rotate along a path, often in a loop.",
+    "ai_perception": "Compare two frames: the platform's position relative to fixed scenery changes while the scenery stays still. Watch a full cycle (several seconds) to learn the path and period. A character standing on it moves with it; a character beside it does not. A platform's motion is hard to see in a single screenshot, so a moving platform looks like a normal one there. Also check whether the character is carried: if the platform moves and the character stays behind in the next frame, it is a CFrame-moved one.",
+    "how_it_works": "Platforms moved with physics carry you with them. Platforms moved by setting CFrame in a script do not transfer motion. Jumping on a rising elevator gives extra height. Physics-moved means constraints or velocity (PrismaticConstraint, AlignPosition, a velocity on the assembly); script-moved means CFrame or TweenService on an anchored part. Speed, distance and period are per-game numbers; there are no defaults.",
+    "when_to_use": "Watch one full cycle first, then jump so you land as the platform arrives under you, not where it is when you jump.",
+    "failures": [
+      "A platform moved by setting CFrame slides out from under you -> they do not transfer motion, so time the landing and stay near its center"
+    ],
+    "variants": [
+      {
+        "setup": "Physics-moved",
+        "description": "Carries you with the platform."
+      },
+      {
+        "setup": "CFrame-moved",
+        "description": "Set by a script; does not carry you, so it can slide out from under you."
+      },
+      {
+        "setup": "Elevator push zone",
+        "description": "A non-collidable part that pushes the character upward while it is inside it, rather than a platform you stand on (described on the Roblox Obby Wiki)."
+      }
+    ],
+    "game_changes": "Higher WalkSpeed or jump height gives more room to time the jump; lower gravity makes you float longer so you must jump earlier to land at the same moment. Server-moved platforms can look delayed under lag (see the foundations file, section 11)."
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Speed",
+        "value": "set per game",
+        "unit": "studs/s",
+        "note": "Set by the script or constraint (for example PrismaticConstraint Velocity / TweenInfo time)"
+      },
+      {
+        "name": "Travel distance",
+        "value": "set per game",
+        "unit": "studs"
+      },
+      {
+        "name": "Period of one cycle",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Watch one full cycle to measure it"
+      },
+      {
+        "name": "Anchored",
+        "value": "set per game",
+        "note": "True for CFrame/Tween-moved platforms; false for physics-moved ones"
+      }
+    ]
+  },
+  "physics": [
+    "gravity",
+    "walk_speed",
+    "air_time_flat"
+  ],
+  "steps": [
+    "Watch a full cycle",
+    "Jump early enough to land where the platform will be",
+    "Stay near its center"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "notes": "An elevator in the obby community can also mean a non-collidable part that pushes you upward while you travel inside it (per the Roblox Obby Wiki); that is a push zone, not a platform.",
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/PrismaticConstraint",
+    "https://obby.fandom.com/wiki/Obstacle_course"
+  ],
+  "related": [
+    "foundations.conveyor",
+    "foundations.spinner",
+    "foundations.seesaw",
+    "foundations.speed_pad"
+  ],
+  "requires": [
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "moving",
+    "timing",
+    "platform",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "Why does a moving platform slide out from under me?",
+      "a": "Some platforms are moved by a script setting their position every frame instead of with physics. Those do not carry your character with them, so they slide away. Physics-driven platforms carry you."
+    }
+  ]
+}

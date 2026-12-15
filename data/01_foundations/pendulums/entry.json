@@ -1,0 +1,86 @@
+{
+  "id": "foundations.pendulums",
+  "category": "foundations",
+  "name": "Swinging pendulums",
+  "aliases": [
+    "pendulum",
+    "swinging axe",
+    "wrecking ball",
+    "swinging hammer",
+    "swinger"
+  ],
+  "summary": "Hanging objects that swing across the path in an arc, usually as kill parts or knockback.",
+  "sections": {
+    "recognize": "Axes, balls or hammers on a rope or rod, swinging side to side over a walkway.",
+    "ai_perception": "A heavy-looking object (axe, ball, hammer) hanging from a rod or rope over a path. Across 2 to 3 frames its angle swings: it sweeps from one side through the lowest point to the other, appears blurred near the bottom where it moves fastest and nearly still at the ends. Count frames from one end to the same end to get the period. Easily fooled by a pendulum that is only decoration with no kill script, by a spinner (full circles, not an arc), and by camera angles that hide the pivot.",
+    "how_it_works": "A hinge constraint or tween rotates the object around a pivot. It moves fastest at the bottom of the swing and slowest at the ends, so the safest moment to pass is right after it passes the bottom heading away from you.",
+    "when_to_use": "Cross when the pendulum is at the far end of its arc. For a row of pendulums, wait at each gap rather than running through all of them.",
+    "timing": "Go as it leaves the bottom moving away; you then have about half a swing to cross.",
+    "failures": [
+      "Being hit at the bottom of the swing -> go when it has just passed the bottom",
+      "Rushing a row -> stop between pendulums and time each one"
+    ]
+  },
+  "params": {
+    "values": [
+      {
+        "name": "Swing period",
+        "value": "set per game",
+        "unit": "s",
+        "note": "Time for one full back-and-forth; depends on the script or HingeConstraint"
+      },
+      {
+        "name": "Swing angle",
+        "value": "set per game",
+        "unit": "degrees",
+        "note": "Maximum angle from vertical; for example HingeConstraint LowerAngle and UpperAngle"
+      },
+      {
+        "name": "Hit effect",
+        "value": "set per game",
+        "note": "Kill (health to 0), damage or knockback"
+      },
+      {
+        "name": "Default walk speed",
+        "value": 16,
+        "unit": "studs/s",
+        "note": "Use with the swing period to check if you can cross one gap in the window"
+      }
+    ]
+  },
+  "physics": [
+    "walk_speed",
+    "air_time_flat"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "sources": [
+    "docs/roblox_foundations.txt",
+    "https://create.roblox.com/docs/reference/engine/classes/HingeConstraint",
+    "https://create.roblox.com/docs/reference/engine/classes/TweenService"
+  ],
+  "related": [
+    "foundations.spinner",
+    "foundations.pushers",
+    "techniques.timed_jump"
+  ],
+  "requires": [
+    "foundations.kill_bricks",
+    "foundations.hitbox",
+    "techniques.timed_jump"
+  ],
+  "tags": [
+    "moving",
+    "timing",
+    "pendulum",
+    "special part"
+  ],
+  "qa": [
+    {
+      "q": "When should I run past a swinging pendulum?",
+      "a": "Right after it passes the bottom of its swing moving away from you, when it has the longest way to come back."
+    }
+  ]
+}
