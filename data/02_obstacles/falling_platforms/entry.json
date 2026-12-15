@@ -1,0 +1,40 @@
+{
+  "id": "obstacles.falling_platforms",
+  "category": "obstacles",
+  "name": "Falling platforms",
+  "aliases": [
+    "unanchored parts",
+    "falling blocks",
+    "dropping platforms",
+    "crumbling floor"
+  ],
+  "summary": "Platforms that drop away after you land on them because a script unanchors them.",
+  "sections": {
+    "recognize": "Parts that shake, change colour or creak when touched; often cracked or crumbly textures.",
+    "how_it_works": "When touched, a script waits a short delay and sets Anchored = false, so gravity pulls the part down and you fall with it. Some respawn after a few seconds. A falling part still has collision, so you can jump off it while it drops, but jumps from a falling part go less high relative to the world.",
+    "when_to_use": "Land and jump straight away. If one starts falling, jump at once; the earlier you jump, the more height you keep.",
+    "failures": [
+      "Falling with the platform -> jump within the shake delay",
+      "Short jump off a dropping part -> jump earlier, before it gains speed"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.disappearing_platforms",
+    "techniques.chain_jumps"
+  ],
+  "tags": [
+    "falling",
+    "timing",
+    "platform"
+  ],
+  "qa": [
+    {
+      "q": "How do you beat falling platforms in Roblox?",
+      "a": "Do not stop on them: jump off as soon as you land, before the part drops."
+    }
+  ]
+}

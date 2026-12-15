@@ -1,0 +1,41 @@
+{
+  "id": "obstacles.speed_pads",
+  "category": "obstacles",
+  "name": "Speed pads",
+  "aliases": [
+    "speed pad",
+    "speed strip",
+    "speed boost",
+    "boost floor"
+  ],
+  "summary": "Floor pads that raise your WalkSpeed for a moment so you can clear longer gaps.",
+  "sections": {
+    "recognize": "Bright arrows, chevrons or striped strips on the floor before a long gap.",
+    "how_it_works": "On touch, a script raises Humanoid.WalkSpeed (for example to 30 to 50) for a few seconds or until you touch a reset part. Jump distance grows with it: at WalkSpeed 32 a flat jump travels about 17 studs instead of 8.7. Air control stays full, so small inputs now move you much further.",
+    "when_to_use": "Use the boost for the long gap it was built for. Be careful on small landings while boosted, and expect speed to return to normal suddenly.",
+    "failures": [
+      "Overshooting the landing -> release forward earlier while boosted",
+      "Boost running out mid-jump -> jump right after touching the pad"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.movement_physics",
+    "foundations.sprinting",
+    "obstacles.bounce_pad"
+  ],
+  "tags": [
+    "speed",
+    "boost",
+    "walkspeed"
+  ],
+  "qa": [
+    {
+      "q": "What do speed pads do in obbies?",
+      "a": "They raise your WalkSpeed for a short time, so your jumps travel much further. Jump soon after touching them."
+    }
+  ]
+}

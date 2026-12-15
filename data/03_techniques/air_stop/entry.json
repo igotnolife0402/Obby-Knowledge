@@ -1,0 +1,47 @@
+{
+  "id": "techniques.air_stop",
+  "category": "techniques",
+  "name": "Air stop",
+  "aliases": [
+    "air brake",
+    "release forward",
+    "stop mid-air",
+    "drop straight down"
+  ],
+  "summary": "Letting go of movement (or tapping backward) in mid-air so you drop straight onto a small part instead of flying past it.",
+  "sections": {
+    "recognize": "Small landings, landings with a kill brick or edge right behind them, and drops onto a part directly below.",
+    "how_it_works": "With no momentum in the air, releasing all movement stops horizontal motion almost instantly and the character falls straight down. Tapping the opposite direction also works and is used when the game adds slight momentum.",
+    "when_to_use": "Whenever your jump will carry you past a small landing. Not for long gaps: stopping early means falling short.",
+    "inputs": {
+      "pc": "Release W when you are above the landing; tap S if you still drift.",
+      "mobile": "Let go of the thumbstick above the landing.",
+      "controller": "Release the left stick above the landing."
+    },
+    "timing": "Release when the centre of your character is above the landing; on downward jumps you have more time.",
+    "failures": [
+      "Stopping too early and falling short -> release only when over the part",
+      "Still sliding off on landing -> the floor may be ice; tap backward as you land"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.air_control",
+    "techniques.precision_jump",
+    "techniques.jump_down"
+  ],
+  "tags": [
+    "air control",
+    "landing",
+    "precision"
+  ],
+  "qa": [
+    {
+      "q": "How do I stop overshooting small platforms in Roblox?",
+      "a": "Let go of forward when you are above the platform. You stop moving sideways almost instantly and drop straight onto it."
+    }
+  ]
+}

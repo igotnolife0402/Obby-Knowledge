@@ -1,0 +1,50 @@
+{
+  "id": "foundations.character_facing",
+  "category": "foundations",
+  "name": "Character facing and turning",
+  "aliases": [
+    "autorotate",
+    "turn speed",
+    "facing direction",
+    "character rotation"
+  ],
+  "summary": "Without shift lock the character turns to face where it moves; with shift lock it faces the camera, which matters for wraps, flicks and hitbox width.",
+  "sections": {
+    "how_it_works": "Humanoid.AutoRotate (on by default) turns the character to face its movement direction, quickly but not instantly. With shift lock or first person the character instead faces the camera's direction, and A/D become sideways strafes. The R6 body is about 2 studs wide and 1 stud deep, so the direction you face changes how much of you sticks out past an edge or into a wall. This is why wraparounds and wallhops depend on the angle the body is facing.",
+    "when_to_use": "Use shift lock when you need to move sideways without turning (tightropes, wraps, ledges). Use normal movement when you want the body to turn naturally into the direction of travel.",
+    "inputs": {
+      "pc": "Shift toggles shift lock (when enabled in settings and the game); right mouse drag turns the camera.",
+      "mobile": "Use the game's shift lock button if it has one.",
+      "controller": "Shift lock is not available by default; the right stick turns the camera."
+    },
+    "failures": [
+      "Body turning into a wall during a sideways move -> use shift lock so it keeps facing the camera",
+      "Clipping a corner with your shoulder -> face along the edge so the narrow 1-stud side points at it"
+    ],
+    "r6_vs_r15": "R6 is a simple 2×1 box; R15 has more joints and limbs that move more in animation, but collisions mostly use the root and body parts, so the difference is small for facing."
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.camera_and_shift_lock",
+    "foundations.hitbox",
+    "techniques.wraparound"
+  ],
+  "tags": [
+    "rotation",
+    "shift lock",
+    "hitbox"
+  ],
+  "qa": [
+    {
+      "q": "Why does my character turn around when I walk sideways?",
+      "a": "AutoRotate faces the character toward its movement. Turn on shift lock to keep facing the camera and strafe instead."
+    },
+    {
+      "q": "Does the way I face matter in obbies?",
+      "a": "Yes. The body is wider than it is deep, so facing changes how close you can get to walls and edges, which matters for wraps and wallhops."
+    }
+  ]
+}

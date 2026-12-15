@@ -1,0 +1,40 @@
+{
+  "id": "building.anchoring_and_collision",
+  "category": "building",
+  "name": "Anchoring and collision settings",
+  "aliases": [
+    "anchored",
+    "cancollide",
+    "cantouch",
+    "part properties"
+  ],
+  "summary": "The part properties every obby piece depends on: Anchored keeps it in place, CanCollide makes it solid, CanTouch lets touch scripts fire.",
+  "sections": {
+    "how_it_works": "Anchored = true stops gravity and physics from moving a part; forgetting it makes platforms fall when the game starts. CanCollide = false lets players pass through (used for fake parts and decorations). CanTouch controls whether Touched events fire, which kill bricks and checkpoints need. Transparency only changes how it looks.",
+    "when_to_use": "Anchor every static obby part. Turn CanCollide off on decorations players should not snag on. Keep CanTouch on for scripted parts.",
+    "failures": [
+      "Platforms fall at game start -> they were not anchored",
+      "Kill brick does nothing -> CanTouch is off or the script is disabled",
+      "Players snag on decorations -> turn their CanCollide off"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "building.building_basics",
+    "obstacles.fake_parts"
+  ],
+  "tags": [
+    "studio",
+    "properties",
+    "anchored"
+  ],
+  "qa": [
+    {
+      "q": "Why do my obby parts fall when I press play?",
+      "a": "They are not anchored. Select them and set Anchored to true."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "obstacles.dark_sections",
+  "category": "obstacles",
+  "name": "Dark and low-visibility stages",
+  "aliases": [
+    "dark stage",
+    "blind stage",
+    "fog stage",
+    "lights out"
+  ],
+  "summary": "Stages with darkness, fog or flashing lights so you cannot easily see the next part.",
+  "sections": {
+    "recognize": "Lighting goes dark or foggy when you enter; parts glow faintly or only appear when lit.",
+    "how_it_works": "The game changes Lighting (Brightness, ClockTime, FogEnd) locally or uses dark materials. Neon parts still glow in the dark, so hazards and paths are often neon. Graphics quality affects how far you can see in fog.",
+    "when_to_use": "Move slowly and use glowing parts as a guide. If allowed, raise graphics quality or brightness in your own settings to see further.",
+    "failures": [
+      "Jumping at nothing -> wait for the light cycle or use the glowing guide parts",
+      "Missing a part in fog -> walk to the edge and look before each jump"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.mazes",
+    "techniques.leap_of_faith",
+    "skills.graphics_settings"
+  ],
+  "tags": [
+    "dark",
+    "visibility",
+    "fog"
+  ],
+  "qa": [
+    {
+      "q": "How do I see in dark obby stages?",
+      "a": "Follow glowing neon parts, move slowly, and try higher graphics quality, which can show more in fog."
+    }
+  ]
+}

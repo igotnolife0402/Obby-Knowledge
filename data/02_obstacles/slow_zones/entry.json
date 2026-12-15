@@ -1,0 +1,40 @@
+{
+  "id": "obstacles.slow_zones",
+  "category": "obstacles",
+  "name": "Slow zones and sticky floors",
+  "aliases": [
+    "slow zone",
+    "sticky floor",
+    "mud",
+    "slow floor"
+  ],
+  "summary": "Floors that lower your WalkSpeed or jump, making gaps right after them much harder.",
+  "sections": {
+    "recognize": "Mud, sludge, honey or glue textures; brown or green goo floors.",
+    "how_it_works": "A script lowers WalkSpeed (or JumpHeight) while you touch the part. Because jump distance is WalkSpeed × air time, jumping from a slow floor travels much less: at WalkSpeed 8 a flat jump goes about 4.3 studs.",
+    "when_to_use": "Walk off the slow floor onto normal ground before taking a long jump. If you must jump from it, aim for a nearer part.",
+    "failures": [
+      "Falling short from a sticky floor -> step onto normal floor first, then jump",
+      "Speed staying low after leaving -> some scripts restore it on a delay; wait a moment"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.movement_physics",
+    "obstacles.speed_pads"
+  ],
+  "tags": [
+    "slow",
+    "walkspeed",
+    "floor"
+  ],
+  "qa": [
+    {
+      "q": "Why are my jumps so short on this floor?",
+      "a": "It is a slow zone that lowers your WalkSpeed, and slower speed means shorter jumps. Get onto normal floor before jumping."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "techniques.backwards_jump",
+  "category": "techniques",
+  "name": "Backwards jump",
+  "aliases": [
+    "reverse jump",
+    "back jump",
+    "jump backwards"
+  ],
+  "summary": "Jumping while holding S so the camera faces where you came from, used when you need to watch something behind you.",
+  "sections": {
+    "recognize": "Jumps out of tight corners, or setups where a wall or ceiling blocks the camera when facing forward.",
+    "how_it_works": "Holding S moves you backward at full WalkSpeed, so the jump distance is unchanged. With shift lock the body keeps facing the camera; without it the character turns around toward the movement direction.",
+    "when_to_use": "When facing forward gives a bad camera angle, or on some wrap and headhitter setups. Normally a forward jump is easier because you see the landing.",
+    "inputs": {
+      "pc": "Shift lock on, hold S, press Space.",
+      "mobile": "Shift lock button, pull the stick back, jump.",
+      "controller": "Pull the left stick back and jump; the character turns unless the game has shift lock."
+    },
+    "failures": [
+      "Not seeing the landing -> glance with the camera before jumping or zoom out"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "techniques.side_jump",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "shift lock",
+    "backwards",
+    "jump"
+  ],
+  "qa": [
+    {
+      "q": "Why would you jump backwards in an obby?",
+      "a": "To keep a better camera angle or squeeze past walls in some setups. It covers the same distance as a forward jump."
+    }
+  ]
+}

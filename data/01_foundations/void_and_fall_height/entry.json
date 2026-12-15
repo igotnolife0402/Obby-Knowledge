@@ -1,0 +1,45 @@
+{
+  "id": "foundations.void_and_fall_height",
+  "category": "foundations",
+  "name": "Falling into the void",
+  "aliases": [
+    "void",
+    "falling off the map",
+    "fallen parts destroy height",
+    "falling forever"
+  ],
+  "summary": "Missing a jump with nothing below means falling until Roblox destroys the character at the FallenPartsDestroyHeight (default -500).",
+  "sections": {
+    "recognize": "Courses built high in the sky with empty space or a skybox below; sometimes a baseplate or kill floor sits far below.",
+    "how_it_works": "Default gravity accelerates you 196.2 studs/s every second with no drag. Workspace.FallenPartsDestroyHeight (default -500) destroys any part, including your character, that falls below it, which kills you and starts a respawn. How long this takes depends on how high the course is: from 500 studs above it, about 3.2 s. Many obbies add a kill floor so you die sooner. Falling does no damage by itself.",
+    "when_to_use": "If you have clearly missed a jump with nothing below, reset at once instead of waiting for the void.",
+    "failures": [
+      "Waiting several seconds to die after every miss -> reset as soon as the jump is lost"
+    ],
+    "game_changes": "Some games put a safe floor below that returns you to the stage start, or teleport you back instead of killing."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.resetting",
+    "foundations.movement_physics",
+    "obstacles.kill_bricks"
+  ],
+  "tags": [
+    "void",
+    "falling",
+    "respawn"
+  ],
+  "qa": [
+    {
+      "q": "What happens when you fall off the map in Roblox?",
+      "a": "You fall until you pass the FallenPartsDestroyHeight, -500 by default, then the character is destroyed and respawns."
+    },
+    {
+      "q": "How do I respawn faster after a missed jump?",
+      "a": "Reset your character immediately instead of waiting to fall into the void."
+    }
+  ]
+}

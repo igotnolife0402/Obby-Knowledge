@@ -1,0 +1,59 @@
+{
+  "id": "techniques.tap_walking",
+  "category": "techniques",
+  "name": "Tap walking",
+  "aliases": [
+    "inching",
+    "baby steps",
+    "micro adjust",
+    "tap walk",
+    "feathering"
+  ],
+  "summary": "Tapping a movement key for a split second to move a tiny distance, used to line up exactly at an edge.",
+  "sections": {
+    "recognize": "Before any hard or precise jump, when your character must stand at an exact spot or angle.",
+    "how_it_works": "Because movement starts and stops almost instantly, a tap of about 0.05 s moves you about 0.8 studs at WalkSpeed 16, and a faster tap moves less. A series of taps lets you creep right up to an edge or shift sideways by a fraction of a stud without falling off.",
+    "when_to_use": "Lining up wraps, precision jumps, edge standing and the start of a tightrope. Not needed for easy jumps.",
+    "inputs": {
+      "pc": "Quick taps of W/A/S/D.",
+      "mobile": "Short flicks of the thumbstick; very hard to make tiny, use small pushes near the centre.",
+      "controller": "Small, quick nudges of the left stick."
+    },
+    "camera": "Use shift lock so A and D move you sideways without turning the body.",
+    "failures": [
+      "Walking off the edge while lining up -> tap more lightly and look down at your feet",
+      "Body turning when tapping sideways -> turn on shift lock"
+    ]
+  },
+  "steps": [
+    "Walk most of the way to the edge",
+    "Turn on shift lock",
+    "Tap W briefly until your feet reach the edge",
+    "Tap A or D to fix your sideways position",
+    "Take the jump"
+  ],
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.acceleration_and_stopping",
+    "techniques.precision_jump",
+    "foundations.hitbox"
+  ],
+  "tags": [
+    "lineup",
+    "precision",
+    "edge"
+  ],
+  "qa": [
+    {
+      "q": "How do I line up perfectly at the edge in Roblox?",
+      "a": "Tap the movement keys very briefly. Each short tap moves you less than a stud, so you can creep up to the edge without falling."
+    },
+    {
+      "q": "How do you move a tiny bit on mobile Roblox?",
+      "a": "Push the thumbstick only slightly and for a very short time; small, quick pushes move you a small distance."
+    }
+  ]
+}

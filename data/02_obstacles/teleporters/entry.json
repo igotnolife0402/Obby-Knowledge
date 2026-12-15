@@ -1,0 +1,39 @@
+{
+  "id": "obstacles.teleporters",
+  "category": "obstacles",
+  "name": "Teleporters and portals",
+  "aliases": [
+    "teleport",
+    "portal",
+    "tp pad",
+    "teleport pad"
+  ],
+  "summary": "Parts that move you instantly to another spot when touched, used for stage links, secret areas and troll fakes.",
+  "sections": {
+    "recognize": "Glowing pads, swirling portals, doors or parts labelled TP.",
+    "how_it_works": "On touch, a script sets your character's position (CFrame) to a target part. Your movement continues after the teleport, so if you arrive while holding forward you keep walking, which can walk you off a small arrival pad. Some portals go to another place (a new server) through TeleportService.",
+    "when_to_use": "Release movement keys as you enter if the arrival point is small or unknown. In troll obbies, a teleporter may send you back to the start.",
+    "failures": [
+      "Walking off the arrival pad -> let go of the movement keys as you touch the portal",
+      "Teleported back to the start -> it was a troll teleporter; take the other path"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.overview",
+    "obstacles.fake_parts"
+  ],
+  "tags": [
+    "teleport",
+    "portal"
+  ],
+  "qa": [
+    {
+      "q": "Why did the teleporter kill me?",
+      "a": "You kept holding forward and walked off the arrival point, or the destination was a trap. Release movement as you teleport."
+    }
+  ]
+}

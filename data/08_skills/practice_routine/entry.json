@@ -1,0 +1,38 @@
+{
+  "id": "skills.practice_routine",
+  "category": "skills",
+  "name": "Practising hard jumps",
+  "aliases": [
+    "grinding",
+    "practice",
+    "practicing jumps",
+    "muscle memory"
+  ],
+  "summary": "Repeating one hard jump or section until it becomes consistent, instead of replaying the whole course each time.",
+  "sections": {
+    "how_it_works": "Consistency comes from repetition of the same inputs from the same position. Many tower games and practice places let you set a custom checkpoint or use practice mode, so you can repeat a single jump without replaying the stage.",
+    "when_to_use": "When a jump works less than about half the time. Practise until it works most times in a row, then move on.",
+    "failures": [
+      "Practising from different start points -> line up the same way every time",
+      "Getting tired and getting worse -> take a short break"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "skills.learning_from_deaths",
+    "skills.staying_calm"
+  ],
+  "tags": [
+    "practice",
+    "consistency"
+  ],
+  "qa": [
+    {
+      "q": "How do I practise a hard obby jump?",
+      "a": "Start from the same spot each time, repeat just that jump, and use practice mode or custom checkpoints if the game has them."
+    }
+  ]
+}

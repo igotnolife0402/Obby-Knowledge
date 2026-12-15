@@ -1,0 +1,53 @@
+{
+  "id": "foundations.auto_jump",
+  "category": "foundations",
+  "name": "Holding jump (auto re-jump)",
+  "aliases": [
+    "hold space",
+    "bunny hop",
+    "bhop",
+    "spam jump",
+    "auto jump"
+  ],
+  "summary": "Holding the jump button makes the character jump again the moment it lands, which helps on jump chains but causes accidental double hops.",
+  "sections": {
+    "recognize": "Long rows of evenly spaced parts, staircases of platforms, or any spot where you want to keep jumping without stopping.",
+    "how_it_works": "Jump is checked every physics step while the button is held. As soon as the Humanoid lands (enters the Landed/Running state) it is allowed to jump again, so a held button fires a new jump almost immediately. This produces a steady rhythm of identical jumps. It does not add height or speed; each jump is a normal jump.",
+    "when_to_use": "Use it on straight jump chains with equal gaps, on bouncy routes and to keep moving across kill floors. Avoid it on small or precise landings, ice, and before a stage where you need to stop: the automatic re-jump throws you off the part.",
+    "inputs": {
+      "pc": "Hold Space.",
+      "mobile": "Keep your thumb on the jump button.",
+      "controller": "Hold A (Xbox) or Cross (PlayStation)."
+    },
+    "timing": "Release the button as soon as you leave the ground if the next landing needs a stop.",
+    "failures": [
+      "Bouncing off a tiny part right after landing -> release jump in the air before landing",
+      "Losing rhythm on uneven gaps -> tap each jump instead of holding"
+    ],
+    "game_changes": "Some games add a jump cooldown or disable re-jumping by script; higher gravity makes the rhythm faster."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "techniques.chain_jumps",
+    "foundations.fixed_jump_height",
+    "foundations.humanoid_states"
+  ],
+  "tags": [
+    "jumping",
+    "rhythm",
+    "basics"
+  ],
+  "qa": [
+    {
+      "q": "Why do I keep jumping when I hold space in Roblox?",
+      "a": "Holding jump makes the character jump again the instant it lands. Release it in the air if you want to stop on the next part."
+    },
+    {
+      "q": "Does bunny hopping make you faster in Roblox?",
+      "a": "No. Default Roblox has no momentum, so each hop is a normal jump at WalkSpeed."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "building.playtesting",
+  "category": "building",
+  "name": "Playtesting your obby",
+  "aliases": [
+    "testing",
+    "play test",
+    "studio test"
+  ],
+  "summary": "Playing your own obby in Studio and with others to find impossible, unfair or broken jumps.",
+  "sections": {
+    "how_it_works": "Studio's Play (F5) spawns you as a player; Play Here starts at the camera; Run simulates without a character. Test with default stats, with both R6 and R15 if the game allows both, and with the device emulator for phones. Every jump should be possible without tricks unless the stage is meant to need them.",
+    "when_to_use": "After building every few stages, and again before publishing. Watch new players try it: where they die most shows unclear or unfair stages.",
+    "failures": [
+      "A jump only works for the builder -> test from a fresh spawn with default settings",
+      "Stage impossible on mobile -> test with the device emulator"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "building.design_tips",
+    "building.difficulty_curve"
+  ],
+  "tags": [
+    "studio",
+    "testing"
+  ],
+  "qa": [
+    {
+      "q": "How do I test my obby in Roblox Studio?",
+      "a": "Press Play (F5) to play it as a player, test with default stats, and use the device emulator to check mobile."
+    }
+  ]
+}

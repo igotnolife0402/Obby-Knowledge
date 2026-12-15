@@ -1,0 +1,50 @@
+{
+  "id": "foundations.swimming",
+  "category": "foundations",
+  "name": "Swimming in water",
+  "aliases": [
+    "terrain water",
+    "swim",
+    "water stage"
+  ],
+  "summary": "Roblox terrain water switches the character into a swimming state where it floats and moves in 3D, unlike blue parts that only look like water.",
+  "sections": {
+    "recognize": "Terrain water has waves, transparency and a surface you sink into. A flat blue part named 'water' is usually just a floor or a kill brick.",
+    "how_it_works": "When a Humanoid enters terrain water it changes to the Swimming state. It floats, moves in the direction the camera is pointing when you hold forward (so you can swim up and down by looking), and jump pushes upward. Leaving the water at the surface returns it to normal movement. Swimming speed is roughly the WalkSpeed scale, but exact numbers are not documented. Parts are never swimmable: a blue part only behaves as whatever the builder scripted, often a kill brick.",
+    "when_to_use": "Look up and hold forward to rise, then jump at the surface to climb onto a ledge. Do not jump into blue parts assuming they are safe water.",
+    "inputs": {
+      "pc": "W toward where the camera looks; Space to rise.",
+      "mobile": "Thumbstick plus jump to rise.",
+      "controller": "Left stick plus A/Cross to rise."
+    },
+    "failures": [
+      "Unable to climb out onto a ledge -> swim to the surface right next to it and jump",
+      "Dying in 'water' -> it was a scripted kill part, not terrain water"
+    ],
+    "game_changes": "Games can add oxygen timers, currents or damage to water by script."
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "Swim speed and buoyancy depend on engine version and are not documented; measure them in the game.",
+  "related": [
+    "foundations.humanoid_states",
+    "obstacles.kill_bricks"
+  ],
+  "tags": [
+    "water",
+    "swimming",
+    "terrain"
+  ],
+  "qa": [
+    {
+      "q": "How do you swim up in Roblox?",
+      "a": "Point the camera up and hold forward, or press jump to rise. At the surface, jump to get out onto a ledge."
+    },
+    {
+      "q": "Why did the water kill me?",
+      "a": "Many obbies use blue parts with kill scripts as 'water'. Only terrain water lets you swim."
+    }
+  ]
+}

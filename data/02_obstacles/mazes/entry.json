@@ -1,0 +1,41 @@
+{
+  "id": "obstacles.mazes",
+  "category": "obstacles",
+  "name": "Mazes",
+  "aliases": [
+    "maze",
+    "dark maze",
+    "labyrinth",
+    "maze stage"
+  ],
+  "summary": "Stages where the challenge is finding the way, not jumping, often with dead ends or hidden kill bricks.",
+  "sections": {
+    "recognize": "Tall walls forming corridors, often with fog, darkness or decoy exits.",
+    "how_it_works": "Mazes test navigation. Zooming the camera out often lets you see over the walls unless the game locks the camera or adds a ceiling. Many simple mazes can be solved by keeping one hand on a wall (always turning the same way).",
+    "when_to_use": "Zoom out to scout the route first. If the camera is locked, use the wall-follow rule and remember turns.",
+    "camera": "Max zoom and tilt the camera down to look over the walls.",
+    "failures": [
+      "Walking in circles -> follow one wall consistently",
+      "Hitting a hidden kill brick in a dead end -> stay on the main path the scout showed"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.camera_and_shift_lock",
+    "obstacles.dark_sections"
+  ],
+  "tags": [
+    "maze",
+    "navigation",
+    "puzzle"
+  ],
+  "qa": [
+    {
+      "q": "How do you solve obby mazes quickly?",
+      "a": "Zoom the camera out to see over the walls, or follow one wall all the way through if the camera is locked."
+    }
+  ]
+}

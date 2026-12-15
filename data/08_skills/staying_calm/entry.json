@@ -1,0 +1,38 @@
+{
+  "id": "skills.staying_calm",
+  "category": "skills",
+  "name": "Staying calm",
+  "aliases": [
+    "nerves",
+    "shaky hands",
+    "choking",
+    "pressure"
+  ],
+  "summary": "Keeping your inputs steady when you are close to the end of a hard stage or tower.",
+  "sections": {
+    "how_it_works": "Nerves make players rush, press keys harder and turn the camera too much, which ruins jumps they normally make. Slowing down, lining up the same way as in practice and taking a breath before the jump keeps inputs the same.",
+    "when_to_use": "Near the end of long towers, on jumps you have failed many times, and in timed or competitive runs.",
+    "failures": [
+      "Rushing near the end -> stop on a safe platform and reset your breathing",
+      "Overthinking an easy jump -> do it the same way you did in practice"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "skills.practice_routine",
+    "culture.rage_and_tilt"
+  ],
+  "tags": [
+    "mindset",
+    "pressure"
+  ],
+  "qa": [
+    {
+      "q": "How do I stop choking at the end of a tower?",
+      "a": "Stop on safe platforms, breathe, and do each jump the exact way you practised instead of rushing."
+    }
+  ]
+}

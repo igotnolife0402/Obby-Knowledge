@@ -1,0 +1,39 @@
+{
+  "id": "skills.camera_sensitivity",
+  "category": "skills",
+  "name": "Camera sensitivity",
+  "aliases": [
+    "mouse sensitivity",
+    "sens",
+    "camera speed"
+  ],
+  "summary": "The Roblox setting that controls how far the camera turns per mouse move or stick push, which affects flicks and precise lineups.",
+  "sections": {
+    "how_it_works": "Camera Sensitivity in the Roblox settings menu scales camera rotation. Low sensitivity makes small adjustments easier; high sensitivity makes fast flicks easier. Alignment keys (comma and period) turn a fixed 45° regardless of sensitivity, which many players use for consistent flicks and wraps.",
+    "when_to_use": "Pick one sensitivity and keep it so your flicks stay consistent. Lower it if lining up feels shaky; raise it if flicks feel too slow.",
+    "failures": [
+      "Flicks turning too far -> lower sensitivity or use the alignment keys",
+      "Changing sensitivity often -> keep one setting so muscle memory builds"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.alignment_keys",
+    "techniques.flick",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "settings",
+    "camera",
+    "flick"
+  ],
+  "qa": [
+    {
+      "q": "What sensitivity should I use for obbies?",
+      "a": "One that lets you line up precisely and still flick quickly, and then keep it the same. Use alignment keys for exact 45 degree turns."
+    }
+  ]
+}

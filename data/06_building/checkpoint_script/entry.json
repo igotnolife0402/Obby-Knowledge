@@ -1,0 +1,41 @@
+{
+  "id": "building.checkpoint_script",
+  "category": "building",
+  "name": "Checkpoint system",
+  "aliases": [
+    "checkpoint script",
+    "stage system",
+    "spawn save",
+    "leaderstats stage"
+  ],
+  "summary": "How obbies track a player's stage and respawn them at the right checkpoint.",
+  "sections": {
+    "how_it_works": "The common pattern: number each checkpoint part (1, 2, 3...). When a player touches one whose number is exactly their stage + 1, set their leaderstats Stage to it. When the character spawns (CharacterAdded), move it on top of the checkpoint matching their stage. Save Stage with a DataStore when they leave and load it when they join. SpawnLocations with teams are an older, simpler method.",
+    "when_to_use": "Every obby with more than a few stages. Only accept the next stage number so players cannot skip by touching later checkpoints.",
+    "failures": [
+      "Players skip stages by touching later checkpoints -> only allow stage + 1",
+      "Spawning inside the checkpoint -> place the character a few studs above it",
+      "Progress not saving -> save on PlayerRemoving and on server shutdown"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.checkpoints",
+    "courses.stage_counter",
+    "building.building_basics"
+  ],
+  "tags": [
+    "studio",
+    "script",
+    "checkpoint"
+  ],
+  "qa": [
+    {
+      "q": "How do obby checkpoints work in Roblox Studio?",
+      "a": "Each checkpoint has a number. Touching the next number updates the player's Stage value, and when they respawn they are moved to that checkpoint. A DataStore saves the stage."
+    }
+  ]
+}

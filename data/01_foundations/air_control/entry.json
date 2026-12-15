@@ -1,0 +1,54 @@
+{
+  "id": "foundations.air_control",
+  "category": "foundations",
+  "name": "Air control",
+  "aliases": [
+    "air strafe",
+    "mid-air steering",
+    "air steering"
+  ],
+  "summary": "Roblox characters keep full steering in the air, so you can change direction and speed mid-jump at full WalkSpeed.",
+  "sections": {
+    "recognize": "Any jump: the moment your feet leave the ground you are using air control. It matters most on jumps that land on small, offset or moving parts.",
+    "how_it_works": "By default a Humanoid moves at full WalkSpeed (16 studs/s) in whatever direction is held, on the ground and in the air alike. There is no momentum to carry: releasing the key stops horizontal movement almost at once, and pressing a new direction changes course almost at once. Vertical movement is set only by the jump and gravity (196.2 studs/s²), so air control changes where you land, never how high you go. Over a 0.54 s flat jump you can cover up to about 8.7 studs in any mix of directions, for example 6 studs forward then 2 studs sideways.",
+    "when_to_use": "Use it to correct a jump that is drifting off line, to curve around a pole or wall, to line up with a part that is not straight ahead, and to stop over a tiny landing. Do not rely on it to add distance: you cannot go faster than WalkSpeed in the air.",
+    "inputs": {
+      "pc": "WASD while airborne; tap A or D for small sideways corrections.",
+      "mobile": "Move the thumbstick while airborne; small thumb movements give small corrections.",
+      "controller": "Left stick while airborne."
+    },
+    "timing": "Make big corrections early in the jump, small ones in the last 0.1 to 0.2 s before landing.",
+    "camera": "Keep the landing visible. With shift lock, A and D become true sideways moves relative to the camera, which makes corrections predictable.",
+    "failures": [
+      "Letting go of W mid-air and falling short -> keep holding forward until you are over the landing",
+      "Over-correcting sideways and missing the part -> tap the side key instead of holding it",
+      "Holding forward on a tiny landing and running off -> release W just before touchdown"
+    ],
+    "game_changes": "Higher WalkSpeed gives more air control and more distance; lower gravity gives more air time, so more total steering. Some games script momentum or reduce air control; test a few jumps first."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.movement_physics",
+    "foundations.acceleration_and_stopping",
+    "techniques.air_stop"
+  ],
+  "tags": [
+    "air control",
+    "steering",
+    "movement",
+    "basics"
+  ],
+  "qa": [
+    {
+      "q": "Can you change direction in the air in Roblox?",
+      "a": "Yes. By default you steer at full WalkSpeed in the air and can change direction almost instantly; only your height is fixed by the jump."
+    },
+    {
+      "q": "Why did I fall short when I let go of W?",
+      "a": "Roblox characters have almost no momentum. Releasing forward in the air stops horizontal movement, so keep holding it until you are over the landing."
+    }
+  ]
+}

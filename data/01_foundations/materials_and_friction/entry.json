@@ -1,0 +1,47 @@
+{
+  "id": "foundations.materials_and_friction",
+  "category": "foundations",
+  "name": "Materials and friction",
+  "aliases": [
+    "part material",
+    "friction",
+    "custom physical properties",
+    "neon material"
+  ],
+  "summary": "A part's material changes how it looks and, through friction, whether you slide; it does not change walk speed or jump height on its own.",
+  "sections": {
+    "recognize": "Ice, Glacier and Glass look slippery; Neon glows and is a common colour for kill bricks; Foil, SmoothPlastic and Plastic are normal floors.",
+    "how_it_works": "Every material has default physical properties (density, friction, elasticity). Low friction materials such as Ice let the character slide after stopping. Builders can override them with CustomPhysicalProperties, so any material can be made slippery or bouncy. Material alone does not kill you: a Neon part only kills if it has a kill script, though by convention red or orange Neon usually does. Elasticity can make parts slightly bouncy, but the Humanoid mostly ignores it.",
+    "when_to_use": "Read the material before you step on it: assume Ice/Glacier slide, and assume glowing red/orange parts kill until proven otherwise.",
+    "failures": [
+      "Sliding off an ice landing -> start slowing early with short taps",
+      "Touching a 'decorative' neon part and dying -> treat glowing hazard colours as kill bricks"
+    ],
+    "game_changes": "Any game can make a normal-looking part slippery with custom physics, so test unfamiliar floors with a short step."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.ice",
+    "obstacles.kill_bricks",
+    "foundations.acceleration_and_stopping"
+  ],
+  "tags": [
+    "material",
+    "friction",
+    "ice",
+    "neon"
+  ],
+  "qa": [
+    {
+      "q": "Does neon material kill you in Roblox?",
+      "a": "Not by itself. A part kills only if the game gives it a kill script, but bright red or orange neon is the usual sign of a kill brick."
+    },
+    {
+      "q": "What makes parts slippery in Roblox?",
+      "a": "Low friction, from the Ice or Glacier material or from custom physical properties set by the builder."
+    }
+  ]
+}

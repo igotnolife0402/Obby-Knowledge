@@ -1,0 +1,37 @@
+{
+  "id": "courses.stage_skips",
+  "category": "courses",
+  "name": "Skip stage purchases",
+  "aliases": [
+    "skip stage",
+    "skip pass",
+    "stage skip",
+    "buy skip"
+  ],
+  "summary": "A paid button many obbies offer that moves you to the next stage without completing it.",
+  "sections": {
+    "recognize": "A 'Skip Stage' button with a Robux price, often next to the stage counter.",
+    "how_it_works": "The button prompts a developer product purchase. When bought, a script raises your saved stage and respawns you at the next checkpoint. It is part of the game's design, not cheating, but tower games and leaderboards often do not count skipped stages.",
+    "when_to_use": "Only if you want to move on and do not care about completing the stage yourself. To learn, practise instead.",
+    "reliability": "Allowed by the game that sells it; not available in most tower games."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.checkpoints",
+    "courses.obby_types"
+  ],
+  "tags": [
+    "robux",
+    "skip",
+    "monetization"
+  ],
+  "qa": [
+    {
+      "q": "Is buying a stage skip cheating?",
+      "a": "No, the game sells it, but you did not complete the stage yourself and some leaderboards will not count it."
+    }
+  ]
+}

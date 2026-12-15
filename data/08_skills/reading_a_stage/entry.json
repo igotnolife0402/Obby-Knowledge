@@ -1,0 +1,44 @@
+{
+  "id": "skills.reading_a_stage",
+  "category": "skills",
+  "name": "Reading a stage",
+  "aliases": [
+    "scouting",
+    "plan the route",
+    "route planning",
+    "looking ahead"
+  ],
+  "summary": "Looking at the whole stage before moving, to find the route, the hard jumps and the safe spots.",
+  "sections": {
+    "how_it_works": "Zooming out and rotating the camera shows the full route, any hidden paths and the hardest jump. Knowing what comes next lets you line up on safe ground and avoid stopping on timed or hazardous parts.",
+    "when_to_use": "At the start of every new stage, and again after each death to see what went wrong.",
+    "camera": "Zoom out fully and orbit around the stage. Look for the checkpoint to know where the stage ends.",
+    "failures": [
+      "Dying to a surprise -> scout the whole stage first",
+      "Stopping on a disappearing part -> plan where your rest spots are before starting"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.camera_and_shift_lock",
+    "skills.learning_from_deaths"
+  ],
+  "tags": [
+    "strategy",
+    "camera",
+    "route"
+  ],
+  "qa": [
+    {
+      "q": "How do I get better at obbies?",
+      "a": "Look at each stage before you move: find the route, the hardest jump and the safe places to stop, then play it in pieces."
+    },
+    {
+      "q": "What should I look for at the start of a stage?",
+      "a": "The checkpoint at the end, the route to it, hazards that move, and the safe platforms where you can stop and line up."
+    }
+  ]
+}

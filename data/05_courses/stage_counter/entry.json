@@ -1,0 +1,39 @@
+{
+  "id": "courses.stage_counter",
+  "category": "courses",
+  "name": "Stage counter and saving",
+  "aliases": [
+    "leaderstats",
+    "stage number",
+    "saved progress",
+    "datastore save"
+  ],
+  "summary": "The number on the leaderboard that shows your current stage, usually saved so you keep your progress after leaving.",
+  "sections": {
+    "recognize": "A 'Stage' column on the player list in the top right.",
+    "how_it_works": "The game stores your stage in a leaderstats value and moves your spawn to that stage's checkpoint. Most games save it with DataStores, so rejoining puts you back on that stage. Some games do not save, or reset on purpose in hard modes.",
+    "when_to_use": "Check it to confirm a checkpoint registered before you leave or attempt a risky section.",
+    "failures": [
+      "Progress lost after leaving -> the game does not save or saved before the last checkpoint; wait a moment after a checkpoint before leaving"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.checkpoints",
+    "building.checkpoint_script"
+  ],
+  "tags": [
+    "stage",
+    "save",
+    "progress"
+  ],
+  "qa": [
+    {
+      "q": "Does obby progress save when you leave?",
+      "a": "In most obbies yes, through the stage counter saved to a DataStore, but some games do not save at all."
+    }
+  ]
+}

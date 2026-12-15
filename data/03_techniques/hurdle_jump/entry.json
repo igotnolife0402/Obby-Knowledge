@@ -1,0 +1,41 @@
+{
+  "id": "techniques.hurdle_jump",
+  "category": "techniques",
+  "name": "Hurdle jump",
+  "aliases": [
+    "hurdle",
+    "jump over lava",
+    "jump over kill brick",
+    "jump the hazard"
+  ],
+  "summary": "Jumping over a low wall or kill brick in your path while keeping your forward speed.",
+  "sections": {
+    "recognize": "Thin kill bricks lying across a walkway, low walls, spinners near the floor.",
+    "how_it_works": "A default jump rises about 7.2 studs and travels about 8.7 studs, so you clear a hazard as long as it is lower than your jump at the point you pass it and you take off close enough. The peak of the jump is about halfway through, about 4.3 studs after takeoff.",
+    "when_to_use": "When a hazard blocks a path you can walk around neither left nor right.",
+    "timing": "Take off so the hazard is near the middle of your jump, about 3 to 5 studs before it for a tall obstacle.",
+    "failures": [
+      "Clipping the hazard with your feet -> take off so the hazard is at the middle of the jump",
+      "Landing on a second hazard -> check where the jump ends before taking off"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.kill_bricks",
+    "techniques.normal_jump"
+  ],
+  "tags": [
+    "hazard",
+    "jump",
+    "kill brick"
+  ],
+  "qa": [
+    {
+      "q": "How far before a kill brick should I jump?",
+      "a": "Take off so the kill brick is near the middle of your jump, about 4 studs before it, when you will be at your highest point."
+    }
+  ]
+}

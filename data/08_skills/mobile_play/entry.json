@@ -1,0 +1,43 @@
+{
+  "id": "skills.mobile_play",
+  "category": "skills",
+  "name": "Obbying on mobile",
+  "aliases": [
+    "mobile obby",
+    "playing on phone",
+    "touch controls",
+    "tablet obby"
+  ],
+  "summary": "How to play obbies well on a phone or tablet, where precise movement and camera control are harder.",
+  "sections": {
+    "how_it_works": "The default touch controls are a dynamic thumbstick on the left and a jump button on the right; the camera turns by dragging on the screen. There is no default shift lock on mobile, so some games add a button. Holding the jump button re-jumps on landing like holding Space.",
+    "when_to_use": "Use small thumbstick pushes for lineups, use a game's shift lock button when available, and play hard towers on a tablet or larger screen if possible.",
+    "inputs": {
+      "mobile": "Left thumb on the stick, right thumb on jump; drag with a third finger or the right thumb to turn the camera."
+    },
+    "failures": [
+      "Thumb covering the landing -> zoom the camera out and tilt it",
+      "Pressing jump late -> rest your thumb on the jump button before the edge",
+      "Accidental camera turns -> drag only in empty screen space"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.controls",
+    "techniques.tap_walking"
+  ],
+  "tags": [
+    "mobile",
+    "controls",
+    "touch"
+  ],
+  "qa": [
+    {
+      "q": "Can you do hard obbies on mobile?",
+      "a": "Yes, but it is harder. Use small thumbstick pushes, a shift lock button if the game has one, and a bigger screen if you can."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "skills.learning_from_deaths",
+  "category": "skills",
+  "name": "Learning from deaths",
+  "aliases": [
+    "death analysis",
+    "why did i die",
+    "fixing mistakes"
+  ],
+  "summary": "Working out exactly why each death happened and changing one thing on the next try.",
+  "sections": {
+    "how_it_works": "Most deaths fall into a few causes: jumped too early or late, released forward too early, wrong camera angle, misjudged distance, rushed a moving obstacle, or lag. Naming the cause tells you the fix. Changing one thing per attempt shows what works.",
+    "when_to_use": "After every death on a hard jump, and especially after three deaths in a row at the same spot.",
+    "failures": [
+      "Repeating the same death -> say the cause out loud and change one thing",
+      "Blaming lag every time -> check whether the jump was really the problem first"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "skills.practice_routine",
+    "glitches.desync"
+  ],
+  "tags": [
+    "practice",
+    "mistakes",
+    "improvement"
+  ],
+  "qa": [
+    {
+      "q": "I keep dying on the same jump, what do I do?",
+      "a": "Work out exactly why: too early, too late, short, long or wrong angle. Change only that one thing on the next try."
+    }
+  ]
+}

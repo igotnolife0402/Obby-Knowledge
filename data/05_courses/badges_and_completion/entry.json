@@ -1,0 +1,38 @@
+{
+  "id": "courses.badges_and_completion",
+  "category": "courses",
+  "name": "Badges and completion",
+  "aliases": [
+    "badge",
+    "winner badge",
+    "completion badge",
+    "beat the obby"
+  ],
+  "summary": "Most obbies reward finishing with a badge, a winners' room or a title.",
+  "sections": {
+    "how_it_works": "At the end, touching a final part awards a badge through BadgeService, unlocks a winners' area or gives a tag. Badges show on your profile and are the usual proof of completion. Tower games record each completed tower in their own badge or completion list.",
+    "when_to_use": "Touch the final part fully and wait a moment for the badge notification before leaving.",
+    "failures": [
+      "No badge after finishing -> touch the win part again; badge services can be slow"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "courses.what_is_an_obby",
+    "courses.tower_obbies"
+  ],
+  "tags": [
+    "badge",
+    "completion",
+    "reward"
+  ],
+  "qa": [
+    {
+      "q": "How do I prove I beat an obby?",
+      "a": "The completion badge on your Roblox profile is the usual proof."
+    }
+  ]
+}

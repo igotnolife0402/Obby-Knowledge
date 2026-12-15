@@ -1,0 +1,40 @@
+{
+  "id": "obstacles.rising_lava",
+  "category": "obstacles",
+  "name": "Rising lava",
+  "aliases": [
+    "rising water",
+    "flood",
+    "lava rise",
+    "rising kill floor"
+  ],
+  "summary": "A kill floor that slowly rises, so you must climb faster than it.",
+  "sections": {
+    "recognize": "A bright red/orange or green kill surface below you that moves up over time, often in tower or survival obbies.",
+    "how_it_works": "A script tweens a large kill part upward at a set speed, sometimes resetting when it reaches the top or when a round ends. Touching it kills you like any kill brick. Its speed is fixed, so time spent lining up costs height.",
+    "when_to_use": "Pick the fastest reliable route, not the hardest one. Do not stop on low platforms; climb first, line up later when you are well above it.",
+    "failures": [
+      "Being caught on a long line-up -> move to a higher safe platform before lining up",
+      "Taking a risky skip and falling into it -> use the safe route while it is close"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.kill_bricks",
+    "courses.tower_obbies"
+  ],
+  "tags": [
+    "lava",
+    "timer",
+    "kill floor"
+  ],
+  "qa": [
+    {
+      "q": "How do you survive rising lava in Roblox?",
+      "a": "Keep climbing with safe, fast jumps and only stop to line up hard jumps when you are well above the lava."
+    }
+  ]
+}

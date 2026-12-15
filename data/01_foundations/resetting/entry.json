@@ -1,0 +1,50 @@
+{
+  "id": "foundations.resetting",
+  "category": "foundations",
+  "name": "Resetting your character",
+  "aliases": [
+    "reset",
+    "respawn",
+    "oof",
+    "reset character",
+    "kill yourself button"
+  ],
+  "summary": "Resetting kills your character and sends you back to your last checkpoint, which is the fastest way to retry a stage.",
+  "sections": {
+    "how_it_works": "The Reset Character option in the Roblox menu sets your Humanoid's health to 0. After Players.RespawnTime (5 s by default; many obbies lower it to near 0) you respawn at your current checkpoint or SpawnLocation. Some games disable reset or give their own reset button. Resetting never loses checkpoint progress unless the game scripts it to.",
+    "when_to_use": "When you are stuck, have missed a jump, are low on health, or want to retry a section from its start.",
+    "inputs": {
+      "pc": "Press Esc, then R, then Enter (or click Reset Character).",
+      "mobile": "Tap the Roblox menu button, then Reset Character.",
+      "controller": "Open the menu with Start/Options, choose Reset Character."
+    },
+    "failures": [
+      "Reset button greyed out -> the game disabled it; walk into a kill brick or use the game's own reset",
+      "Respawning at an old stage -> the checkpoint was not touched; walk fully onto it next time"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.checkpoints",
+    "foundations.void_and_fall_height",
+    "foundations.controls"
+  ],
+  "tags": [
+    "reset",
+    "respawn",
+    "controls"
+  ],
+  "qa": [
+    {
+      "q": "How do you reset in Roblox?",
+      "a": "On PC press Esc, R, then Enter. On mobile and controller open the Roblox menu and choose Reset Character."
+    },
+    {
+      "q": "Do you lose progress when you reset in an obby?",
+      "a": "No. You respawn at your last checkpoint unless the game is built to send you back."
+    }
+  ]
+}

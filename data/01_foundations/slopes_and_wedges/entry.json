@@ -1,0 +1,49 @@
+{
+  "id": "foundations.slopes_and_wedges",
+  "category": "foundations",
+  "name": "Slopes and wedges",
+  "aliases": [
+    "wedge",
+    "wedges",
+    "ramp",
+    "slope",
+    "truss wedge"
+  ],
+  "summary": "Wedge parts form slopes the character can walk up unless they are steeper than MaxSlopeAngle, and they make jump timing and footing different from flat ground.",
+  "sections": {
+    "recognize": "Triangular WedgeParts and CornerWedgeParts, ramps, roofs and angled jump pads. Steep wedges often appear as 'slides' or as anti-shortcut angles.",
+    "how_it_works": "Humanoid.MaxSlopeAngle defaults to 89°, so almost any slope can be walked up; on steeper surfaces the Humanoid treats the part as a wall and slides off. Walking up a slope still moves you at WalkSpeed along the ground, so you gain height slowly. Jumping from a slope launches straight up relative to the world, not perpendicular to the slope. Landing on the thin tip of a wedge is hard because the floor check needs surface under the hitbox. Wedges also hide step-up: a thin edge can be stepped onto without jumping.",
+    "when_to_use": "Walk up gentle wedges instead of jumping. Jump from the top of a slope to gain extra height for the next platform. Avoid landing on wedge tips; aim for the thick end.",
+    "failures": [
+      "Sliding off a steep wedge -> it is steeper than the game's MaxSlopeAngle; jump from its base instead",
+      "Missing a jump from a slope -> jump from the highest point you can stand on",
+      "Falling off the narrow tip -> land further onto the thick side"
+    ],
+    "game_changes": "Many games lower MaxSlopeAngle so wedges act as slides. Ice material on a wedge makes you slide down it."
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.step_up",
+    "foundations.part_shapes",
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "wedge",
+    "slope",
+    "parts",
+    "basics"
+  ],
+  "qa": [
+    {
+      "q": "Can you walk up wedges in Roblox?",
+      "a": "Usually yes. The default MaxSlopeAngle is 89 degrees, so most slopes are walkable unless the game lowers it."
+    },
+    {
+      "q": "Why do I slide off this ramp?",
+      "a": "It is steeper than the game's MaxSlopeAngle or made of a low-friction material, so the Humanoid treats it as a wall or slides down it."
+    }
+  ]
+}

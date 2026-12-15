@@ -1,0 +1,40 @@
+{
+  "id": "skills.graphics_settings",
+  "category": "skills",
+  "name": "Settings for obbying",
+  "aliases": [
+    "graphics quality",
+    "max frame rate",
+    "fps settings",
+    "roblox settings"
+  ],
+  "summary": "Choosing graphics quality and frame rate settings that keep the game smooth and the course readable.",
+  "sections": {
+    "how_it_works": "Lower graphics quality raises frame rate on weak devices, which makes camera turns and timing smoother. Roblox's menu has a Maximum Frame Rate option on supported devices; higher frame rates lower input delay. Physics runs at 240 Hz regardless, but frame rate still changes how some tricks behave. Higher quality shows more in fog and long view distances.",
+    "when_to_use": "Lower graphics if the game stutters. Raise it on dark or foggy stages if your device can keep a steady frame rate.",
+    "failures": [
+      "Stutters ruining timing -> lower graphics quality",
+      "Cannot see far parts in fog -> raise graphics quality"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "The Maximum Frame Rate option is not shown on every device or client version.",
+  "related": [
+    "glitches.frame_rate_effects",
+    "skills.camera_sensitivity"
+  ],
+  "tags": [
+    "settings",
+    "fps",
+    "graphics"
+  ],
+  "qa": [
+    {
+      "q": "What graphics settings are best for obbies?",
+      "a": "Whatever keeps a steady, high frame rate. Lower graphics quality if it stutters and raise Maximum Frame Rate if your device supports it."
+    }
+  ]
+}

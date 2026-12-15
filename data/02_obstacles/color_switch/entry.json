@@ -1,0 +1,41 @@
+{
+  "id": "obstacles.color_switch",
+  "category": "obstacles",
+  "name": "Colour switch platforms",
+  "aliases": [
+    "color blocks",
+    "colour blocks",
+    "switching platforms",
+    "color swap"
+  ],
+  "summary": "Two or more sets of platforms that take turns being solid, switched by a timer or a button.",
+  "sections": {
+    "recognize": "Platforms in two colours where one set is solid and the other transparent, often swapping with a sound.",
+    "how_it_works": "A script toggles CanCollide and Transparency on each colour group. On a timer, the sets swap every few seconds; on a button, they swap when touched. Standing on a set when it switches off drops you.",
+    "when_to_use": "Watch a full cycle. Move onto the next colour just after it turns solid, and be off the current colour before it switches.",
+    "timing": "Count the switch interval and jump right after a swap, giving yourself the full window.",
+    "failures": [
+      "Falling during a swap -> jump on the beat just after the new colour turns solid",
+      "Pressing a switch button too early -> plan your path across both colours first"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.disappearing_platforms",
+    "obstacles.buttons_and_doors"
+  ],
+  "tags": [
+    "timing",
+    "colour",
+    "platform"
+  ],
+  "qa": [
+    {
+      "q": "How do colour switching platforms work?",
+      "a": "Each colour turns solid in turn on a timer or button. Jump onto a colour right after it turns solid and leave before it switches off."
+    }
+  ]
+}

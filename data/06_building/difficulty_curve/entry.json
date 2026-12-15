@@ -1,0 +1,38 @@
+{
+  "id": "building.difficulty_curve",
+  "category": "building",
+  "name": "Difficulty curve",
+  "aliases": [
+    "difficulty progression",
+    "pacing",
+    "stage difficulty"
+  ],
+  "summary": "Ordering stages so the obby gets harder gradually, with easier breaks, instead of random spikes.",
+  "sections": {
+    "how_it_works": "Players learn each mechanic best when it first appears in an easy form, then harder versions. A good curve rises slowly, adds one new idea at a time, and puts short easy stages after hard ones so players recover. Long, hard stages without checkpoints feel unfair.",
+    "when_to_use": "When ordering stages and when placing checkpoints. Put the hardest jump near the start of a stage rather than the end, so failure costs less time.",
+    "failures": [
+      "Players quit at one stage -> it is a spike; split it or move it later",
+      "Obby feels boring -> introduce a new mechanic every few stages"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "building.design_tips",
+    "courses.difficulty_scale"
+  ],
+  "tags": [
+    "design",
+    "difficulty",
+    "pacing"
+  ],
+  "qa": [
+    {
+      "q": "How should obby difficulty increase?",
+      "a": "Slowly: introduce one mechanic at a time in an easy form, then harder versions, with easier stages after hard ones."
+    }
+  ]
+}

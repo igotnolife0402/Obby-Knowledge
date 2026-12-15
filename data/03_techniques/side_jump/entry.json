@@ -1,0 +1,46 @@
+{
+  "id": "techniques.side_jump",
+  "category": "techniques",
+  "name": "Side jump",
+  "aliases": [
+    "strafe jump",
+    "sideways jump",
+    "shift lock side jump"
+  ],
+  "summary": "Jumping sideways with shift lock on, keeping the camera facing the wall or path while moving left or right.",
+  "sections": {
+    "recognize": "Jumps along a wall, between platforms placed to your side, or where facing the gap would hide the landing.",
+    "how_it_works": "With shift lock, A and D move the character directly sideways at full WalkSpeed while it keeps facing the camera, so the jump distance is the same as a forward jump. The body's narrow 1-stud side leads, which helps squeeze past walls.",
+    "when_to_use": "Jumps along walls, wrap setups, and short sideways gaps where you want to keep watching something in front of you.",
+    "inputs": {
+      "pc": "Shift lock on, hold A or D, press Space.",
+      "mobile": "Use the game's shift lock button, then push the stick sideways and jump.",
+      "controller": "No default shift lock; turn the camera so the target is sideways and move the stick sideways."
+    },
+    "camera": "Keep the camera pointing at the wall or path you are following, with the landing visible at the side of the screen.",
+    "failures": [
+      "Body turning into the jump -> shift lock was off",
+      "Misjudging the distance -> the landing is at the edge of the screen; turn the camera a little toward it"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.camera_and_shift_lock",
+    "techniques.wraparound",
+    "foundations.character_facing"
+  ],
+  "tags": [
+    "shift lock",
+    "sideways",
+    "jump"
+  ],
+  "qa": [
+    {
+      "q": "Is a sideways jump shorter than a forward jump in Roblox?",
+      "a": "No. Sideways movement uses the same WalkSpeed, so the jump covers the same distance."
+    }
+  ]
+}

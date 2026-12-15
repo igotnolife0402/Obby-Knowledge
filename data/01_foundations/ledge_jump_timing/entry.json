@@ -1,0 +1,54 @@
+{
+  "id": "foundations.ledge_jump_timing",
+  "category": "foundations",
+  "name": "Jumping from the edge",
+  "aliases": [
+    "last second jump",
+    "edge timing",
+    "jumping late",
+    "edge takeoff"
+  ],
+  "summary": "Take off as close to the edge as possible, because Roblox has no coyote time and every stud of run-up you waste is lost distance.",
+  "sections": {
+    "recognize": "Any long gap near the limit of a default jump (6 to 8.7 studs).",
+    "how_it_works": "A jump covers about 8.7 studs of horizontal travel from the point of takeoff. If you press jump 1 stud before the edge, you lose that stud from the gap you can clear. Roblox has no coyote time: once the character's floor check stops finding the part, it is in freefall and cannot jump. Because the hitbox (about 2 studs wide on R6) still finds the floor while partly hanging over the edge, you can take off a little past the visible edge, which gains a small amount of distance.",
+    "when_to_use": "Every long jump. On short gaps, jump early so you have spare room for corrections.",
+    "inputs": {
+      "pc": "Hold W and press Space as your feet reach the edge.",
+      "mobile": "Hold the stick forward and tap jump at the edge.",
+      "controller": "Hold the left stick forward and press A/Cross at the edge."
+    },
+    "timing": "Walking at 16 studs/s you cover 1 stud every 0.0625 s, so the window to press jump at the very edge is short. Practise walking to the edge, stopping, then jumping from a standstill while pressing forward; this removes the timing.",
+    "camera": "Look down slightly so both the edge and the landing are visible, or use first person for very long jumps.",
+    "failures": [
+      "Walking off without jumping -> there is no grace period; stop at the edge and jump from there",
+      "Jumping early and falling short -> walk to the edge first, then jump while holding forward"
+    ],
+    "game_changes": "Higher WalkSpeed makes the edge window shorter; scripts that add coyote time exist in some newer games."
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "techniques.gap_jump",
+    "foundations.hitbox",
+    "foundations.acceleration_and_stopping"
+  ],
+  "tags": [
+    "edge",
+    "long jump",
+    "timing",
+    "basics"
+  ],
+  "qa": [
+    {
+      "q": "Is there coyote time in Roblox?",
+      "a": "Not by default. Once you walk off an edge you are falling and cannot jump, so press jump before your feet leave the part."
+    },
+    {
+      "q": "How do I make long jumps in Roblox?",
+      "a": "Walk to the very edge, stop, then jump while holding forward. A run-up adds nothing, and every stud before the edge is lost distance."
+    }
+  ]
+}

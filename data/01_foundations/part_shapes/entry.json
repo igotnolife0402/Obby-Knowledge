@@ -1,0 +1,64 @@
+{
+  "id": "foundations.part_shapes",
+  "category": "foundations",
+  "name": "Part shapes",
+  "aliases": [
+    "ball part",
+    "cylinder",
+    "sphere platform",
+    "round parts",
+    "mesh platform"
+  ],
+  "summary": "Blocks, balls, cylinders, wedges and meshes all give a different standing area, and rounded shapes are much smaller to land on than they look.",
+  "sections": {
+    "recognize": "Spheres and cylinders used as stepping stones, poles, pipes, logs and mushroom-shaped meshes. Their visible size is larger than their safe landing area.",
+    "how_it_works": "Only the top of a curved surface is flat enough to stand on. On a ball, the safe area shrinks to a small circle near the top; landing off-centre makes you slide or tip off the side. A cylinder lying on its side acts like a thin beam along its length. A standing cylinder is a round platform: its corners are missing compared with a block of the same width. Mesh parts may use a simplified collision box (CollisionFidelity Box or Hull) that does not match what you see, so you can stand on 'air' or fall through visible detail.",
+    "when_to_use": "Aim for the exact centre of round parts and land with little sideways movement. Treat side-lying cylinders as tightrope beams.",
+    "camera": "Look from above (zoom out, tilt down) to judge the centre of a ball or cylinder.",
+    "failures": [
+      "Sliding off a ball -> land in the centre of the top and release movement on touchdown",
+      "Falling through a mesh's visible edge -> its collision is simpler than the model; stay near the middle",
+      "Missing the 'corner' of a round platform -> it has no corner; aim at the middle"
+    ],
+    "variants": [
+      {
+        "setup": "Ball stepping stones",
+        "description": "Tiny safe area at the top; jump centre to centre."
+      },
+      {
+        "setup": "Side-lying cylinder",
+        "description": "A round beam; walk the top line with shift lock like a tightrope."
+      },
+      {
+        "setup": "Mesh platforms",
+        "description": "Collision may be a box or hull; test the edges carefully."
+      }
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "techniques.precision_jump",
+    "techniques.tightrope",
+    "foundations.hitbox"
+  ],
+  "tags": [
+    "parts",
+    "shapes",
+    "ball",
+    "cylinder",
+    "mesh"
+  ],
+  "qa": [
+    {
+      "q": "Why do I slide off ball parts in obbies?",
+      "a": "Only the very top of a sphere is flat enough to stand on. Land in the centre and stop moving as you touch down."
+    },
+    {
+      "q": "Why can I stand on air next to this model?",
+      "a": "Its collision shape is simpler than the visible mesh, often a box or hull, so the solid area is bigger than it looks."
+    }
+  ]
+}

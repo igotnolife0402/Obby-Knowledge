@@ -1,0 +1,45 @@
+{
+  "id": "foundations.fixed_jump_height",
+  "category": "foundations",
+  "name": "Fixed jump height",
+  "aliases": [
+    "variable jump",
+    "short hop",
+    "tap jump",
+    "hold jump higher"
+  ],
+  "summary": "Every default Roblox jump has the same height; tapping or holding jump does not change it.",
+  "sections": {
+    "how_it_works": "When jump is pressed while grounded, the Humanoid launches with the same upward speed every time (about 53 studs/s, giving about 7.2 studs of rise). Holding the button longer does not make the jump higher and a quick tap does not make it lower. The only ways to change height are the game's JumpHeight/JumpPower, gravity, items like a gravity coil, bounce pads, or jumping off a moving part.",
+    "when_to_use": "Plan every jump knowing its height is fixed: a ledge more than about 7 studs above your feet cannot be reached with a normal jump; use trusses, wallhops or bounce pads. To make a jump 'shorter', change horizontal distance with air control instead.",
+    "failures": [
+      "Holding jump expecting a higher jump -> height is fixed; find another route for ledges above about 7 studs",
+      "Holding jump and bouncing again on landing -> holding jump re-jumps on landing; release it after takeoff"
+    ],
+    "game_changes": "Games can raise or lower JumpHeight/JumpPower, add double jumps or charge jumps by script. Always test the real jump height on a ledge of known size."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.movement_physics",
+    "foundations.auto_jump",
+    "techniques.jump_up"
+  ],
+  "tags": [
+    "jump height",
+    "jumping",
+    "basics"
+  ],
+  "qa": [
+    {
+      "q": "Does holding space make you jump higher in Roblox?",
+      "a": "No. The default jump is always the same height, about 7.2 studs. Holding space only makes you jump again when you land."
+    },
+    {
+      "q": "How high can you jump in Roblox?",
+      "a": "About 7.2 studs with default settings, roughly 2 metres at the official 1 stud = 0.28 m scale."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "culture.speedrunning",
+  "category": "culture",
+  "name": "Speedrunning obbies",
+  "aliases": [
+    "speedrun",
+    "any%",
+    "glitchless",
+    "world record",
+    "wr"
+  ],
+  "summary": "Completing an obby as fast as possible, usually timed and compared on leaderboards.",
+  "sections": {
+    "how_it_works": "Runs are timed from a set start to the finish, by an in-game timer or a video. Categories set the rules: any% allows every trick and glitch the community accepts, glitchless bans glitches such as clips. Runners learn the fastest route, skips and consistent tricks like wraps and wallhops. Many runs are posted to community leaderboards such as speedrun.com.",
+    "when_to_use": "Once you can finish the obby reliably; speed comes from routing and consistency, not rushing.",
+    "reliability": "Exploits and lag switching are never allowed; whether glitches are allowed depends on the category."
+  },
+  "difficulty": 5,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "glitches.exploits_vs_glitches",
+    "culture.terminology"
+  ],
+  "tags": [
+    "speedrun",
+    "community",
+    "leaderboard"
+  ],
+  "qa": [
+    {
+      "q": "What is any% in Roblox obbies?",
+      "a": "A speedrun category where any accepted trick or glitch is allowed, as long as the run is not exploiting."
+    },
+    {
+      "q": "How do I start speedrunning an obby?",
+      "a": "Learn to finish it consistently, find the fastest route and the skips, then time your runs and check the community's category rules."
+    }
+  ]
+}

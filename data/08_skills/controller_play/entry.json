@@ -1,0 +1,42 @@
+{
+  "id": "skills.controller_play",
+  "category": "skills",
+  "name": "Obbying on controller",
+  "aliases": [
+    "gamepad obby",
+    "xbox obby",
+    "playstation obby",
+    "console obby"
+  ],
+  "summary": "How to play obbies on a controller, where there is no default shift lock and turning is slower.",
+  "sections": {
+    "how_it_works": "The left stick moves, the right stick turns the camera, A/Cross jumps, and the bumpers may rotate the camera in steps depending on the game. Without shift lock, the character turns to face movement, so sideways and backward jumps turn the body.",
+    "when_to_use": "Line up the camera before the jump, use small stick nudges for tap walking, and choose routes that do not need flicks when possible.",
+    "inputs": {
+      "controller": "Left stick move, right stick camera, A/Cross jump, Start/Options for the menu."
+    },
+    "failures": [
+      "Flicks too slow -> turn the camera before the jump instead of during it",
+      "Drifting sideways -> check stick drift and use a small deadzone setting"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.controls",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "controller",
+    "console",
+    "controls"
+  ],
+  "qa": [
+    {
+      "q": "How do you shift lock on controller in Roblox?",
+      "a": "There is no default shift lock on controller. Some games add one; otherwise set the camera angle before each jump."
+    }
+  ]
+}

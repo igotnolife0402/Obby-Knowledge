@@ -1,0 +1,46 @@
+{
+  "id": "foundations.sprinting",
+  "category": "foundations",
+  "name": "Sprinting",
+  "aliases": [
+    "sprint",
+    "run button",
+    "shift to sprint",
+    "running"
+  ],
+  "summary": "There is no default sprint in Roblox; some obbies add one by raising WalkSpeed while a key is held, which makes jumps longer.",
+  "sections": {
+    "recognize": "A 'Sprint' button on screen, a stamina bar, or a game tip saying Shift or Ctrl to run.",
+    "how_it_works": "Default movement is always WalkSpeed 16. A sprint script usually raises WalkSpeed to about 20 to 32 while held. Because jump distance is WalkSpeed × air time, sprinting at 24 turns an 8.7 stud max jump into about 13 studs. If Shift is used for sprint, the game may move shift lock to another key or turn it off.",
+    "when_to_use": "Sprint for long gaps and timed sections; walk for precision jumps, because higher speed makes landings harder to stop on.",
+    "failures": [
+      "Overshooting a small landing while sprinting -> let go of sprint before precise jumps",
+      "Shift lock turning on instead of sprint -> check the game's keybinds"
+    ],
+    "game_changes": "Stamina systems drain while sprinting; plan where to rest."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.movement_physics",
+    "foundations.coils_and_items",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "sprint",
+    "walkspeed",
+    "speed"
+  ],
+  "qa": [
+    {
+      "q": "Is there a sprint button in Roblox?",
+      "a": "Not by default. Sprinting only exists if the game adds it, usually by raising WalkSpeed while Shift is held."
+    },
+    {
+      "q": "Does sprinting make you jump further in Roblox?",
+      "a": "Yes. Jump distance is speed times air time, so higher WalkSpeed means a longer jump."
+    }
+  ]
+}

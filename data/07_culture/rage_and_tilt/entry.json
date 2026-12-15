@@ -1,0 +1,38 @@
+{
+  "id": "culture.rage_and_tilt",
+  "category": "culture",
+  "name": "Rage and tilt",
+  "aliases": [
+    "rage",
+    "tilted",
+    "raging",
+    "rage game"
+  ],
+  "summary": "Getting frustrated after many deaths, which makes play worse; obbies are famous for it.",
+  "sections": {
+    "how_it_works": "Repeated failure raises frustration, which leads to rushed, harder inputs and more deaths. 'Rage games' are designed to provoke this, often with long stages, no checkpoints and falls back to earlier sections.",
+    "when_to_use": "Notice when deaths come faster than learning; take a break, then come back and practise the specific jump.",
+    "failures": [
+      "Dying more as you get angry -> stop for a few minutes",
+      "Quitting forever -> come back with a plan for the jump that stopped you"
+    ]
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "skills.staying_calm",
+    "culture.terminology"
+  ],
+  "tags": [
+    "mindset",
+    "community"
+  ],
+  "qa": [
+    {
+      "q": "What is a rage obby?",
+      "a": "An obby built to frustrate players, usually with long hard sections, no checkpoints and falls that send you far back."
+    }
+  ]
+}

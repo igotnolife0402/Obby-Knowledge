@@ -1,0 +1,41 @@
+{
+  "id": "techniques.timed_jump",
+  "category": "techniques",
+  "name": "Timed jump",
+  "aliases": [
+    "timing jump",
+    "moving obstacle jump",
+    "rhythm timing"
+  ],
+  "summary": "Waiting for a moving obstacle or platform to be in the right place, then jumping on the beat.",
+  "sections": {
+    "recognize": "Moving platforms, spinners, pushers, lasers, colour switches and anything that repeats on a cycle.",
+    "how_it_works": "Most moving obstacles follow a fixed loop. A flat jump lasts about 0.54 s, so you must jump about half a second before the landing will be where you need it. Watching one full cycle tells you the safe window.",
+    "when_to_use": "Every obstacle that moves on a loop. Wait rather than rush: the next cycle is only seconds away.",
+    "timing": "Pick a fixed visual cue (for example the platform touching a wall) and jump when you see it. Jump about 0.5 s before the landing arrives.",
+    "failures": [
+      "Jumping at the moment the platform arrives and missing -> jump half a second earlier",
+      "Rushing into the first cycle -> watch one full loop first"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.moving_platform",
+    "obstacles.spinner",
+    "obstacles.pendulums"
+  ],
+  "tags": [
+    "timing",
+    "moving",
+    "rhythm"
+  ],
+  "qa": [
+    {
+      "q": "How do you time jumps onto moving platforms?",
+      "a": "Watch one full loop, then jump about half a second before the platform reaches the point where you will land, because a jump takes about 0.54 s."
+    }
+  ]
+}

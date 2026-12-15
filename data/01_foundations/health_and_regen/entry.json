@@ -1,0 +1,48 @@
+{
+  "id": "foundations.health_and_regen",
+  "category": "foundations",
+  "name": "Health, damage and regeneration",
+  "aliases": [
+    "hp",
+    "health bar",
+    "damage bricks",
+    "regen",
+    "maxhealth"
+  ],
+  "summary": "Characters have 100 health by default and slowly regenerate; kill bricks set health to 0 while damage parts only remove some.",
+  "sections": {
+    "recognize": "A health bar in the top right (if the game shows it); parts that hurt without killing, often dark red, purple or spiky.",
+    "how_it_works": "Humanoid.MaxHealth is 100 by default. The default Health script heals 1% of MaxHealth every second (1 health/s) while not dead. A kill brick usually sets Health to 0 instantly. A damage part removes a fixed amount per touch, often with a short cooldown, so brushing it once may be survivable but standing on it drains you. There is no fall damage unless the game adds it. When Health reaches 0 the character dies and respawns after Players.RespawnTime (default 5 s).",
+    "when_to_use": "On damage-part stages, check your health before a risky section and wait to regenerate if it is low. Cross damage floors quickly instead of standing on them.",
+    "failures": [
+      "Dying on the third touch of a damage part -> wait to regenerate before trying again",
+      "Standing on a damage floor to line up -> line up before stepping on it"
+    ],
+    "game_changes": "Games can change MaxHealth, remove regeneration, add fall damage or make every hazard instant-kill."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.kill_bricks",
+    "foundations.resetting",
+    "foundations.void_and_fall_height"
+  ],
+  "tags": [
+    "health",
+    "damage",
+    "regen",
+    "kill brick"
+  ],
+  "qa": [
+    {
+      "q": "How much health do you have in Roblox?",
+      "a": "100 by default, and it regenerates at about 1 health per second unless the game changes it."
+    },
+    {
+      "q": "Is there fall damage in Roblox?",
+      "a": "Not by default. Only games that script it have fall damage."
+    }
+  ]
+}

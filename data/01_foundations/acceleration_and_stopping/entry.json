@@ -1,0 +1,52 @@
+{
+  "id": "foundations.acceleration_and_stopping",
+  "category": "foundations",
+  "name": "Acceleration and stopping",
+  "aliases": [
+    "instant stop",
+    "no momentum",
+    "running start",
+    "run-up"
+  ],
+  "summary": "Roblox characters reach full speed and stop almost instantly, so a run-up does not make a jump longer.",
+  "sections": {
+    "how_it_works": "The default Humanoid controller accelerates to WalkSpeed almost at once and drops to zero almost at once when input stops, on normal materials. Because of this a jump taken from a standstill at the edge goes as far as one taken after a long run: distance is WalkSpeed × air time (16 × 0.54 ≈ 8.7 studs). It also means you can walk right to an edge and stop without sliding off, which is the basis of edge standing and precise landings.",
+    "when_to_use": "Use the instant stop to land on small parts and to line up at an edge before a hard jump. Skip run-ups: walk to the edge, stop, line up, then jump while moving.",
+    "inputs": {
+      "pc": "Release the movement key to stop; tap it to inch forward.",
+      "mobile": "Let go of the thumbstick to stop.",
+      "controller": "Release the left stick to stop."
+    },
+    "failures": [
+      "Taking a long run-up and jumping too early -> a run-up adds nothing; walk to the edge first",
+      "Sliding off after landing on ice -> low-friction parts keep momentum; tap the opposite direction"
+    ],
+    "game_changes": "Ice, low-friction custom physics, conveyors and scripted momentum systems break the instant stop. Some newer games use a physics-based character controller with real acceleration; measure it before hard jumps."
+  },
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "foundations.movement_physics",
+    "foundations.air_control",
+    "obstacles.ice",
+    "foundations.hitbox"
+  ],
+  "tags": [
+    "momentum",
+    "acceleration",
+    "stopping",
+    "basics"
+  ],
+  "qa": [
+    {
+      "q": "Does running before a jump make it longer in Roblox?",
+      "a": "No. You are at full speed almost instantly, so a run-up adds no distance. Jump distance is WalkSpeed times air time."
+    },
+    {
+      "q": "Why can I stop right at the edge without falling?",
+      "a": "Default characters stop almost instantly on normal materials, so releasing the key leaves you standing where you are."
+    }
+  ]
+}

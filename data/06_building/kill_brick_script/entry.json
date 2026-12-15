@@ -1,0 +1,39 @@
+{
+  "id": "building.kill_brick_script",
+  "category": "building",
+  "name": "Kill brick script",
+  "aliases": [
+    "kill script",
+    "lava script",
+    "touch to die script"
+  ],
+  "summary": "The short script that kills a player when they touch a part.",
+  "sections": {
+    "how_it_works": "A Script inside the part connects to its Touched event, finds a Humanoid in the touching part's parent, and sets its Health to 0:\n\nlocal part = script.Parent\npart.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n    end\nend)\n\nFor many kill bricks, use one script with CollectionService tags instead of copying the script into every part.",
+    "when_to_use": "Every hazard that should kill on touch. For damage instead of death, subtract health with a cooldown.",
+    "failures": [
+      "Players survive touching it -> CanTouch is off, or the script is a LocalScript in the workspace (which does not run there)",
+      "Lag with many kill bricks -> use one tagged script instead of hundreds of copies"
+    ]
+  },
+  "difficulty": 2,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.kill_bricks",
+    "building.anchoring_and_collision",
+    "building.building_basics"
+  ],
+  "tags": [
+    "studio",
+    "script",
+    "kill brick"
+  ],
+  "qa": [
+    {
+      "q": "How do you make a kill brick in Roblox Studio?",
+      "a": "Put a Script in the part that sets the Humanoid's Health to 0 in the part's Touched event."
+    }
+  ]
+}

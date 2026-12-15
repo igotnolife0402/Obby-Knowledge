@@ -1,0 +1,46 @@
+{
+  "id": "obstacles.disappearing_platforms",
+  "category": "obstacles",
+  "name": "Disappearing platforms",
+  "aliases": [
+    "fading platforms",
+    "vanishing blocks",
+    "timed platforms",
+    "disappearing blocks"
+  ],
+  "summary": "Platforms that fade out or vanish shortly after being touched or on a timer, forcing you to keep moving.",
+  "sections": {
+    "recognize": "Parts that flash, turn transparent, change colour or shrink after you touch them, or that blink in and out on a cycle.",
+    "how_it_works": "A script sets the part's Transparency up and CanCollide to false, then restores it after a delay. Touch-triggered versions start counting when you land (often 0.5 to 2 s); cycle versions vanish on a fixed rhythm for everyone. Once CanCollide is false you fall through even if the part is still partly visible.",
+    "when_to_use": "Do not stop on them. Plan the whole row before stepping on the first one, then jump as soon as you land on each. For cycle versions, watch one full cycle and start right after a platform reappears.",
+    "timing": "Jump off within the first half of the fade. On cycle versions, count the beat out loud.",
+    "failures": [
+      "Falling through while lining up -> line up before the first platform, not on it",
+      "Arriving as the platform vanishes -> wait for it to reappear, then go immediately"
+    ]
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "techniques.chain_jumps",
+    "techniques.timed_jump",
+    "obstacles.overview"
+  ],
+  "tags": [
+    "timed",
+    "platform",
+    "fade"
+  ],
+  "qa": [
+    {
+      "q": "How do you pass disappearing platforms in obbies?",
+      "a": "Plan the route first, then keep moving: jump off each platform as soon as you land, and on timed ones start right after they reappear."
+    },
+    {
+      "q": "Why did I fall through a platform I could still see?",
+      "a": "Its collision turned off before it finished fading, so it was already not solid."
+    }
+  ]
+}

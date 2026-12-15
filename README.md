@@ -14,9 +14,10 @@ The data is laid out as a learning path. Folders are numbered in the order an AI
 | 04 | `glitches` | Unintended tricks and exploits, and whether they are allowed | `glitches.corner_clip` |
 | 05 | `courses` | Whole obbies: types, tower obbies, the difficulty scale | `courses.difficulty_scale` |
 | 06 | `building` | How obbies are made in Roblox Studio and why | `building.building_basics` |
-| 07 | `culture` | Slang and terms players use | `culture.terminology` |
+| 07 | `culture` | Slang and terms players use, speedrunning, rage | `culture.terminology` |
+| 08 | `skills` | How to play well: reading stages, practice, nerves, device settings | `skills.reading_a_stage` |
 
-Planned: famous games and towers, speedrunning.
+Planned: famous games and towers.
 
 ```
 data/
@@ -27,7 +28,7 @@ data/
       images/                 pictures of it (optional)
         side_view.png
         side_view.txt         the picture's description (same name)
-  02_obstacles/ ... 07_culture/
+  02_obstacles/ ... 08_skills/
 docs/roblox_foundations.txt   reference for every physics number, unit, control and camera fact
 schema/entry.schema.json      the exact shape of an entry
 scripts/build.py              validates everything and builds dist/
