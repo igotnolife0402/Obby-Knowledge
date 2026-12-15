@@ -1,0 +1,35 @@
+{
+  "id": "glitches.step_boost",
+  "category": "glitches",
+  "name": "Jump boost from steps",
+  "aliases": [
+    "step boost",
+    "stair boost",
+    "ledge boost"
+  ],
+  "summary": "Getting slightly more height by jumping while the Humanoid is stepping up a ledge.",
+  "sections": {
+    "how_it_works": "When the Humanoid steps up onto a small ledge it moves the character upward. Jumping at that moment can add the step-up movement to the jump, giving a little extra height.",
+    "when_to_use": "It is small but can matter on jumps that are just barely too high.",
+    "r6_vs_r15": "Results vary by rig.",
+    "reliability": "Small and inconsistent. Results vary with physics changes, and depend on frame rate."
+  },
+  "difficulty": 6,
+  "version": "both",
+  "works_in_most_games": false,
+  "considered_cheating": false,
+  "related": [
+    "foundations.step_up"
+  ],
+  "tags": [
+    "step",
+    "height",
+    "boost"
+  ],
+  "qa": [
+    {
+      "q": "Can stairs give extra jump height in Roblox?",
+      "a": "Sometimes. Jumping right as the character steps up a small ledge can add the step-up movement to the jump for a little extra height, but it is inconsistent."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "techniques.walk_off",
+  "category": "techniques",
+  "name": "Walk-off drop",
+  "aliases": [
+    "drop down",
+    "walk off ledge",
+    "fall jump"
+  ],
+  "summary": "Walking off a ledge instead of jumping to drop onto a lower platform.",
+  "sections": {
+    "how_it_works": "Walking off the edge drops you straight down with only your walking speed carrying you forward. You can also press jump right as you leave the edge; coyote-style timing is not standard in Roblox, so jump must be pressed while still on the edge.",
+    "when_to_use": "Use it for platforms directly below you, under low ceilings, or when a jump would overshoot. Sometimes the right move is not to jump.",
+    "timing": "Jump must be pressed while still on the edge; coyote-style timing is not standard in Roblox."
+  },
+  "difficulty": 2,
+  "version": "both",
+  "related": [
+    "techniques.jump_down"
+  ],
+  "tags": [
+    "drop",
+    "fall",
+    "control"
+  ],
+  "qa": [
+    {
+      "q": "When should I walk off instead of jumping?",
+      "a": "When the target is directly below or close under you, when a low ceiling blocks jumping, or when a jump would overshoot the landing."
+    }
+  ]
+}

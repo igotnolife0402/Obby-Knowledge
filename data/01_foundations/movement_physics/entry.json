@@ -1,0 +1,64 @@
+{
+  "id": "foundations.movement_physics",
+  "category": "foundations",
+  "name": "Default character movement physics",
+  "aliases": [
+    "walkspeed",
+    "jumppower",
+    "jumpheight",
+    "gravity",
+    "movement stats"
+  ],
+  "summary": "Default Roblox characters walk at 16 studs/s, jump 7.2 studs high (JumpPower 50) under 196.2 gravity.",
+  "sections": {
+    "how_it_works": "Roblox defaults: Humanoid.WalkSpeed = 16 studs/s, Workspace.Gravity = 196.2 studs/s^2, Humanoid.JumpHeight = 7.2 studs (used when UseJumpPower is false, the default in new places) or Humanoid.JumpPower = 50 (used when UseJumpPower is true, common in older games). The two jump defaults are close but not exactly equal: the simple formula 50^2 / (2 x 196.2) gives 6.37 studs, while the engine's own CalculateJumpHeight is reported to give about 7.16 studs, so treat the default jump as about 7.2 studs of rise with a launch speed of about 53 studs/s. From these numbers a flat jump takes about 0.27 s to reach its peak and about 0.54 s in total, and at full WalkSpeed the character travels about 8.7 studs horizontally in that time, so the longest flat gap a default character can clear is about 8 to 8.7 studs edge to edge. Movement has almost no acceleration: full speed is reached and lost almost instantly, and air control is full. Diagonal input is normalized, so W + D is not faster. There is no default fall damage, no double jump and no coyote time. Real-life scale (official 1 stud = 0.28 m): WalkSpeed is about 4.5 m/s (10 mph), the jump is about 2.0 m, gravity is about 54.9 m/s^2 (about 5.6 x Earth). The 196.2 figure comes from the old 1 stud = 5 cm convention, where it equals Earth's 9.81 m/s^2.",
+    "timing": "Releasing forward mid-air stops horizontal movement, so keep holding forward.",
+    "variants": [
+      {
+        "setup": "Jumping to a lower platform",
+        "description": "Gives more air time and distance (10 studs lower gives about 0.67 s and about 10.7 studs)."
+      },
+      {
+        "setup": "Jumping to a higher platform",
+        "description": "Gives less air time and distance, and a platform near 7 studs higher can only be reached almost straight up."
+      }
+    ],
+    "game_changes": "Games often change these: casual and speed obbies raise WalkSpeed to 20 to 30, coils raise speed or lower gravity, while towers and competitive obbies keep defaults so every jump is fair."
+  },
+  "steps": [
+    "Launch speed ~ sqrt(2 x 196.2 x 7.2) ~ 53.2 studs/s",
+    "Time to peak ~ 53.2 / 196.2 ~ 0.27 s",
+    "Flat air time ~ 0.54 s",
+    "Horizontal travel ~ 16 x 0.54 ~ 8.7 studs"
+  ],
+  "notes": "The exact JumpPower-to-JumpHeight conversion inside the engine is undocumented; measure in-game when precision matters.",
+  "tags": [
+    "physics",
+    "walkspeed",
+    "jump",
+    "gravity",
+    "numbers"
+  ],
+  "qa": [
+    {
+      "q": "What is the default walk speed in Roblox?",
+      "a": "16 studs per second, about 4.5 m/s or 10 mph using the official 1 stud = 28 cm scale."
+    },
+    {
+      "q": "How high can a default Roblox character jump?",
+      "a": "About 7.2 studs, roughly 2 metres. New places use JumpHeight 7.2; older games use JumpPower 50, which gives a very similar jump."
+    },
+    {
+      "q": "Is JumpPower 50 the same as JumpHeight 7.2?",
+      "a": "Close but not exactly. The simple physics formula gives 6.37 studs for JumpPower 50, while the engine is reported to give about 7.16 studs. In practice both give a jump of roughly 7 studs."
+    },
+    {
+      "q": "How far can you jump in a Roblox obby?",
+      "a": "With default stats about 8 to 8.7 studs on flat ground. You are in the air about 0.54 seconds and move 16 studs per second. Jumping down to a lower platform lets you go further."
+    },
+    {
+      "q": "What is the default gravity in Roblox?",
+      "a": "196.2 studs/s^2. With the official 1 stud = 28 cm scale that is about 5.6 times Earth gravity, which is why jumps are high but very quick."
+    }
+  ]
+}

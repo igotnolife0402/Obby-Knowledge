@@ -1,0 +1,36 @@
+{
+  "id": "glitches.fling",
+  "category": "glitches",
+  "name": "Fling",
+  "aliases": [
+    "physics fling",
+    "getting flung",
+    "launch glitch"
+  ],
+  "summary": "Being launched at high speed because of a physics collision with a moving or spinning part.",
+  "sections": {
+    "recognize": "Around spinners, moving platforms built with physics, and when two players overlap.",
+    "how_it_works": "Unanchored parts, fast spinning parts and overlapping characters can transfer huge velocity to your character, launching it across the map.",
+    "when_to_use": "Players sometimes use it on purpose to skip sections.",
+    "reliability": "Works in most games. Deliberately flinging other players with scripts is an exploit, cheating, against the rules and bannable. Builders reduce it by anchoring parts, using CFrame or TweenService for movement, and turning off player collisions with collision groups."
+  },
+  "difficulty": 4,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "tags": [
+    "fling",
+    "physics",
+    "collision"
+  ],
+  "qa": [
+    {
+      "q": "Why did I get flung in an obby?",
+      "a": "Something transferred a lot of physics velocity to your character, usually a fast spinning or unanchored part, a physics-driven moving platform, or overlapping with another player."
+    },
+    {
+      "q": "How do I stop players getting flung in my game?",
+      "a": "Anchor parts, move obstacles with CFrame or TweenService instead of unanchored physics, and turn off player-to-player collisions using collision groups."
+    }
+  ]
+}

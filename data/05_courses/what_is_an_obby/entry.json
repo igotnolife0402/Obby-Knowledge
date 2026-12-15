@@ -1,0 +1,33 @@
+{
+  "id": "courses.what_is_an_obby",
+  "category": "courses",
+  "name": "What is an obby",
+  "aliases": [
+    "obstacle course",
+    "parkour",
+    "obbies"
+  ],
+  "summary": "An obby is a Roblox obstacle course where players jump, climb and dodge hazards to reach the end.",
+  "sections": {
+    "how_it_works": "Obby is short for obstacle course and is one of the oldest and most popular Roblox genres. Players move through a series of stages made of platforms, kill bricks, moving parts, ladders and other obstacles. Touching a hazard or falling into the void kills the character, which respawns at the last checkpoint. Common formats are stage obbies, tower obbies, difficulty chart obbies, troll obbies, escape obbies and speedrun obbies (each is explained in courses.obby_types)."
+  },
+  "tags": [
+    "basics",
+    "genre",
+    "definition"
+  ],
+  "qa": [
+    {
+      "q": "What is an obby in Roblox?",
+      "a": "An obby is an obstacle course game. You jump between platforms, avoid kill bricks and other hazards, and reach checkpoints until you finish the course. Dying sends you back to your last checkpoint."
+    },
+    {
+      "q": "What does obby stand for?",
+      "a": "Obby is short for obstacle course."
+    }
+  ],
+  "related": [
+    "courses.obby_types",
+    "courses.tower_obbies"
+  ]
+}

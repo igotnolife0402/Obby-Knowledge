@@ -1,30 +1,58 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Obby Knowledge entry",
+  "description": "One technique, obstacle or concept. The sections are the fixed questions an AI needs answered to recognise it and complete it in a real obby.",
   "type": "object",
-  "required": ["id", "category", "name", "aliases", "summary", "details", "tags", "qa"],
+  "required": ["id", "category", "name", "aliases", "summary", "sections", "tags", "qa"],
+  "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$" },
-    "category": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$", "description": "<category>.<folder name>" },
+    "category": { "type": "string", "description": "Folder name without its number prefix, e.g. techniques for 03_techniques" },
     "name": { "type": "string" },
-    "aliases": { "type": "array", "items": { "type": "string" } },
-    "summary": { "type": "string" },
-    "details": { "type": "string" },
+    "aliases": { "type": "array", "items": { "type": "string" }, "description": "Names players really use; never invented ones" },
+    "summary": { "type": "string", "description": "One sentence" },
+    "sections": {
+      "type": "object",
+      "required": ["how_it_works"],
+      "additionalProperties": false,
+      "properties": {
+        "recognize": { "type": "string", "description": "How to spot it in a course: shapes, sizes, colours, layout, what the camera sees" },
+        "how_it_works": { "type": "string", "description": "The mechanics: what happens and why, with real numbers" },
+        "when_to_use": { "type": "string", "description": "Situations where this is the right choice, and when not to use it" },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pc": { "type": "string" },
+            "mobile": { "type": "string" },
+            "controller": { "type": "string" }
+          }
+        },
+        "timing": { "type": "string", "description": "When to press what, in seconds or relative to the jump" },
+        "camera": { "type": "string", "description": "Where the camera should be and what it has to do" },
+        "failures": { "type": "array", "items": { "type": "string" }, "description": "Each item: what goes wrong -> how to fix it" },
+        "variants": {
+          "type": "array",
+          "description": "Different setups of the same technique (not separate techniques)",
+          "items": {
+            "type": "object",
+            "required": ["setup", "description"],
+            "additionalProperties": false,
+            "properties": { "setup": { "type": "string" }, "description": { "type": "string" } }
+          }
+        },
+        "r6_vs_r15": { "type": "string", "description": "How the rig changes it" },
+        "game_changes": { "type": "string", "description": "How changed WalkSpeed, gravity, jump or items change it" },
+        "reliability": { "type": "string", "description": "Does it still work, was it patched, does it work in most games, is it considered cheating" }
+      }
+    },
     "steps": { "type": "array", "items": { "type": "string" } },
     "difficulty": { "type": "integer", "minimum": 1, "maximum": 10 },
     "version": { "enum": ["R6", "R15", "both"] },
     "works_in_most_games": { "type": "boolean" },
     "considered_cheating": { "type": "boolean" },
-    "notes": { "type": "string" },
+    "notes": { "type": "string", "description": "Caveats, patch history, uncertainty" },
     "related": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$" } },
-    "images": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["file"],
-        "properties": { "file": { "type": "string" }, "description": { "type": "string" } }
-      }
-    },
     "tags": { "type": "array", "items": { "type": "string" } },
     "qa": {
       "type": "array",
@@ -32,7 +60,16 @@
       "items": {
         "type": "object",
         "required": ["q", "a"],
+        "additionalProperties": false,
         "properties": { "q": { "type": "string" }, "a": { "type": "string" } }
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "properties": { "file": { "type": "string" }, "description": { "type": "string" } }
       }
     }
   }

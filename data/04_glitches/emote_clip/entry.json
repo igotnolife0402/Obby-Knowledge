@@ -1,0 +1,42 @@
+{
+  "id": "glitches.emote_clip",
+  "category": "glitches",
+  "name": "Emote clip",
+  "aliases": [
+    "laugh clip",
+    "dance clip",
+    "animation clip"
+  ],
+  "summary": "Using an emote or animation that moves the body to slip through thin walls.",
+  "sections": {
+    "recognize": "Standing right against a thin wall and using an emote such as /e laugh or /e dance.",
+    "how_it_works": "Some emotes (for example /e laugh, /e dance) move the character's limbs and torso in ways that can shove the body into or through a thin wall when standing right against it. The laugh clip is the best-known version. It depends on the emote animation and the wall thickness.",
+    "r6_vs_r15": "It depends on the rig.",
+    "game_changes": "Many games disable chat emotes or use thick walls to stop it.",
+    "reliability": "Often patched by games disabling emotes. Roblox animation and collision changes have made several versions unreliable."
+  },
+  "steps": [
+    "Stand pressed against a thin wall",
+    "Use the emote (for example type /e laugh)",
+    "Keep pushing into the wall"
+  ],
+  "difficulty": 5,
+  "version": "both",
+  "works_in_most_games": false,
+  "considered_cheating": false,
+  "related": [
+    "glitches.corner_clip",
+    "foundations.r6_vs_r15"
+  ],
+  "tags": [
+    "emote",
+    "clip",
+    "laugh"
+  ],
+  "qa": [
+    {
+      "q": "What is a laugh clip in Roblox?",
+      "a": "A laugh clip is when you stand against a thin wall and use the laugh emote (/e laugh). The animation moves your body into the wall and can push you through it. It depends on the rig and wall thickness and does not work in every game."
+    }
+  ]
+}

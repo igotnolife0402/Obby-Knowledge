@@ -1,0 +1,41 @@
+{
+  "id": "techniques.headhitter",
+  "category": "techniques",
+  "name": "Headhitter jump",
+  "aliases": [
+    "ceiling jump",
+    "low ceiling jump",
+    "head hitter"
+  ],
+  "summary": "A jump under a low ceiling that cuts your jump height short.",
+  "sections": {
+    "recognize": "A part above the jump, a low ceiling.",
+    "how_it_works": "A headhitter puts a part above the jump so your head hits it and you lose upward speed early. That shortens airtime and distance. Hitting the ceiling sends you down sooner, which some headhitters let you exploit for precise landings.",
+    "when_to_use": "Very low headhitters need you to walk off the edge instead of jumping.",
+    "timing": "Jump closer to the edge, and if possible jump from where the ceiling is highest.",
+    "failures": [
+      "Losing upward speed and distance on the ceiling -> jump closer to the edge, keep full speed, and jump from where the ceiling is highest if possible"
+    ]
+  },
+  "steps": [
+    "Get full speed",
+    "Jump right at the edge",
+    "Hold forward; expect a flat, short arc"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "related": [
+    "foundations.movement_physics"
+  ],
+  "tags": [
+    "headhitter",
+    "ceiling",
+    "height"
+  ],
+  "qa": [
+    {
+      "q": "How do I do headhitter jumps?",
+      "a": "Get full speed and jump right at the very edge. The ceiling cuts your jump short, so you have less airtime than normal and cannot afford to jump early. Keep holding forward until you land."
+    }
+  ]
+}

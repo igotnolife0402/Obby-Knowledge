@@ -1,0 +1,47 @@
+{
+  "id": "obstacles.moving_platform",
+  "category": "obstacles",
+  "name": "Moving platform",
+  "aliases": [
+    "moving part",
+    "elevator",
+    "sliding platform"
+  ],
+  "summary": "Timing a jump onto a platform that moves.",
+  "sections": {
+    "recognize": "Platforms that slide, rise, fall or rotate.",
+    "how_it_works": "Platforms moved with physics carry you with them. Platforms moved by setting CFrame in a script do not transfer motion. Jumping on a rising elevator gives extra height.",
+    "when_to_use": "Watch one full cycle first, then jump so you land as the platform arrives under you, not where it is when you jump.",
+    "failures": [
+      "A platform moved by setting CFrame slides out from under you -> they do not transfer motion, so time the landing and stay near its center"
+    ],
+    "variants": [
+      {
+        "setup": "Physics-moved",
+        "description": "Carries you with the platform."
+      },
+      {
+        "setup": "CFrame-moved",
+        "description": "Set by a script; does not carry you, so it can slide out from under you."
+      }
+    ]
+  },
+  "steps": [
+    "Watch a full cycle",
+    "Jump early enough to land where the platform will be",
+    "Stay near its center"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "tags": [
+    "moving",
+    "timing",
+    "platform"
+  ],
+  "qa": [
+    {
+      "q": "Why does a moving platform slide out from under me?",
+      "a": "Some platforms are moved by a script setting their position every frame instead of with physics. Those do not carry your character with them, so they slide away. Physics-driven platforms carry you."
+    }
+  ]
+}

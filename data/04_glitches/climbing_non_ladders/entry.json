@@ -1,0 +1,34 @@
+{
+  "id": "glitches.climbing_non_ladders",
+  "category": "glitches",
+  "name": "Climbing non-ladders",
+  "aliases": [
+    "wall climb glitch",
+    "fake ladder",
+    "climb glitch"
+  ],
+  "summary": "Climbing walls or stacked parts that are not meant to be ladders because they pass the climb check.",
+  "sections": {
+    "recognize": "Stacked parts with small spaces, fences, or meshes with the right shape.",
+    "how_it_works": "The Humanoid enters the climbing state when it detects climbable geometry in front of it with gaps similar to ladder rungs. Stacked parts with small spaces, fences, or meshes with the right shape can pass this check, letting players climb them.",
+    "reliability": "A common unintended skip in user-made obbies; works in most games and is not considered cheating. Builders prevent it by making walls solid single parts."
+  },
+  "difficulty": 3,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "obstacles.trusses_and_ladders"
+  ],
+  "tags": [
+    "climb",
+    "ladder",
+    "skip"
+  ],
+  "qa": [
+    {
+      "q": "Why can I climb some walls in Roblox obbies?",
+      "a": "The game starts climbing when it finds geometry in front of you with gaps like ladder rungs. Stacked parts, fences or certain meshes match that, so they can be climbed even though they are not ladders."
+    }
+  ]
+}

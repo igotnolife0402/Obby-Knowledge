@@ -1,0 +1,37 @@
+{
+  "id": "techniques.normal_jump",
+  "category": "techniques",
+  "name": "Normal jump",
+  "aliases": [
+    "basic jump",
+    "regular jump"
+  ],
+  "summary": "A standard jump from one platform to another nearby platform.",
+  "sections": {
+    "how_it_works": "The basic obby jump. Walk toward the next platform and press jump while still on your platform. Default characters rise about 7.2 studs. Keep holding forward while in the air to carry momentum.",
+    "when_to_use": "For short gaps, jumping early from the middle of the platform is fine; for longer gaps, jump close to the edge.",
+    "inputs": {
+      "pc": "Space to jump.",
+      "mobile": "The jump button.",
+      "controller": "A to jump."
+    }
+  },
+  "steps": [
+    "Face the next platform",
+    "Hold forward to build speed",
+    "Press jump near the edge",
+    "Keep holding forward until you land"
+  ],
+  "difficulty": 1,
+  "version": "both",
+  "tags": [
+    "basic",
+    "jump"
+  ],
+  "qa": [
+    {
+      "q": "How do you jump in a Roblox obby?",
+      "a": "Hold forward toward the next platform and press jump near the edge of the one you are on: Space on PC, the jump button on mobile, or A on a controller. Keep holding forward until you land."
+    }
+  ]
+}

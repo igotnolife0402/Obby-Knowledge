@@ -1,0 +1,48 @@
+{
+  "id": "techniques.truss_flick",
+  "category": "techniques",
+  "name": "Truss flick",
+  "aliases": [
+    "trussflick",
+    "truss boost"
+  ],
+  "summary": "A truss trick where you turn the camera about 90 degrees and toggle shift lock while jumping to launch sideways off a truss.",
+  "sections": {
+    "how_it_works": "While climbing a truss, turn the camera about 90 degrees (left if you want to go right, right if you want to go left). Then turn on shift lock and press jump at the same time. The character snaps to face the camera while still in the climbing state and is launched off to the side. A truss can also be flicked like a ladder while truss gliding.",
+    "when_to_use": "Used to reach platforms beside a truss that a normal truss jump cannot reach.",
+    "inputs": {
+      "pc": "Shift and Space at the same moment.",
+      "mobile": "Hard or impossible without a shift lock toggle.",
+      "controller": "Hard or impossible without a shift lock toggle."
+    },
+    "reliability": "Results depend on the game, rig and physics updates. Community descriptions vary; the angle and order of inputs may need adjusting per game."
+  },
+  "steps": [
+    "Climb the truss with shift lock off",
+    "Turn the camera about 90 degrees, away from where you want to go",
+    "Turn shift lock on and press jump at the same time",
+    "Steer toward the target"
+  ],
+  "difficulty": 7,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "related": [
+    "techniques.ladder_flick",
+    "techniques.truss_glide",
+    "techniques.truss_jump",
+    "obstacles.trusses_and_ladders"
+  ],
+  "tags": [
+    "truss",
+    "flick",
+    "shift lock",
+    "advanced"
+  ],
+  "qa": [
+    {
+      "q": "How do you truss flick?",
+      "a": "While on the truss, turn your camera about 90 degrees away from where you want to go, then turn on shift lock and jump at the same time. You get launched off the side of the truss."
+    }
+  ]
+}

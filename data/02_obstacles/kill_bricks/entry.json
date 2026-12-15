@@ -1,0 +1,63 @@
+{
+  "id": "obstacles.kill_bricks",
+  "category": "obstacles",
+  "name": "Kill bricks",
+  "aliases": [
+    "killbricks",
+    "lava",
+    "neon",
+    "kill parts",
+    "hazards",
+    "red parts"
+  ],
+  "summary": "Kill bricks are parts that kill your character instantly when touched.",
+  "sections": {
+    "recognize": "Usually colored bright red or orange, often with the Neon material, and look like lava.",
+    "how_it_works": "Kill bricks are the most common obby hazard. Touching one sets the character's health to 0 through a Touched event script. The Touched event fires on any body part. Some games use damage bricks that take only part of your health instead.",
+    "failures": [
+      "Clipping a kill brick with a hand or the edge of your hitbox still kills you -> the Touched event fires on any body part, so keep your whole body clear"
+    ],
+    "variants": [
+      {
+        "setup": "Moving kill bricks",
+        "description": "Kill bricks that move."
+      },
+      {
+        "setup": "Spinning kill bars (spinners)",
+        "description": "Kill bars that rotate."
+      },
+      {
+        "setup": "Disappearing kill bricks",
+        "description": "Kill bricks that disappear."
+      },
+      {
+        "setup": "Timed kill bricks",
+        "description": "Kill bricks that only appear on a timer."
+      },
+      {
+        "setup": "Invisible kill bricks",
+        "description": "Invisible kill bricks in troll obbies."
+      }
+    ]
+  },
+  "related": [
+    "foundations.hitbox",
+    "obstacles.checkpoints"
+  ],
+  "tags": [
+    "hazard",
+    "kill brick",
+    "lava",
+    "obstacle"
+  ],
+  "qa": [
+    {
+      "q": "What is a kill brick?",
+      "a": "A kill brick is a part, usually red or neon like lava, that kills your character as soon as any part of your body touches it."
+    },
+    {
+      "q": "Why did I die when I barely touched the lava?",
+      "a": "Kill bricks use a touch event that fires when any body part, even a hand or the edge of your hitbox, touches them. There is no safe partial touch."
+    }
+  ]
+}

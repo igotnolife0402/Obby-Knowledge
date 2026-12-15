@@ -1,0 +1,48 @@
+{
+  "id": "techniques.gap_jump",
+  "category": "techniques",
+  "name": "Gap jump",
+  "aliases": [
+    "long jump",
+    "max jump",
+    "8 stud jump",
+    "distance jump"
+  ],
+  "summary": "A jump across a wide gap that needs full speed and a jump from the very edge.",
+  "sections": {
+    "recognize": "A wide flat gap, or a gap to a lower platform.",
+    "how_it_works": "With default stats the longest flat gap you can clear is roughly 8 studs. Because the character can stand partly off the edge, you can jump from further out than your feet suggest. Gaps to a lower platform are longer than flat gaps because you are in the air longer.",
+    "when_to_use": "Use it for gaps that need full speed and a jump from the very edge.",
+    "timing": "Get a running start so you are at full WalkSpeed, jump as late as possible from the very edge of the platform, and hold forward the entire jump.",
+    "camera": "Jumping in shift lock and running straight helps keep the path straight."
+  },
+  "steps": [
+    "Back up to get a full-speed run",
+    "Run straight at the gap",
+    "Jump at the very last moment on the edge",
+    "Hold forward the whole time"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "related": [
+    "foundations.movement_physics",
+    "techniques.corner_jump",
+    "techniques.jump_down",
+    "foundations.hitbox"
+  ],
+  "tags": [
+    "gap",
+    "distance",
+    "edge"
+  ],
+  "qa": [
+    {
+      "q": "How do I make long jumps in an obby?",
+      "a": "Run at full speed straight toward the gap, jump at the very last moment from the edge of the platform, and keep holding forward the whole jump. With default stats you can clear roughly 8 studs on flat ground."
+    },
+    {
+      "q": "Why do I keep falling short on long jumps?",
+      "a": "You are probably jumping too early. Jump from the very edge; your character can stand partly over the edge, so you can go further out than you think. Also make sure you are moving at full speed before you jump."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "culture.terminology",
+  "category": "culture",
+  "name": "Obby slang and terms",
+  "aliases": [
+    "obby slang",
+    "glossary",
+    "terms"
+  ],
+  "summary": "A glossary of common obby words used by players.",
+  "sections": {
+    "how_it_works": "Stage: one section between checkpoints. CP: checkpoint. Kill brick / lava: part that kills on touch. Wrap / wraparound: jumping around the edge of a wall. Flick: quick camera turn mid-air or on a truss. Wallhop: jumping off a wall using a camera flick. Headhitter: a ceiling that cuts your jump short. LoF: leap of faith, a blind jump. Clip: going through a wall. Skip: bypassing part of a stage. Speedrun: completing as fast as possible. Tower / citadel / mini tower: tower obby lengths. Soul Crushing: the old name used for top JToH difficulty towers. Troll obby: a deceptive obby. Fling: being launched by physics. Desync: what you see differs from the server. Rage quit: leaving after dying repeatedly. FFA: free for all."
+  },
+  "tags": [
+    "slang",
+    "glossary",
+    "terms"
+  ],
+  "qa": [
+    {
+      "q": "What does LoF mean in an obby?",
+      "a": "LoF means leap of faith: a jump where you cannot see where you will land and have to trust it."
+    },
+    {
+      "q": "What is a headhitter?",
+      "a": "A headhitter is a ceiling above a jump that stops you from jumping to full height, so you must jump flatter or time it differently."
+    },
+    {
+      "q": "What does CP mean in obbies?",
+      "a": "CP means checkpoint."
+    }
+  ]
+}

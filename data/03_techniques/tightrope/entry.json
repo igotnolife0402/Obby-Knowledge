@@ -1,0 +1,48 @@
+{
+  "id": "techniques.tightrope",
+  "category": "techniques",
+  "name": "Tightrope / thin beam",
+  "aliases": [
+    "thin beam",
+    "beam walk",
+    "tightrope walk",
+    "balance"
+  ],
+  "summary": "Walking along a very thin part without falling off.",
+  "sections": {
+    "recognize": "A very thin beam.",
+    "how_it_works": "Thin beams test straight movement. Because the floor check is under the root part, beams narrower than your body still hold you as long as you stay centered.",
+    "inputs": {
+      "pc": "PC uses W A S D to move, Space to jump, right mouse drag or mouse movement in shift lock to turn, and Shift to toggle shift lock.",
+      "mobile": "Mobile uses the left thumbstick and the jump button; there is no reliable built-in shift lock on most mobile setups, so many obbies add an on-screen shift lock button.",
+      "controller": "Controller uses the left stick to move, A (Xbox) or Cross (PlayStation) to jump, and the right stick to turn the camera; there is no default shift lock on controller."
+    },
+    "camera": "Use shift lock and only press forward so the character stays straight. Line the camera up with the beam first.",
+    "failures": [
+      "The beam turns and you turn while moving -> stop and re-align instead of turning while moving"
+    ]
+  },
+  "steps": [
+    "Line up the camera with the beam",
+    "Enable shift lock",
+    "Press only forward",
+    "Stop and re-align at turns"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "related": [
+    "foundations.alignment_keys",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "beam",
+    "balance",
+    "shift lock"
+  ],
+  "qa": [
+    {
+      "q": "How do I walk on thin beams in Roblox?",
+      "a": "Line your camera up with the beam, turn on shift lock, and press only forward so you walk perfectly straight. At turns, stop, re-align, then continue."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "glitches.corner_clip",
+  "category": "glitches",
+  "name": "Corner clip",
+  "aliases": [
+    "cornerclip",
+    "wall clip",
+    "clipping"
+  ],
+  "summary": "Getting your character through a wall at a corner by pressing into it and flicking the camera.",
+  "sections": {
+    "recognize": "The corner where two parts meet, or a thin wall. It works best on thin parts.",
+    "how_it_works": "A corner clip pushes the character through the corner where two parts meet or through a thin wall. A common method: make your character face the corner, turn the camera 180 degrees, then toggle shift lock so the character snaps around while pressed into the corner; part of the body ends up past the wall and physics pushes the rest through.",
+    "camera": "Turn the camera 180 degrees while the character is pressed into the corner, then toggle shift lock.",
+    "failures": [
+      "The clip does not happen on the first try -> it often takes several attempts, so repeat",
+      "Thick walls or no small gaps at corners stop it -> look for thin parts or corners with small gaps"
+    ],
+    "r6_vs_r15": "Mostly associated with R6; mostly done on R6.",
+    "reliability": "Unreliable. Results depend heavily on the game and on physics updates. Builders prevent it with thick walls and no small gaps at corners. The method varies between communities."
+  },
+  "steps": [
+    "Walk into the corner so the character faces it",
+    "Turn the camera 180 degrees",
+    "Toggle shift lock to snap the character around",
+    "Repeat until you clip through"
+  ],
+  "difficulty": 7,
+  "version": "both",
+  "works_in_most_games": false,
+  "considered_cheating": false,
+  "related": [
+    "glitches.emote_clip",
+    "foundations.r6_vs_r15",
+    "glitches.exploits_vs_glitches"
+  ],
+  "tags": [
+    "clip",
+    "corner",
+    "walls"
+  ],
+  "qa": [
+    {
+      "q": "How does corner clipping work in Roblox?",
+      "a": "You press diagonally into a corner or thin wall with shift lock and flick or rotate quickly so part of your body ends up past the wall, then physics pushes the rest of you through. It works best on thin walls and R6 and does not work everywhere."
+    },
+    {
+      "q": "How do I stop players clipping through walls in my obby?",
+      "a": "Make walls thicker (at least a couple of studs), avoid small gaps at corners, and add kill bricks or invisible checks behind walls that should not be passed."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "obstacles.ice",
+  "category": "obstacles",
+  "name": "Ice",
+  "aliases": [
+    "slippery jump",
+    "ice",
+    "low friction"
+  ],
+  "summary": "Jumping on low-friction surfaces where you keep sliding.",
+  "sections": {
+    "recognize": "Parts with the Ice or Glacier material, or custom physical properties with low friction.",
+    "how_it_works": "Ice parts have low friction, so your character slides and cannot stop quickly. You keep sliding after landing.",
+    "when_to_use": "Move in short taps and start slowing early.",
+    "failures": [
+      "Landing on ice with speed carries you off the far edge -> start slowing early and use short taps"
+    ]
+  },
+  "steps": [
+    "Use short taps instead of holding",
+    "Start stopping early",
+    "Aim for the middle of ice platforms"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "tags": [
+    "ice",
+    "friction",
+    "control"
+  ],
+  "qa": [
+    {
+      "q": "How do I control my character on ice in Roblox?",
+      "a": "Use short taps of movement instead of holding keys, start slowing down early, and aim to land in the middle of ice platforms, since you keep sliding after landing."
+    }
+  ]
+}

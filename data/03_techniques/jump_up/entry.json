@@ -1,0 +1,33 @@
+{
+  "id": "techniques.jump_up",
+  "category": "techniques",
+  "name": "Jump to a higher platform",
+  "aliases": [
+    "upward jump",
+    "step up jump",
+    "height jump"
+  ],
+  "summary": "Jumping onto a platform above you, which gives less air time and forward distance.",
+  "sections": {
+    "how_it_works": "With default stats you rise about 7.2 studs, so you can land on platforms up to about 7 studs higher, but the higher the target, the closer it must be. A platform near 7 studs up can only be reached almost straight up, because you land at the very peak. Jumping onto a platform above you gives less air time and forward distance.",
+    "when_to_use": "If the platform is slightly too high, look for a step, a wallhop, or a truss.",
+    "timing": "Jump close to the target, keep holding forward, and land on the near edge."
+  },
+  "difficulty": 2,
+  "version": "both",
+  "related": [
+    "foundations.movement_physics",
+    "techniques.wallhop"
+  ],
+  "tags": [
+    "height",
+    "jump",
+    "physics"
+  ],
+  "qa": [
+    {
+      "q": "How high a platform can I jump onto in Roblox?",
+      "a": "About 7 studs higher than where you stand with default stats. The higher it is, the closer you must be, since you have less air time to move forward."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "techniques.truss_glide",
+  "category": "techniques",
+  "name": "Truss glide",
+  "aliases": [
+    "horizontal truss",
+    "truss slide",
+    "side climb"
+  ],
+  "summary": "Moving sideways along a horizontal truss while climbing it.",
+  "sections": {
+    "recognize": "A horizontal truss.",
+    "how_it_works": "On a horizontal truss, climb onto it with shift lock on and press left or right to move along it. Holding W at the same time keeps you attached so you do not fall off. You can flick off a truss while gliding (see truss flick).",
+    "camera": "Climb onto the truss with shift lock on."
+  },
+  "steps": [
+    "Climb onto the horizontal truss",
+    "Turn on shift lock",
+    "Hold W and press A or D to glide sideways"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "related": [
+    "techniques.truss_flick",
+    "obstacles.trusses_and_ladders"
+  ],
+  "tags": [
+    "truss",
+    "climbing",
+    "sideways"
+  ],
+  "qa": [
+    {
+      "q": "How do you move sideways on a truss?",
+      "a": "On a horizontal truss, turn on shift lock, hold W to stay attached, and press A or D to glide left or right."
+    }
+  ]
+}

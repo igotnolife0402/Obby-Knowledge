@@ -1,0 +1,47 @@
+{
+  "id": "techniques.flick",
+  "category": "techniques",
+  "name": "Flick",
+  "aliases": [
+    "camera flick",
+    "shift lock flick",
+    "air flick"
+  ],
+  "summary": "A sudden camera turn with shift lock that instantly rotates your character mid-air or at an edge.",
+  "sections": {
+    "how_it_works": "With shift lock, your character faces wherever the camera points. Flicking the mouse rotates the character instantly. It is the core motion of wallhops and truss flicks.",
+    "when_to_use": "In obbies a flick is used to change direction mid-air, to make the character's body clear a wall or corner, and to rotate onto a ledge.",
+    "inputs": {
+      "pc": "PC uses W A S D to move, Space to jump, right mouse drag or mouse movement in shift lock to turn, and Shift to toggle shift lock.",
+      "mobile": "Mobile uses the left thumbstick and the jump button; there is no reliable built-in shift lock on most mobile setups, so many obbies add an on-screen shift lock button.",
+      "controller": "Controller uses the left stick to move, A (Xbox) or Cross (PlayStation) to jump, and the right stick to turn the camera; there is no default shift lock on controller."
+    },
+    "timing": "Practice controlling flick size: a 90 degree flick and a 180 degree flick need different mouse distances depending on your sensitivity."
+  },
+  "steps": [
+    "Enable shift lock",
+    "Jump",
+    "Move the mouse sharply to rotate the character",
+    "Return the camera if needed for the landing"
+  ],
+  "difficulty": 5,
+  "version": "both",
+  "related": [
+    "techniques.wallhop",
+    "techniques.ladder_flick",
+    "techniques.truss_flick",
+    "foundations.camera_and_shift_lock"
+  ],
+  "tags": [
+    "flick",
+    "shift lock",
+    "camera",
+    "rotation"
+  ],
+  "qa": [
+    {
+      "q": "What is a flick in Roblox obbies?",
+      "a": "A flick is a fast camera turn with shift lock on. Since your character always faces the camera, a flick instantly rotates you. It is used to change direction mid-air and is the base of wallhops and truss flicks."
+    }
+  ]
+}

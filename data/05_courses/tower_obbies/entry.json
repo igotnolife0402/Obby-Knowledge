@@ -1,0 +1,55 @@
+{
+  "id": "courses.tower_obbies",
+  "category": "courses",
+  "name": "Tower obbies",
+  "aliases": [
+    "towers",
+    "jtoh",
+    "towers of hell",
+    "tower of hell"
+  ],
+  "summary": "Tower obbies are vertical climbs, often with no checkpoints, where one fall can send you back down.",
+  "sections": {
+    "recognize": "A single tall climb split into floors; many floors have kill bricks below them.",
+    "how_it_works": "A tower obby is a single tall climb split into floors. Towers are rated with the named difficulty scale.",
+    "when_to_use": "Because progress is lost on a fall, consistency matters more than speed.",
+    "variants": [
+      {
+        "setup": "Classic tower (Juke's Towers of Hell style)",
+        "description": "No checkpoints: if you fall you lose all progress made since the floor you fell to, and many floors have kill bricks below them."
+      },
+      {
+        "setup": "Tower of Hell",
+        "description": "A separate popular game where random floor sections are generated each round with a timer, and items like speed or gravity coils can be bought."
+      },
+      {
+        "setup": "Mini tower",
+        "description": "A shorter tower, usually 3 to 5 floors."
+      },
+      {
+        "setup": "Citadel",
+        "description": "A very long tower."
+      }
+    ]
+  },
+  "related": [
+    "courses.difficulty_scale",
+    "techniques.wraparound",
+    "techniques.wallhop"
+  ],
+  "tags": [
+    "towers",
+    "jtoh",
+    "genre"
+  ],
+  "qa": [
+    {
+      "q": "What is a tower obby?",
+      "a": "A tower obby is a vertical obstacle course split into floors that you climb to the top. Many have no checkpoints, so falling can lose a lot of progress."
+    },
+    {
+      "q": "Why are tower obbies hard?",
+      "a": "Most have no checkpoints, so one mistake can drop you down several floors. Their jumps also get harder the higher you go."
+    }
+  ]
+}
