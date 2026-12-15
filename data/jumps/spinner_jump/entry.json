@@ -1,0 +1,30 @@
+{
+  "id": "jumps.spinner_jump",
+  "category": "jumps",
+  "name": "Spinner jump",
+  "aliases": [
+    "spinner",
+    "rotating bar",
+    "kill spinner"
+  ],
+  "summary": "Jumping over or timing around a rotating kill bar.",
+  "details": "A spinner is a rotating bar, often a kill brick, sweeping across a platform. Either jump straight up just before it reaches you so it passes under your feet, or move through the gap after it passes. Tall spinners need a well-timed jump at the peak. Some spinners are on rotating platforms that also carry you.",
+  "steps": [
+    "Watch the spinner's speed",
+    "Jump just before the bar reaches you",
+    "Land after it passes"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "tags": [
+    "spinner",
+    "timing",
+    "hazard"
+  ],
+  "qa": [
+    {
+      "q": "How do I get past spinners in an obby?",
+      "a": "Watch the spinner's speed, then jump just before the bar reaches you so it passes under your feet, or follow behind it after it passes."
+    }
+  ]
+}

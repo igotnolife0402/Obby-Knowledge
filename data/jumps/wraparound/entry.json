@@ -1,0 +1,64 @@
+{
+  "id": "jumps.wraparound",
+  "category": "jumps",
+  "name": "Wraparound",
+  "aliases": [
+    "wrap",
+    "wrap around",
+    "wrap-around",
+    "wraparound jump",
+    "wrap jump",
+    "wall wrap",
+    "corner wrap",
+    "air wrap"
+  ],
+  "summary": "A jump where a wall blocks the straight path, so you jump out past the wall's side edge and curve around it in mid-air to land on the platform behind it.",
+  "details": "WHAT IT IS: A wraparound puts a wall (or pillar) across the route so the next platform sits behind it. The wall is usually taller than the default jump height of about 7.2 studs, so you cannot go over it, and it usually sticks out past the edge of your platform, so you cannot simply walk around it. You must leave the platform, move outward past the wall's vertical side edge, cross behind it and steer back in to the landing, all in one jump. The air path is a C or U shape that hugs the wall's edge.\n\nWHY IT IS POSSIBLE: Roblox characters have full air control by default. Whatever direction you hold in mid-air, you move that way at full WalkSpeed (16 studs/s by default), and you can change direction instantly. So a jump is not a fixed arc: you can draw a bent path in the air. The limit is air time. A flat default jump lasts about 0.54 s, which is about 8.7 studs of total path at 16 studs/s. The whole bent path (out past the edge, across the wall's thickness, back in to the landing) has to fit inside that. A bent path is longer than a straight one, which is why wraps feel shorter than they look. A rough budget: path length is about (overhang + clearance) going out, plus (wall thickness + your body depth) going across, plus whatever distance back in the landing needs. Example with defaults: a 1-stud-thick wall that overhangs your platform by 2 studs, with the landing directly behind it, needs roughly 2.5 + 2 + 2.5 = about 7 studs of path if you turn sideways, which fits. The same wall overhanging by 4 studs needs about 11 studs and is impossible on a flat jump without more speed or a lower landing. Cutting the corners diagonally instead of moving in straight lines shortens the path, and a landing lower than the takeoff adds air time and therefore path (10 studs lower gives about 0.67 s, about 10.7 studs).\n\nTHE HITBOX DECIDES THE CLEARANCE: Walls are touched by the real body parts. An R6 character is about 4 studs wide with arms (torso 2 wide plus two 1-wide arms) but only 1 stud deep. If you face the wall while passing its edge, your 4-stud width runs along the wall, so your centre must be about 2 studs past the edge or an arm catches it. If you are turned side-on (shoulder pointing at the wall, facing along it) only your 1-stud depth matters, so about 0.5 studs of clearance is enough. This is the main reason good players use shift lock or a flick for wraps: rotating the body side-on at the moment it passes the edge makes the wrap much tighter. R15 bodies are a similar size but vary with avatar scale, and their rounder limbs can graze corners differently.\n\nINPUTS - PC (keyboard and mouse): Standard method with shift lock (Shift toggles it, if the game allows it). Stand at the edge of your platform beside the wall, on the side the wall overhangs. Point the camera roughly along the wall toward the gap, so the character faces past the wall's edge. Press Space at the very edge while holding W. In the air, keep W held and either hold A or D toward the wall, or smoothly turn the mouse toward the landing so forward bends around the corner. Because shift lock makes the character face the camera, the mouse turn also rotates the body, which handles the side-on clearance. Without shift lock: the character faces the direction it moves, so you steer with W plus A/D and the camera is held still; this works for easy wraps but the body turns to face the movement, often catching the wall with an arm on tight wraps. First person works the same as shift lock and gives a clearer view of the edge, but you cannot see your own body.\n\nINPUTS - mobile (touch): Movement is the left thumbstick and the jump button is on the right. Movement is relative to the camera, so set the camera angle before jumping, because turning the camera mid-air needs a second finger dragging on empty screen while the thumb keeps steering. Most mobile players steer the wrap purely with the thumbstick: push out past the edge, then sweep the stick around toward the landing in one smooth arc. Shift lock is only available on mobile on some setups. Mobile wraps are harder because the stick sweep is less precise than keys and the jump thumb has to come off the camera.\n\nINPUTS - controller: Left stick moves, A (Xbox) or Cross (PlayStation) jumps, right stick turns the camera. Sweep the left stick around the corner like on mobile, or hold forward and turn the right stick to bend the path if the game supports a shift-lock style camera.\n\nTIMING: Jump as late as possible, at the very edge. Your standing position can hang well past the edge because the character is held up by a floor check under the HumanoidRootPart, so jumping from the outermost point saves path length. Start bending back toward the landing only after your body has passed the wall's plane. Turning in too early hits the wall's side; turning too late overshoots the landing, which is fatal on a thin landing. On a flat jump the peak is at about 0.27 s; most wraps are already behind the wall at or just after the peak.\n\nCAMERA: The wall blocks your view of the landing, and when you stand against it the camera collides with it and zooms in close, which hides the route. Before jumping, rotate the camera to see past the edge (from slightly above and to the outside of the wall is best) and zoom out. Turning the camera mid-air also changes which way forward points, because movement is relative to the camera.\n\nLEFT VS RIGHT: The same wrap is a left-hand wrap or a right-hand wrap depending on which side of the wall it goes around. Many players are noticeably better at one direction; on PC that often matches which strafe key and mouse direction feels natural.\n\nHOW TO RECOGNISE ONE (for vision and labelling): A large upright part (wall, usually 6 to 20 studs wide, 8 to 20+ studs tall, 1 to 2 studs thick) standing across the route at or near the edge of the current platform; the next platform, beam or truss partly or fully hidden behind it; empty space or kill bricks below the edge; often a thin ledge or beam running past the wall's side. From the player's camera the wall fills much of the view. Not a wraparound: a wall with nothing reachable behind it (decoration or a boundary), a gap with no blocker (normal or corner jump), or a truss directly behind a wall that you climb rather than land on (see truss wraparound and truss flick).\n\nDIFFICULTY: Set mostly by how far the wall overhangs the platform, how thin the landing is, whether there is a ledge to stand on, and whether the wall or nearby parts kill on touch. Easy wraps (small overhang, wide landing) appear in casual obbies; wraps with large overhang and a 1-stud landing are a staple of hard tower floors.\n\nCOMMON FAILURES: releasing W mid-air (horizontal movement stops almost instantly and you drop); arm or shoulder snagging the corner (you lose all speed and slide down the wall); jumping too early from the platform (lost path length); turning in too early; overshooting a thin landing; the camera being pushed in by the wall so you misjudge the edge; changed game physics (higher WalkSpeed makes wraps longer but less precise; lower gravity gives more air time).",
+  "steps": [
+    "Walk to the edge of your platform on the side where the wall overhangs",
+    "Rotate the camera to see past the wall's edge and zoom out",
+    "Turn on shift lock if the game allows it (Shift on PC)",
+    "Face diagonally past the wall's corner, toward the open air beside it",
+    "Hold forward and jump from the very edge",
+    "Keep holding forward; once your body passes the wall's plane, strafe or turn the camera toward the landing",
+    "Turn side-on as you pass the corner so your arm does not catch it",
+    "Straighten out and stop on the landing"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "Difficulty ranges from about 2 to 9 depending on overhang, landing width and kill bricks; 4 is a typical medium wrap. The path-length figures assume default WalkSpeed 16, Gravity 196.2 and JumpHeight 7.2, and treat the default jump as about 0.54 s of air time; they are approximations. The hitbox clearance numbers use the R6 sizes (torso 2 x 2 x 1, arms 1 x 2 x 1); R15 sizes vary with avatar scale. Shift lock availability on mobile depends on the game and the device setup.",
+  "tags": [
+    "wraparound",
+    "wrap",
+    "shift lock",
+    "air control",
+    "camera",
+    "hitbox",
+    "tower obby",
+    "visual identification"
+  ],
+  "qa": [
+    {
+      "q": "What is a wraparound in an obby?",
+      "a": "A jump where a wall blocks the straight path to the next platform. You jump out past the wall's side edge and curve around it in mid-air to land on the platform behind it."
+    },
+    {
+      "q": "How do you do a wraparound on PC?",
+      "a": "Stand at the very edge beside the wall, zoom out and angle the camera to see past it, and turn on shift lock. Face diagonally past the wall's corner, hold W and press Space at the edge. Keep holding W, and once you are past the wall, turn the mouse (or hold A/D) toward the landing so your path bends around the corner."
+    },
+    {
+      "q": "Why do I keep hitting the wall on wraparounds?",
+      "a": "Usually your arm or shoulder catches the corner. An R6 character is about 4 studs wide with arms but only 1 stud deep, so facing the wall as you pass it needs about 2 studs of clearance. Turn side-on with shift lock as you pass the edge, and don't start curving in until your body is past the wall."
+    },
+    {
+      "q": "How do you do wraparounds on mobile?",
+      "a": "Set the camera before you jump, because turning it mid-air needs a second finger. Then jump at the edge and sweep the movement thumbstick in a smooth arc: out past the wall's edge first, then around toward the landing."
+    },
+    {
+      "q": "Why is my wraparound too short?",
+      "a": "A bent path is longer than a straight one, and a default jump only gives about 8.7 studs of total path. Jump from the very edge, never let go of forward, cut the corner diagonally instead of moving out and back in straight lines, and turn in as soon as you clear the wall."
+    }
+  ]
+}

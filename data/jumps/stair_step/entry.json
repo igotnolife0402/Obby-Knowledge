@@ -1,0 +1,25 @@
+{
+  "id": "jumps.stair_step",
+  "category": "jumps",
+  "name": "Step-up",
+  "aliases": [
+    "walk up ledge",
+    "stair walk",
+    "stepping"
+  ],
+  "summary": "Walking up small ledges without jumping because the Humanoid steps up automatically.",
+  "details": "The Humanoid can step up onto small ledges and stairs without jumping, because it keeps the character at hip height above whatever the floor check finds. Small raised parts can be walked onto directly. This also means you sometimes get pulled up onto edges you only clipped. How high you can step depends on the rig and its hip height.",
+  "difficulty": 1,
+  "version": "both",
+  "tags": [
+    "stairs",
+    "step",
+    "humanoid"
+  ],
+  "qa": [
+    {
+      "q": "Why can I walk up small blocks without jumping?",
+      "a": "The Humanoid keeps your character at hip height above the ground it detects, so it steps up onto small ledges and stairs automatically."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "glitches.wallhop_mechanism",
+  "category": "glitches",
+  "name": "Wallhop (mechanism)",
+  "aliases": [
+    "wall hop glitch",
+    "wall jump glitch"
+  ],
+  "summary": "Wallhops work because a camera flick briefly makes the Humanoid detect a wall as ground, allowing a jump.",
+  "details": "Roblox characters can only jump while the Humanoid thinks it is standing on something. During a roughly 45 degree shift lock turn against a wall edge, done on the way down from a jump, the character's body rotates into the wall and the ground check can briefly register the wall, so the Humanoid allows a new jump. Repeating this climbs walls. It is not a hack: it uses only normal controls, which is why many tower obbies accept it and some are designed around it. Others treat it as a skip. How easy it is depends on the wall's shape, the rig, frame rate and Roblox physics updates.",
+  "steps": [
+    "Shift lock on, face the wall edge",
+    "Jump into the wall",
+    "On the way down, turn the camera about 45 degrees",
+    "Jump during the turn, then turn back"
+  ],
+  "difficulty": 8,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "notes": "Allowed in many tower communities; banned as a skip in some games.",
+  "tags": [
+    "wallhop",
+    "flick",
+    "ground check"
+  ],
+  "qa": [
+    {
+      "q": "Why does wallhopping work in Roblox?",
+      "a": "During a shift lock flick against a wall, your body rotates into the wall and the Humanoid's ground check can briefly detect it as ground, so it allows another jump. It uses only normal controls."
+    },
+    {
+      "q": "Is wallhopping a glitch or a cheat?",
+      "a": "It is a movement glitch that uses only normal controls, not an exploit. Many tower obbies allow it, but some games treat it as an unintended skip."
+    }
+  ]
+}

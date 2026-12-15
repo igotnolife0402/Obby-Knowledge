@@ -1,0 +1,30 @@
+{
+  "id": "jumps.conveyor_jump",
+  "category": "jumps",
+  "name": "Conveyor jump",
+  "aliases": [
+    "conveyor",
+    "moving floor",
+    "belt jump"
+  ],
+  "summary": "Jumping on or from conveyors that push your character.",
+  "details": "Conveyors use AssemblyLinearVelocity on an anchored part to push anything standing on it. Walking with a conveyor adds its speed to yours, letting you jump further. Walking against it slows you down. Jumping off a conveyor keeps some of its push for the start of the jump. Read the conveyor's direction (often shown by texture or arrows) before committing.",
+  "steps": [
+    "Find which way the conveyor moves",
+    "Use it to gain speed if it moves your way",
+    "Jump from the edge and steer for the push"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "tags": [
+    "conveyor",
+    "moving",
+    "momentum"
+  ],
+  "qa": [
+    {
+      "q": "How do conveyors work in Roblox obbies?",
+      "a": "A conveyor is a part with a velocity set so it pushes anything standing on it. Walking with it makes you faster and lets you jump further; walking against it slows you down."
+    }
+  ]
+}

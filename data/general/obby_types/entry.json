@@ -1,0 +1,26 @@
+{
+  "id": "general.obby_types",
+  "category": "general",
+  "name": "Types of obbies",
+  "aliases": [
+    "obby genres",
+    "obby formats"
+  ],
+  "summary": "Obbies come in several formats: stage, tower, difficulty chart, troll, escape, speedrun, and themed obbies.",
+  "details": "Stage obby: many short numbered stages, each with a checkpoint, often 50 to 1000+ stages. Tower obby: one continuous climb up a tower, usually with few or no checkpoints, so a fall can cost a lot of progress (the Juke's Towers of Hell style). Difficulty chart obby (DCO): stages grouped by color-coded difficulty that rises as you go. Troll obby: deliberately deceptive, with fake floors, invisible kill parts and jump scares. Escape obby: a story theme such as escaping a prison, school or grandma's house, with obstacles along the way. Speedrun obby: short stages built to be completed as fast as possible, often with timers and leaderboards. Mega obby / easy obby: huge counts of simple stages. Many games also sell skip-stage passes, speed coils and gravity coils.",
+  "tags": [
+    "basics",
+    "genre",
+    "formats"
+  ],
+  "qa": [
+    {
+      "q": "What kinds of obbies are there in Roblox?",
+      "a": "The main kinds are stage obbies (numbered stages with checkpoints), tower obbies (one long climb with few or no checkpoints), difficulty chart obbies (stages that get harder by color tier), troll obbies (fake and trick obstacles), escape obbies (story-themed escapes), and speedrun obbies (timed short stages)."
+    },
+    {
+      "q": "What is a difficulty chart obby?",
+      "a": "A difficulty chart obby, or DCO, groups stages into color-coded difficulty tiers, starting very easy and getting harder the further you go."
+    }
+  ]
+}

@@ -6,20 +6,39 @@ A structured dataset of Roblox obby (obstacle course) knowledge, organized by ca
 
 ```
 data/
-  general/general.jsonl      core concepts, mechanics, physics numbers, difficulty scales, building
-  jumps/jumps.jsonl          every type of jump and movement technique
-  glitches/glitches.jsonl    glitches, clips and exploits-adjacent tricks (with legitimacy notes)
+  general/                   core concepts, mechanics, physics numbers, difficulty scales, building
+  jumps/                     every type of jump and movement technique
+  glitches/                  glitches, clips and exploits-adjacent tricks (with legitimacy notes)
+    <slug>/                  one folder per entry, e.g. data/jumps/wraparound/
+      entry.json             the entry itself
+      images/                pictures of it (optional)
+        side_view.png        an image
+        side_view.txt        its description (same name, .txt)
 docs/roblox_foundations.txt  reference for every physics number, unit, control and camera fact
 schema/entry.schema.json     the shape every entry follows
 scripts/build.py             validates all data and builds the training files
 dist/                        generated output (do not edit by hand)
-  obby_knowledge.jsonl       every entry, flat
+  obby_knowledge.jsonl       every entry, flat, with its image paths and descriptions
   obby_qa.jsonl              question/answer pairs in chat format
+  obby_images.jsonl          one row per image: image path, description, entry id and summary
+```
+
+## Adding images
+
+1. Open the entry's folder, e.g. `data/jumps/wraparound/images/`.
+2. Drop in an image (`.png`, `.jpg`, `.jpeg`, `.webp` or `.gif`) with a clear name, e.g. `top_view.png`.
+3. Next to it, make a text file with the same name, `top_view.txt`, describing what the image shows: the setup, where the player is, what the correct path or input is. Write it the way you would explain the picture to someone who cannot see it.
+4. Run `python scripts/build.py`. It fails if an image has no description.
+
+Instead of a `.txt` file, a description can also go in `entry.json`:
+
+```json
+"images": [{"file": "top_view.png", "description": "Top-down view of a right-hand wraparound..."}]
 ```
 
 ## Entry format
 
-One JSON object per line (JSONL). Required fields:
+Each entry is one `entry.json` file. Its `id` must be `<category>.<folder name>`, e.g. `data/jumps/wraparound/entry.json` has id `jumps.wraparound`. Required fields:
 
 | field | meaning |
 |---|---|
@@ -32,7 +51,7 @@ One JSON object per line (JSONL). Required fields:
 | `tags` | search / filter words |
 | `qa` | list of `{q, a}` training pairs |
 
-Optional: `steps` (how to do it), `difficulty` (1-10), `version` (`R6`, `R15`, `both`), `works_in_most_games`, `considered_cheating`, `notes`.
+Optional: `steps` (how to do it), `difficulty` (1-10), `version` (`R6`, `R15`, `both`), `works_in_most_games`, `considered_cheating`, `notes`, `images` (list of `{file, description}`).
 
 ## Building the dataset
 
@@ -40,13 +59,14 @@ Optional: `steps` (how to do it), `difficulty` (1-10), `version` (`R6`, `R15`, `
 python scripts/build.py
 ```
 
-Validates every entry (required fields, unique ids, category matches folder) and writes `dist/`.
+Validates every entry (required fields, unique ids, id matches its folder, every image has a description) and writes `dist/`.
 
-## Adding a new category
+## Adding an entry or a new category
 
-1. Make `data/<category>/<category>.jsonl`.
-2. Add entries with `id` starting `<category>.` and `category` set to `<category>`.
-3. Run `python scripts/build.py`.
+1. Make the folder `data/<category>/<slug>/` (a new category is just a new `<category>` folder).
+2. Put `entry.json` in it with `id` = `<category>.<slug>` and `category` = `<category>`.
+3. Add an `images/` folder if you have pictures.
+4. Run `python scripts/build.py`.
 
 Planned categories: obstacles, building/scripting, famous games and towers, speedrunning, terminology/slang.
 

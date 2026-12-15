@@ -16,6 +16,14 @@
     "works_in_most_games": { "type": "boolean" },
     "considered_cheating": { "type": "boolean" },
     "notes": { "type": "string" },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "properties": { "file": { "type": "string" }, "description": { "type": "string" } }
+      }
+    },
     "tags": { "type": "array", "items": { "type": "string" } },
     "qa": {
       "type": "array",

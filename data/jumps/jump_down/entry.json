@@ -1,0 +1,25 @@
+{
+  "id": "jumps.jump_down",
+  "category": "jumps",
+  "name": "Jump to a lower platform",
+  "aliases": [
+    "drop jump",
+    "downward jump",
+    "long drop"
+  ],
+  "summary": "Jumping to a lower platform gives extra air time so longer gaps are possible.",
+  "details": "Falling further keeps you in the air longer. Example with default stats: a platform 10 studs lower gives about 0.27 s up plus about 0.4 s down, around 0.67 s total, so about 10.7 studs of horizontal travel at 16 studs/s, compared with about 8.7 studs on flat ground. Falls do not hurt by default, but you gain speed quickly (98 studs/s after half a second), so overshooting is a common mistake.",
+  "difficulty": 2,
+  "version": "both",
+  "tags": [
+    "drop",
+    "distance",
+    "physics"
+  ],
+  "qa": [
+    {
+      "q": "Can I jump further if the platform is lower?",
+      "a": "Yes. A lower landing gives more air time. With default stats a platform 10 studs lower lets you travel about 10.7 studs instead of about 8.7 on flat ground."
+    }
+  ]
+}

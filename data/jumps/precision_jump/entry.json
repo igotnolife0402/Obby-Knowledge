@@ -1,0 +1,31 @@
+{
+  "id": "jumps.precision_jump",
+  "category": "jumps",
+  "name": "Precision jump",
+  "aliases": [
+    "small part jump",
+    "tiny platform jump",
+    "pixel jump"
+  ],
+  "summary": "A jump onto a very small part where you must land and stop exactly.",
+  "details": "Precision jumps land on small parts such as 1x1 stud blocks, poles or thin beams. Tips: use shift lock or first person to line up exactly, jump with less run-up so you do not overshoot, and release forward (or tap backward) right before landing to stop on the part. Because the floor check comes from under the root part, you only need the center of your character above the part. Short taps of forward give more control than holding. Inputs: PC uses W A S D to move, Space to jump, right mouse drag or mouse movement in shift lock to turn, and Shift to toggle shift lock. Mobile uses the left thumbstick and the jump button; there is no reliable built-in shift lock on most mobile setups, so many obbies add an on-screen shift lock button. Controller uses the left stick to move, A (Xbox) or Cross (PlayStation) to jump, and the right stick to turn the camera; there is no default shift lock on controller.",
+  "steps": [
+    "Line up straight with shift lock or first person",
+    "Use a short run-up",
+    "Jump and tap forward instead of holding",
+    "Release forward just before landing"
+  ],
+  "difficulty": 4,
+  "version": "both",
+  "tags": [
+    "precision",
+    "small parts",
+    "control"
+  ],
+  "qa": [
+    {
+      "q": "How do I land on tiny parts in an obby?",
+      "a": "Line up exactly using shift lock or first person, use only a short run-up, tap forward instead of holding it, and let go of forward right before landing so you stop on the part. Only the center of your character needs to be above it."
+    }
+  ]
+}

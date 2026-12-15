@@ -1,0 +1,28 @@
+{
+  "id": "glitches.desync",
+  "category": "glitches",
+  "name": "Desync and lag deaths",
+  "aliases": [
+    "lag",
+    "ping death",
+    "rubber band",
+    "desync"
+  ],
+  "summary": "Network lag makes what you see differ from the server, causing deaths or teleports back.",
+  "details": "Your character's movement is simulated on your device and sent to the server, but moving obstacles and kill bricks may be controlled by the server. With high ping you might see a platform in one place while the server has it elsewhere, so you fall through or die to a kill brick that looked far away. Rubber-banding is when the server corrects your position. Builders reduce this by animating moving obstacles on the client, or making them predictable.",
+  "difficulty": 1,
+  "version": "both",
+  "works_in_most_games": true,
+  "considered_cheating": false,
+  "tags": [
+    "lag",
+    "network",
+    "desync"
+  ],
+  "qa": [
+    {
+      "q": "Why did I die to a kill brick that I did not touch?",
+      "a": "Probably lag desync: with high ping, the server's position for a moving obstacle can differ from what you see, so you touch it on the server even though it looked far away on your screen."
+    }
+  ]
+}

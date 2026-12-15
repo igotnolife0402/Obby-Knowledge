@@ -1,0 +1,30 @@
+{
+  "id": "jumps.truss_jump",
+  "category": "jumps",
+  "name": "Truss jump",
+  "aliases": [
+    "truss hop",
+    "jump off truss",
+    "truss to truss"
+  ],
+  "summary": "Jumping off a truss to reach another truss or a platform.",
+  "details": "While climbing a truss, pressing jump pushes you backward away from the truss. To reach a platform behind you, climb to the right height and jump. To reach a platform to the side, turn the camera (with shift lock) so the jump direction points where you want before jumping. Truss-to-truss jumps chain climbs. At the top of a truss you can jump while still climbing to get a bit more height before landing on the platform above.",
+  "steps": [
+    "Climb to the needed height",
+    "Aim the camera in the direction you want to go",
+    "Press jump and steer in the air"
+  ],
+  "difficulty": 3,
+  "version": "both",
+  "tags": [
+    "truss",
+    "climbing",
+    "jump"
+  ],
+  "qa": [
+    {
+      "q": "How do I jump off a truss in Roblox?",
+      "a": "While climbing, press jump. You get pushed away from the truss. Aim with your camera and movement keys to steer toward the platform you want."
+    }
+  ]
+}

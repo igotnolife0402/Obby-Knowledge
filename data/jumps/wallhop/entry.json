@@ -1,0 +1,41 @@
+{
+  "id": "jumps.wallhop",
+  "category": "jumps",
+  "name": "Wallhop",
+  "aliases": [
+    "wall hop",
+    "wall jump",
+    "wallhopping",
+    "wall hopping",
+    "whop"
+  ],
+  "summary": "A trick that lets you jump again off the corner or edge of a wall by turning the camera about 45 degrees mid-air with shift lock.",
+  "details": "A wallhop gives you a second jump from a wall, so you can climb to a ledge that is too high for one jump. Face the wall (usually where two walls meet or at a wall edge) and jump into it. On the way down, when your feet are roughly at the edge or intersection of the walls, turn the camera about 45 degrees with shift lock (or first person), press jump, and turn back. The turn swings the character's body into the wall and the Humanoid's floor check briefly finds it, so a jump is allowed. PC: mouse flick or tap the alignment keys (comma then period) while holding W; the keys give a consistent 45 degree turn. Mobile: a fast swipe on the camera with a custom shift lock button; hard. Controller: right stick turn; very hard without shift lock. Variants include sideways wallhops and headhitter wallhops. Timing, angle and success rate depend on wall shape, rig, frame rate and physics updates.",
+  "steps": [
+    "Turn on shift lock",
+    "Face the wall edge and jump into it",
+    "On the way down, as your feet reach the wall edge, turn the camera about 45 degrees",
+    "Press jump during the turn",
+    "Turn back and repeat to keep climbing"
+  ],
+  "difficulty": 8,
+  "version": "both",
+  "works_in_most_games": true,
+  "notes": "Some games allow wallhops, others count them as skips. Variants (sideways, headhitter) need different angles.",
+  "tags": [
+    "wallhop",
+    "flick",
+    "advanced",
+    "height"
+  ],
+  "qa": [
+    {
+      "q": "How do you wallhop in Roblox?",
+      "a": "Turn on shift lock, jump into the edge of a wall, then quickly flick your camera away and back and press jump as your body presses against the wall. The game briefly treats the wall as ground and lets you jump again."
+    },
+    {
+      "q": "Is wallhopping allowed in obbies?",
+      "a": "It depends on the game. Some towers are designed around wallhops, while others consider them unintended skips. Check the game's rules."
+    }
+  ]
+}

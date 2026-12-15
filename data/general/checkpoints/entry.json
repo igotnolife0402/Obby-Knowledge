@@ -1,0 +1,29 @@
+{
+  "id": "general.checkpoints",
+  "category": "general",
+  "name": "Checkpoints",
+  "aliases": [
+    "spawns",
+    "stages",
+    "save points",
+    "spawn locations"
+  ],
+  "summary": "Checkpoints save your progress so you respawn there after dying.",
+  "details": "A checkpoint is a part you touch to set your respawn point. In most stage obbies it also raises your Stage value on the leaderboard (leaderstats). Builders usually make them with SpawnLocation parts tied to Teams, or with a script that stores the player's stage number and moves the character to the matching checkpoint on respawn. Good obbies save stage progress with DataStores so it survives leaving the game. Tower obbies often have no checkpoints at all, which is what makes them hard. Touching a checkpoint for an earlier stage normally should not lower your progress; a well made script only updates the stage if the new number is higher.",
+  "tags": [
+    "checkpoint",
+    "progress",
+    "respawn",
+    "building"
+  ],
+  "qa": [
+    {
+      "q": "How do checkpoints work in an obby?",
+      "a": "When you touch a checkpoint, the game saves it as your respawn point and usually increases your stage number. If you die, you respawn at the last checkpoint you reached instead of the start."
+    },
+    {
+      "q": "Why does touching an old checkpoint not reset my stage?",
+      "a": "Good checkpoint scripts only save a checkpoint if its stage number is higher than the one you already have, so going back does not lose progress."
+    }
+  ]
+}

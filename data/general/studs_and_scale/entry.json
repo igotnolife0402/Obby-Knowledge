@@ -1,0 +1,31 @@
+{
+  "id": "general.studs_and_scale",
+  "category": "general",
+  "name": "Studs and real-life scale",
+  "aliases": [
+    "stud",
+    "studs",
+    "roblox units",
+    "stud to meters",
+    "stud to feet"
+  ],
+  "summary": "A stud is Roblox's unit of length; officially 1 stud = 28 cm.",
+  "details": "Every size, distance and speed in Roblox is measured in studs, named after the bumps on old Roblox bricks spaced 1 stud apart. The current official Roblox scale is 1 stud = 0.28 m (1 m is about 3.57 studs, 1 ft is about 1.09 studs), which makes a default 5 stud character about 1.4 m tall. An older convention of 1 stud = 5 cm is still common on forums and wikis; it is where the default gravity of 196.2 comes from (196.2 x 0.05 = 9.81 m/s^2, Earth gravity), but it is outdated. Useful sizes: R6 character 5 studs tall and about 2 wide, default new Part 4 x 1 x 2, default SpawnLocation 12 x 1 x 12, easy obby gaps 3 to 6 studs, hard default-stat gaps 7 to 8+ studs (limit about 8.7).",
+  "notes": "Roblox lets creators use their own stud interpretation as long as it is consistent; 0.28 m is the official avatar scale.",
+  "tags": [
+    "units",
+    "stud",
+    "scale",
+    "physics"
+  ],
+  "qa": [
+    {
+      "q": "How long is a stud in Roblox in real life?",
+      "a": "Officially 1 stud = 28 cm (0.28 m). The old 5 cm figure is outdated but still appears online."
+    },
+    {
+      "q": "How tall is a Roblox character in studs?",
+      "a": "An R6 character is 5 studs tall (about 1.4 m at 28 cm per stud) and about 2 studs wide. R15 is similar but varies with body scale."
+    }
+  ]
+}

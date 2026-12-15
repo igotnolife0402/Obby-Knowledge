@@ -1,0 +1,28 @@
+{
+  "id": "general.difficulty_scale",
+  "category": "general",
+  "name": "Obby difficulty scale",
+  "aliases": [
+    "difficulty chart",
+    "jtoh difficulties",
+    "tower difficulties"
+  ],
+  "summary": "Tower obbies use a named difficulty scale from Effortless up to Catastrophic and beyond.",
+  "details": "The most widely used obby difficulty scale comes from the tower obby community (Juke's Towers of Hell and similar games). In order: Effortless, Easy, Medium, Hard, Difficult, Challenging, Intense, Remorseless, Insane, Extreme, Terrifying, Catastrophic. Higher unofficial tiers such as Horrific and Unreal are used for extremely hard community towers. Each tier is usually split into sub-levels such as bottom, low, mid, high and peak. Many difficulty chart obbies use the same names and colors. Lower tiers are mostly simple gaps and trusses; middle tiers add wraparounds, precise jumps and timing; top tiers demand frame-tight flicks, wallhops and long chains with no mistakes.",
+  "tags": [
+    "difficulty",
+    "towers",
+    "jtoh",
+    "scale"
+  ],
+  "qa": [
+    {
+      "q": "What is the order of obby difficulties?",
+      "a": "The common tower scale goes: Effortless, Easy, Medium, Hard, Difficult, Challenging, Intense, Remorseless, Insane, Extreme, Terrifying, Catastrophic. Community towers also use higher tiers like Horrific and Unreal."
+    },
+    {
+      "q": "Which is harder, Remorseless or Insane?",
+      "a": "Insane is harder. The order is Intense, then Remorseless, then Insane, then Extreme."
+    }
+  ]
+}
