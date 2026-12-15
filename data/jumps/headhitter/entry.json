@@ -26,5 +26,8 @@
       "q": "How do I do headhitter jumps?",
       "a": "Get full speed and jump right at the very edge. The ceiling cuts your jump short, so you have less airtime than normal and cannot afford to jump early. Keep holding forward until you land."
     }
+  ],
+  "related": [
+    "mechanics.movement_physics"
   ]
 }

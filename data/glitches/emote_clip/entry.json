@@ -29,5 +29,9 @@
       "q": "What is a laugh clip in Roblox?",
       "a": "A laugh clip is when you stand against a thin wall and use the laugh emote (/e laugh). The animation moves your body into the wall and can push you through it. It depends on the rig and wall thickness and does not work in every game."
     }
+  ],
+  "related": [
+    "glitches.corner_clip",
+    "mechanics.r6_vs_r15"
   ]
 }

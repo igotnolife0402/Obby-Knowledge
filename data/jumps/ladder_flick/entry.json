@@ -34,5 +34,10 @@
       "q": "What is the difference between a ladder flick and a truss flick?",
       "a": "A ladder flick is done on a ladder by flicking the camera fast and jumping. A truss flick is done on a truss by turning the camera about 90 degrees first, then toggling shift lock and jumping at the same time."
     }
+  ],
+  "related": [
+    "jumps.truss_flick",
+    "jumps.flick",
+    "obstacles.trusses_and_ladders"
   ]
 }

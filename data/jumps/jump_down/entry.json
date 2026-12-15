@@ -21,5 +21,9 @@
       "q": "Can I jump further if the platform is lower?",
       "a": "Yes. A lower landing gives more air time. With default stats a platform 10 studs lower lets you travel about 10.7 studs instead of about 8.7 on flat ground."
     }
+  ],
+  "related": [
+    "mechanics.movement_physics",
+    "jumps.walk_off"
   ]
 }

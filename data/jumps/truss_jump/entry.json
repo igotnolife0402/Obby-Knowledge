@@ -26,5 +26,9 @@
       "q": "How do I jump off a truss in Roblox?",
       "a": "While climbing, press jump. You get pushed away from the truss. Aim with your camera and movement keys to steer toward the platform you want."
     }
+  ],
+  "related": [
+    "jumps.truss_flick",
+    "obstacles.trusses_and_ladders"
   ]
 }

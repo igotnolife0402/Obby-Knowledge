@@ -21,5 +21,8 @@
       "q": "When should I walk off instead of jumping?",
       "a": "When the target is directly below or close under you, when a low ceiling blocks jumping, or when a jump would overshoot the landing."
     }
+  ],
+  "related": [
+    "jumps.jump_down"
   ]
 }

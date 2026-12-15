@@ -24,5 +24,10 @@
       "q": "Why are tower obbies hard?",
       "a": "Most have no checkpoints, so one mistake can drop you down several floors. Their jumps also get harder the higher you go."
     }
+  ],
+  "related": [
+    "general.difficulty_scale",
+    "jumps.wraparound",
+    "jumps.wallhop"
   ]
 }

@@ -24,5 +24,9 @@
       "q": "Why did I die to a kill brick that I did not touch?",
       "a": "Probably lag desync: with high ping, the server's position for a moving obstacle can differ from what you see, so you touch it on the server even though it looked far away on your screen."
     }
+  ],
+  "related": [
+    "glitches.lag_switch",
+    "glitches.frame_rate_effects"
   ]
 }

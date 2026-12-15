@@ -84,6 +84,12 @@ def load():
                 errors.append(f"{where} difficulty must be 1-10")
             e["images"] = collect_images(folder, e, where, errors)
             entries.append(e)
+    for e in entries:
+        for r in e.get("related", []):
+            if r not in seen:
+                errors.append(f"{e['id']}: related id '{r}' does not exist")
+            elif r == e["id"]:
+                errors.append(f"{e['id']}: related lists itself")
     return entries, errors
 
 

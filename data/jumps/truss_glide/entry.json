@@ -26,5 +26,9 @@
       "q": "How do you move sideways on a truss?",
       "a": "On a horizontal truss, turn on shift lock, hold W to stay attached, and press A or D to glide left or right."
     }
+  ],
+  "related": [
+    "jumps.truss_flick",
+    "obstacles.trusses_and_ladders"
   ]
 }

@@ -21,5 +21,9 @@
       "q": "How high a platform can I jump onto in Roblox?",
       "a": "About 7 studs higher than where you stand with default stats. The higher it is, the closer you must be, since you have less air time to move forward."
     }
+  ],
+  "related": [
+    "mechanics.movement_physics",
+    "jumps.wallhop"
   ]
 }

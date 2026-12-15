@@ -16,6 +16,7 @@
     "works_in_most_games": { "type": "boolean" },
     "considered_cheating": { "type": "boolean" },
     "notes": { "type": "string" },
+    "related": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$" } },
     "images": {
       "type": "array",
       "items": {

@@ -28,5 +28,11 @@
       "q": "What is a flick in Roblox obbies?",
       "a": "A flick is a fast camera turn with shift lock on. Since your character always faces the camera, a flick instantly rotates you. It is used to change direction mid-air and is the base of wallhops and truss flicks."
     }
+  ],
+  "related": [
+    "jumps.wallhop",
+    "jumps.ladder_flick",
+    "jumps.truss_flick",
+    "mechanics.camera_and_shift_lock"
   ]
 }

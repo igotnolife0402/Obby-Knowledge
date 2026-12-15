@@ -28,5 +28,9 @@
       "q": "How do I walk on thin beams in Roblox?",
       "a": "Line your camera up with the beam, turn on shift lock, and press only forward so you walk perfectly straight. At turns, stop, re-align, then continue."
     }
+  ],
+  "related": [
+    "mechanics.alignment_keys",
+    "mechanics.camera_and_shift_lock"
   ]
 }

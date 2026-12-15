@@ -27,5 +27,9 @@
       "q": "How do I land on tiny parts in an obby?",
       "a": "Line up exactly using shift lock or first person, use only a short run-up, tap forward instead of holding it, and let go of forward right before landing so you stop on the part. Only the center of your character needs to be above it."
     }
+  ],
+  "related": [
+    "mechanics.hitbox",
+    "mechanics.camera_and_shift_lock"
   ]
 }

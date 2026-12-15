@@ -30,5 +30,11 @@
       "q": "How do you truss flick?",
       "a": "While on the truss, turn your camera about 90 degrees away from where you want to go, then turn on shift lock and jump at the same time. You get launched off the side of the truss."
     }
+  ],
+  "related": [
+    "jumps.ladder_flick",
+    "jumps.truss_glide",
+    "jumps.truss_jump",
+    "obstacles.trusses_and_ladders"
   ]
 }

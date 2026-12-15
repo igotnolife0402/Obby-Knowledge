@@ -1,0 +1,22 @@
+{
+  "id": "building.design_tips",
+  "category": "building",
+  "name": "Obby design tips",
+  "aliases": [
+    "good obby design",
+    "level design"
+  ],
+  "summary": "Good obbies are readable, fair, gradually harder and tested with default movement.",
+  "details": "Make hazards visually obvious and consistent. Ramp difficulty slowly and introduce each new mechanic alone before combining it. Never require something impossible with default stats unless the game gives you the tool for it. Avoid blind jumps unless they are signposted. Put checkpoints after hard sections so players are not punished twice. Avoid unanchored parts that can fling players. Keep moving obstacles in sync on the server so every player sees the same thing. For towers, design so the hard jumps are over safe floors early on and over drops later. Give players feedback when they reach a checkpoint (sound, color change, stage number).",
+  "tags": [
+    "design",
+    "building",
+    "tips"
+  ],
+  "qa": [
+    {
+      "q": "How do I make a good obby?",
+      "a": "Make hazards easy to recognize, increase difficulty gradually, introduce one new mechanic at a time, test every jump with default movement, put checkpoints after hard parts, and give clear feedback when a checkpoint is reached."
+    }
+  ]
+}

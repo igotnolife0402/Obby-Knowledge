@@ -32,5 +32,11 @@
       "q": "Why do I keep falling short on long jumps?",
       "a": "You are probably jumping too early. Jump from the very edge; your character can stand partly over the edge, so you can go further out than you think. Also make sure you are moving at full speed before you jump."
     }
+  ],
+  "related": [
+    "mechanics.movement_physics",
+    "jumps.corner_jump",
+    "jumps.jump_down",
+    "mechanics.hitbox"
   ]
 }

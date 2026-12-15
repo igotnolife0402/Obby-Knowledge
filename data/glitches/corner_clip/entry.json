@@ -34,5 +34,10 @@
     "Turn the camera 180 degrees",
     "Toggle shift lock to snap the character around",
     "Repeat until you clip through"
+  ],
+  "related": [
+    "glitches.emote_clip",
+    "mechanics.r6_vs_r15",
+    "glitches.exploits_vs_glitches"
   ]
 }
