@@ -88,6 +88,24 @@
         "name": "Travel per frame at 60 fps",
         "value": 0.27,
         "unit": "studs"
+      },
+      {
+        "name": "Measured jump rise",
+        "value": 7.3,
+        "unit": "studs",
+        "note": "R6 7.31, R15 7.30; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
+      },
+      {
+        "name": "Measured flat air time",
+        "value": 0.53,
+        "unit": "s",
+        "note": "R6 0.534, R15 0.531; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
+      },
+      {
+        "name": "Measured flat jump root travel",
+        "value": 8.5,
+        "unit": "studs",
+        "note": "measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
       }
     ]
   },
@@ -115,7 +133,8 @@
   "sources": [
     "docs/roblox_foundations.txt",
     "https://devforum.roblox.com/t/converting-jumpheight-to-jumppower/3261394",
-    "https://devforum.roblox.com/t/calculating-maximum-player-jump-distance/455105"
+    "https://devforum.roblox.com/t/calculating-maximum-player-jump-distance/455105",
+    "data/measured.json"
   ],
   "related": [
     "obstacles.long_jump",

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recorded run",
+  "description": "One attempt at a practice stage, recorded frame by frame (one line of practice/runs/<split>/<stage>__<rig>.jsonl).",
+  "type": "object",
+  "required": ["stage", "split", "obstacle", "rig", "source", "kind", "result", "controller", "frame_keys", "frames"],
+  "properties": {
+    "stage": {"type": "string"},
+    "split": {"enum": ["train", "test"]},
+    "obstacle": {"type": "string"},
+    "rig": {"enum": ["R6", "R15"]},
+    "source": {"type": "string", "description": "who made the run, e.g. the Roblox Studio bot; human recordings say so here"},
+    "kind": {"enum": ["solution", "search_success", "search_failure", "human"], "description": "solution = the chosen solution replayed; search_* = attempts made while searching"},
+    "result": {"enum": ["cleared", "fell", "died_kill", "timeout"]},
+    "cause": {"type": "string", "description": "why a failed run failed"},
+    "cause_method": {"type": "string", "description": "how the cause was labelled"},
+    "controller": {"type": "object", "description": "controller params (studio/bot_bench.lua header)"},
+    "frame_keys": {"type": "array", "description": "t, x, y, z (root position, stage coordinates), move_x, move_z (move direction sent), jump (1 on the frame jump was pressed), state (Humanoid state)"},
+    "frames": {"type": "array", "items": {"type": "array"}}
+  }
+}

@@ -1,0 +1,147 @@
+{
+ "id": "long_jump_6.5",
+ "obstacle": "obstacles.long_jump",
+ "params": {
+  "gap": 6.5,
+  "unit": "studs edge to edge"
+ },
+ "parts": [
+  {
+   "size": [
+    8,
+    2,
+    12
+   ],
+   "position": [
+    0,
+    0,
+    -6.0
+   ],
+   "kind": "safe",
+   "name": "start"
+  },
+  {
+   "size": [
+    8,
+    2,
+    8
+   ],
+   "position": [
+    0,
+    0,
+    10.5
+   ],
+   "kind": "goal",
+   "name": "landing"
+  }
+ ],
+ "spawn": [
+  0,
+  1,
+  -8
+ ],
+ "physics": {
+  "walk_speed": 16,
+  "jump_height": 7.2,
+  "gravity": 196.2
+ },
+ "search": {
+  "dx": [
+   -0.6,
+   0.6
+  ],
+  "off": [
+   -0.5,
+   2.0
+  ],
+  "a0": [
+   -0.08,
+   0.08
+  ],
+  "a1": [
+   -0.12,
+   0.12
+  ],
+  "t1": [
+   0.0,
+   0.4
+  ],
+  "a2": [
+   -0.12,
+   0.12
+  ],
+  "t2": [
+   0.0,
+   0.4
+  ],
+  "a3": [
+   -0.12,
+   0.12
+  ]
+ },
+ "timeout": 3.0,
+ "plan": [
+  "Face the landing platform straight on",
+  "Hold forward from a few studs back to reach full speed",
+  "Jump at the very edge (your body can be up to about 1.8 studs past it and still jump)",
+  "Keep holding forward until you land"
+ ],
+ "tier": {
+  "name": "Easy",
+  "method": "community estimate from the obstacle entry's params.tiers (source 1); ratings vary by about one tier"
+ },
+ "split": "test",
+ "solution": {
+  "R15": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": true,
+   "success_rate_with_small_errors": 1,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 100,
+   "controller": {
+    "dx": -0.2990020530228569,
+    "off": -0.10275672161536198,
+    "t2": 0.25541623872941427,
+    "t1": 0.250703280352577,
+    "a3": -0.06944065788415488,
+    "a2": 0.033876356225647525,
+    "a1": 0.028254251620054655,
+    "a0": 0.0690520373599691
+   },
+   "inputs": [
+    [
+     0.02,
+     0.07,
+     1,
+     0
+    ],
+    [
+     0.53,
+     0.07,
+     1,
+     1
+    ],
+    [
+     0.55,
+     0.03,
+     1,
+     0
+    ],
+    [
+     1.05,
+     -0.07,
+     1,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 1.09
+  }
+ }
+}

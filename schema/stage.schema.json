@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Practice stage",
+  "description": "One generated obby stage built from plain parts (practice/generate_stages.py). Coordinates: forward is +z, the start platform's front edge is z = 0, its top is y = 1, x is sideways (+x right).",
+  "type": "object",
+  "required": ["id", "split", "obstacle", "params", "parts", "spawn", "physics", "search", "timeout", "plan"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_.]+$"},
+    "split": {"enum": ["train", "test"], "description": "test stages use parameter values that do not appear in train"},
+    "obstacle": {"type": "string", "description": "The obstacle entry id it practises, e.g. obstacles.long_jump"},
+    "params": {"type": "object", "description": "The values that define the stage (gap, wall thickness, ...) and their unit"},
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["size", "position", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "size": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "centre of the part"},
+          "kind": {"enum": ["safe", "wall", "kill", "goal"]},
+          "name": {"type": "string"}
+        }
+      }
+    },
+    "spawn": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "where the feet start"},
+    "physics": {"type": "object", "description": "walk_speed, jump_height, gravity used for the stage"},
+    "search": {"type": "object", "description": "[min, max] bounds per controller parameter (dx, off, a0, a1, t1, a2, t2, a3) for the bot's search; see studio/bot_bench.lua"},
+    "timeout": {"type": "number", "description": "seconds before an attempt counts as failed"},
+    "jump": {"const": false, "description": "present and false for walking stages (no jump)"},
+    "plan": {"type": "array", "items": {"type": "string"}, "description": "the human plan, in order"},
+    "tier": {"type": "object", "description": "{name, method}: community difficulty estimate from the obstacle's params.tiers"},
+    "solution": {
+      "type": "object",
+      "description": "per rig (R6, R15): the bot's result in Roblox Studio (practice/import_studio.py)",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["solved", "verified_in"],
+        "properties": {
+          "solved": {"type": "boolean"},
+          "verified_in": {"type": "string"},
+          "replay_cleared": {"type": "boolean", "description": "the exact chosen inputs cleared again on a fresh replay"},
+          "success_rate_with_small_errors": {"type": ["number", "null"], "description": "share of 20 replays with small random timing and steering changes that still cleared"},
+          "attempts_searched": {"type": ["integer", "null"]},
+          "controller": {"type": "object"},
+          "inputs": {"type": "array", "description": "[t, move_x, move_z, jump] at every input change, about 60 per second"},
+          "duration": {"type": ["number", "null"]}
+        }
+      }
+    }
+  }
+}

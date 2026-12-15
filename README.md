@@ -16,10 +16,11 @@ The data is laid out as a learning path. Folders are numbered in the order an AI
 | 06 | `building` | How obbies are made in Roblox Studio and why | `building.building_basics` |
 | 07 | `culture` | Slang and terms players use, speedrunning, rage | `culture.terminology` |
 | 08 | `skills` | How to play well: reading stages, practice, nerves, device settings | `skills.reading_a_stage` |
+| 09 | `walkthroughs` | Real towers broken down floor by floor into the obstacles, special parts and techniques they use | `walkthroughs.stone_facility` |
 
 The line between 01 and 02: if a part does anything beyond being a plain solid block (kills, slides, moves, wobbles, teleports, disappears, is fake), it is a special part in `foundations`. If the challenge is only the shape and spacing of plain parts, it is an `obstacles` entry.
 
-Planned: famous games and towers.
+Planned: famous games.
 
 ```
 data/
@@ -30,18 +31,41 @@ data/
       images/                 pictures of it (optional)
         side_view.png
         side_view.txt         the picture's description (same name)
-  02_obstacles/ ... 08_skills/
+  02_obstacles/ ... 09_walkthroughs/
   physics.json                default physics numbers that entries point to with "physics"
   tiers.json                  the ordered difficulty tier names used in params.tiers
+  measured.json               numbers measured in Roblox Studio with a bot (see docs/measured_in_studio.md)
 docs/roblox_foundations.txt   reference for every physics number, unit, control and camera fact
+docs/measured_in_studio.md    how the Studio measurements were made, with the result tables
 schema/entry.schema.json      the exact shape of an entry
+schema/stage.schema.json      the shape of a practice stage
+schema/run.schema.json        the shape of one recorded run (one line of practice/runs)
+practice/                     playable practice stages, solutions, recorded runs, simulator, evaluation
+  stages/train/ stages/test/  one JSON layout per stage, sizes taken from the obstacles' params.tiers
+  runs/                       recorded bot runs: frames, inputs, positions, result, failure cause
+  sim.py                      simple physics simulator and reward function, tuned to the Studio data
+  evaluate.py                 scores an AI on the held-out test stages
+studio/                       Luau scripts that build, solve and measure stages in Roblox Studio
 scripts/build.py              validates everything and builds dist/
 dist/                         generated training files (never edit by hand)
   obby_knowledge.jsonl        every entry in learning order, structured plus a flattened "text" field
   obby_qa.jsonl               chat-format training rows: every Q&A pair plus one "Explain X" row per entry
   obby_images.jsonl           one row per image: path, description, and how to recognise the entry
+  obby_practice.jsonl         one chat row per training stage: the layout in words, the plan, the exact inputs
   spacing_by_tier.md          design table: every obstacle's size per difficulty tier
 ```
+
+## Practice: from knowing to doing
+
+Entries teach what things are and how they work. The `practice/` folder lets an AI learn to actually do them:
+
+1. **Stages.** 79 small stages (52 train, 27 held-out test) built from the obstacle entries' difficulty tiers: long jumps, jumps up and down, wraparounds, stickouts, headhitters, precision jumps, tightropes, kill-brick hurdles and corners.
+2. **Solutions.** A bot in Roblox Studio searched each stage for inputs that clear it. Every solved stage stores the exact input timeline per rig (R6 and R15) and how often it still clears with small timing and aim errors.
+3. **Recorded runs.** `practice/runs/` holds successful and failed runs with every frame (position, inputs, state). Each failure is labelled with its cause: jumped too early, too late, overshot, fell short, slid off, hit a kill brick...
+4. **Simulator and reward.** `practice/sim.py` replays inputs on a stage in a simple physics model tuned to the Studio measurements, and gives a reward, so an AI can practise thousands of times without Roblox.
+5. **Test set.** `practice/evaluate.py` scores an AI's attempts on the test stages it never trained on: clear rate, first-try rate, deaths per clear, and time compared to the bot.
+
+See `practice/README.md` and `studio/README.md` for the details and how to regenerate everything.
 
 ## What an entry looks like
 
@@ -110,7 +134,7 @@ The build checks: required fields, no unknown fields or sections, id matches its
 
 ## Accuracy
 
-Every number must match `docs/roblox_foundations.txt` and `data/physics.json`. Core defaults:
+Every number must match `docs/roblox_foundations.txt`, `data/physics.json` and `data/measured.json`. Core defaults:
 
 | Setting | Default | Real life (1 stud = 0.28 m) |
 |---|---|---|
@@ -119,7 +143,7 @@ Every number must match `docs/roblox_foundations.txt` and `data/physics.json`. C
 | Gravity | 196.2 studs/s² | about 54.9 m/s², 5.6 × Earth |
 | JumpHeight | 7.2 studs | about 2.0 m |
 | JumpPower | 50 | close to JumpHeight 7.2, not exactly equal |
-| Flat jump | about 0.54 s air time, about 8.7 studs of root travel | |
+| Flat jump | about 0.53 s air time, about 8.5 studs of travel (measured in Studio, `data/measured.json`) | |
 | Longest gaps players clear | about 10 to 13 studs edge to edge (skill, see `obstacles.long_jump`) | |
 
 Games often change these (speed obbies raise WalkSpeed, coils lower gravity); towers usually keep defaults. Anything uncertain goes in `notes` instead of being stated as fact. Difficulty tier sizes are community estimates (ratings vary by about one tier) and cite their sources.

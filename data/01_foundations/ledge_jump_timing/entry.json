@@ -62,6 +62,12 @@
         "value": 2,
         "unit": "studs",
         "note": "the body can overhang the edge while still standing; the exact overhang is not documented"
+      },
+      {
+        "name": "Latest take-off past the edge",
+        "value": "R6 1.81 / R15 1.94",
+        "unit": "studs (root past the edge)",
+        "note": "Past this the character is already falling and the jump does nothing; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
       }
     ]
   },
@@ -77,7 +83,8 @@
   "considered_cheating": false,
   "notes": "Corrected recognize: it called 6 to 8.7 studs the limit of a default jump; 8.7 is root travel and skilled players clear about 10 to 13 studs edge to edge.",
   "sources": [
-    "docs/roblox_foundations.txt"
+    "docs/roblox_foundations.txt",
+    "data/measured.json"
   ],
   "related": [
     "obstacles.long_jump",

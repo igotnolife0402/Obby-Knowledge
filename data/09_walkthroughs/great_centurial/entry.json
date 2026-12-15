@@ -1,0 +1,127 @@
+{
+  "id": "walkthroughs.great_centurial",
+  "category": "walkthroughs",
+  "name": "The Great Centurial",
+  "aliases": [
+    "TGC"
+  ],
+  "summary": "A planned 100-floor great citadel inspired by the Pit of 100 Trials, whose first 30 floors are each built around one named gimmick.",
+  "sections": {
+    "ai_perception": "The guide says floor 25 is a black kill-brick sphere with white neon inside, and floors 14 and 19 use neon/beat blocks that change what is solid. The wiki gives no further visual detail.",
+    "how_it_works": "The wiki lists TGC as an ascension-based Great Citadel, originally designed for 100 floors and inspired by the Pit of 100 Trials in Paper Mario. The original was cancelled and a continuation by a different team is playable; its record is trial 75. The floor-by-floor descriptions below come from a community user blog guide written in 2019, not from the tower page, and the wiki warns that the page listing may include floors that do not exist. Floors 1 to 30 are described; floors 31 to 100 are mostly placeholders in the guide.",
+    "failures": [
+      "Floor 5: the spinning platforms are very hard, so players use the skip or the semi-transparent brick path.",
+      "Floor 21: the very fast cylindrical spinner is near luck-based and many people fall there.",
+      "Floor 25: with a slow connection you can die in the spinner seat section."
+    ],
+    "variants": [
+      {
+        "setup": "Floor 1",
+        "description": "Start floor: sloped block, ladder, twisty path, a path that narrows to 0.5 studs (obstacles.tightrope) and a hidden keypad."
+      },
+      {
+        "setup": "Floor 2",
+        "description": "Button floor: 1-stud pole, a button that makes new platforms appear (foundations.buttons_and_doors), thin twisty path, and an optional hard skip over 1-stud pieces."
+      },
+      {
+        "setup": "Floor 3",
+        "description": "11 stud floor: a single 11 stud jump (obstacles.long_jump)."
+      },
+      {
+        "setup": "Floor 4",
+        "description": "Maze-like obby where one of several buttons is correct (obstacles.mazes, foundations.buttons_and_doors)."
+      },
+      {
+        "setup": "Floor 5",
+        "description": "Spinning platform floor (foundations.spinner) with moving poles, plus a skip over a faint pole and nearly invisible wallhops (foundations.fake_and_invisible_parts, techniques.wallhop)."
+      },
+      {
+        "setup": "Floor 6",
+        "description": "Wall pushing floor (foundations.pushers): a pole past a pushing block, then a backward jump (techniques.backwards_jump) into the second pusher and a semi-wraparound (obstacles.wraparound)."
+      },
+      {
+        "setup": "Floor 7",
+        "description": "Balloon floor: a balloon item changes how you move and the halls are timed; the guide warns to remove it before floor 8."
+      },
+      {
+        "setup": "Floor 8",
+        "description": "Moving platform floor (foundations.moving_platform): vertical spinners, then a 1-stud pole and ladder route with long jumps, or riding a moving part."
+      },
+      {
+        "setup": "Floor 9",
+        "description": "Tightrope floor with a shrinking tightrope (obstacles.tightrope)."
+      },
+      {
+        "setup": "Floor 10",
+        "description": "Break floor with no obstacles."
+      },
+      {
+        "setup": "Floors 11 to 13",
+        "description": "11: timed button then teleporter (foundations.buttons_and_doors, foundations.teleporter). 12: an 8 stud wraparound (obstacles.wraparound) to a teleporter. 13: a cylinder floor with a button and climbing inside."
+      },
+      {
+        "setup": "Floors 14 to 16",
+        "description": "14: neon floor with beat blocks and client-sided objects. 15: two pushbox sections. 16: low ceiling (obstacles.headhitter) with a fast spinner (foundations.spinner)."
+      },
+      {
+        "setup": "Floors 17 to 19",
+        "description": "17: two wallhop ladders (techniques.wallhop). 18: vertical maze with kill-brick spinners (obstacles.mazes, foundations.kill_bricks). 19: spikes and beat blocks, reminiscent of I Wanna Be The Guy or Geometry Dash."
+      },
+      {
+        "setup": "Floors 20 to 25",
+        "description": "20: break floor. 21: a 2D section with vertical spinners and a very fast cylindrical spinner. 22: pillars with jumps, wraps and tightropes. 23: ladder flicking (techniques.ladder_flick). 24: bullets and a carousel. 25: a sphere of kill brick with a neon obby inside and seats."
+      },
+      {
+        "setup": "Floors 26 to 30",
+        "description": "26: varied obstacles. 27: branches and buttons. 28: two backtracks. 29: scaffolds with a few buttons, little known. 30: break floor."
+      }
+    ]
+  },
+  "notes": "Floor detail comes from a community user blog (Polish author, machine translated, written 2019) and may be outdated; the wiki itself marks its own floor list as unreliable. Floors 31 to 100 are not covered here because the guide leaves most of them unfinished. The dataset ids are my mapping of the guide wording; balloons, beat blocks, pushboxes and bullets have no dataset entry. The wiki shows TGC difficulty as nil.",
+  "sources": [
+    "https://jtoh.fandom.com/wiki/The_Great_Centurial",
+    "https://jtoh.fandom.com/wiki/User_blog:KacperParkour/TGC_Guide"
+  ],
+  "related": [
+    "courses.tower_obbies",
+    "foundations.trusses_and_ladders"
+  ],
+  "requires": [
+    "obstacles.long_jump",
+    "obstacles.tightrope",
+    "obstacles.mazes",
+    "obstacles.wraparound",
+    "obstacles.headhitter",
+    "foundations.buttons_and_doors",
+    "foundations.spinner",
+    "foundations.pushers",
+    "foundations.moving_platform",
+    "foundations.teleporter",
+    "foundations.kill_bricks",
+    "foundations.fake_and_invisible_parts",
+    "techniques.wallhop",
+    "techniques.backwards_jump",
+    "techniques.ladder_flick"
+  ],
+  "tags": [
+    "jtoh",
+    "etoh",
+    "great citadel",
+    "walkthrough",
+    "100 floors"
+  ],
+  "qa": [
+    {
+      "q": "What is The Great Centurial?",
+      "a": "A planned 100-floor great citadel inspired by the Pit of 100 Trials. The original was cancelled and a continuation exists."
+    },
+    {
+      "q": "What is floor 3 of TGC?",
+      "a": "Just one 11 stud jump (a long jump), according to a community guide."
+    },
+    {
+      "q": "Which TGC floor has the dangerous fast spinner?",
+      "a": "Floor 21, which has vertical spinners and a very fast cylindrical spinner that many players fall to."
+    }
+  ]
+}

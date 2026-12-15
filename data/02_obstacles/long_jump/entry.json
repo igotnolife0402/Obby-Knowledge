@@ -65,6 +65,24 @@
         "name": "Gap to a platform 10 studs lower: root travel",
         "value": 10.7,
         "unit": "studs"
+      },
+      {
+        "name": "Bot: longest gap cleared 9 times in 10 (straight jump)",
+        "value": 10.25,
+        "unit": "studs edge to edge",
+        "note": "Both rigs; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
+      },
+      {
+        "name": "Bot: longest gap ever cleared (straight jump)",
+        "value": "R6 11.5 / R15 12.25",
+        "unit": "studs edge to edge",
+        "note": "Rare (2 to 6 in 30 tries); longer clears were mostly climbs up the landing's side; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
+      },
+      {
+        "name": "Latest take-off past the edge",
+        "value": "R6 1.81 / R15 1.94",
+        "unit": "studs (root past the edge)",
+        "note": "measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
       }
     ],
     "tiers": {
@@ -155,7 +173,8 @@
   "sources": [
     "docs/roblox_foundations.txt",
     "https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties",
-    "https://jtoh.fandom.com/f/p/4400000000000197212"
+    "https://jtoh.fandom.com/f/p/4400000000000197212",
+    "data/measured.json"
   ],
   "related": [
     "foundations.movement_physics",

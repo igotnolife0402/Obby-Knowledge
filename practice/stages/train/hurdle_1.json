@@ -1,0 +1,233 @@
+{
+ "id": "hurdle_1",
+ "obstacle": "obstacles.hurdle_jump",
+ "params": {
+  "kill_brick_height": 1,
+  "unit": "studs"
+ },
+ "parts": [
+  {
+   "size": [
+    8,
+    2,
+    12
+   ],
+   "position": [
+    0,
+    0,
+    -6.0
+   ],
+   "kind": "safe",
+   "name": "start"
+  },
+  {
+   "size": [
+    8,
+    2,
+    7
+   ],
+   "position": [
+    0,
+    0,
+    3.5
+   ],
+   "kind": "safe",
+   "name": "floor"
+  },
+  {
+   "size": [
+    8,
+    1,
+    1
+   ],
+   "position": [
+    0,
+    1.5,
+    3.5
+   ],
+   "kind": "kill",
+   "name": "kill brick"
+  },
+  {
+   "size": [
+    8,
+    2,
+    8
+   ],
+   "position": [
+    0,
+    0,
+    11
+   ],
+   "kind": "goal",
+   "name": "landing"
+  }
+ ],
+ "spawn": [
+  0,
+  1,
+  -6
+ ],
+ "physics": {
+  "walk_speed": 16,
+  "jump_height": 7.2,
+  "gravity": 196.2
+ },
+ "search": {
+  "dx": [
+   -0.6,
+   0.6
+  ],
+  "off": [
+   -1.0,
+   3.0
+  ],
+  "a0": [
+   -0.08,
+   0.08
+  ],
+  "a1": [
+   -0.12,
+   0.12
+  ],
+  "t1": [
+   0.0,
+   0.4
+  ],
+  "a2": [
+   -0.12,
+   0.12
+  ],
+  "t2": [
+   0.0,
+   0.4
+  ],
+  "a3": [
+   -0.12,
+   0.12
+  ]
+ },
+ "timeout": 3.0,
+ "plan": [
+  "Hold forward toward the kill brick",
+  "Jump about 2.5 studs before it so you are high when you pass over",
+  "Keep holding forward and land past it"
+ ],
+ "split": "train",
+ "solution": {
+  "R15": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": true,
+   "success_rate_with_small_errors": 1,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 100,
+   "controller": {
+    "dx": -0.030971667874078124,
+    "off": -0.7782287141558734,
+    "t2": 0.012332961819997346,
+    "t1": 0.07697001443069078,
+    "a3": 0.04728443562915824,
+    "a2": 0.07098763538335906,
+    "a1": 0.06491988606879959,
+    "a0": 0.0048954098779945415
+   },
+   "inputs": [
+    [
+     0.02,
+     0,
+     1,
+     0
+    ],
+    [
+     0.35,
+     0,
+     1,
+     1
+    ],
+    [
+     0.36,
+     0.06,
+     1,
+     0
+    ],
+    [
+     0.43,
+     0.07,
+     1,
+     0
+    ],
+    [
+     0.45,
+     0.05,
+     1,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 0.9
+  },
+  "R6": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": true,
+   "success_rate_with_small_errors": 1,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 100,
+   "controller": {
+    "dx": -0.2720881292919568,
+    "off": -0.8648498695615621,
+    "t2": 0.04888789073811611,
+    "t1": 0.22633844942811976,
+    "a3": -0.07238319156300259,
+    "a2": -0.04824299855699854,
+    "a1": -0.03473763604070698,
+    "a0": -0.032750911446752407
+   },
+   "inputs": [
+    [
+     0.02,
+     -0.03,
+     1,
+     0
+    ],
+    [
+     0.35,
+     -0.03,
+     1,
+     1
+    ],
+    [
+     0.37,
+     -0.03,
+     1,
+     0
+    ],
+    [
+     0.58,
+     -0.05,
+     1,
+     0
+    ],
+    [
+     0.63,
+     -0.07,
+     1,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 0.9
+  }
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "id": "headhitter_8",
+ "obstacle": "obstacles.headhitter",
+ "params": {
+  "ceiling_clearance": 8,
+  "gap": 6,
+  "unit": "studs above the floor"
+ },
+ "parts": [
+  {
+   "size": [
+    8,
+    2,
+    12
+   ],
+   "position": [
+    0,
+    0,
+    -6.0
+   ],
+   "kind": "safe",
+   "name": "start"
+  },
+  {
+   "size": [
+    8,
+    2,
+    8
+   ],
+   "position": [
+    0,
+    0,
+    10
+   ],
+   "kind": "goal",
+   "name": "landing"
+  },
+  {
+   "size": [
+    8,
+    1,
+    12
+   ],
+   "position": [
+    0,
+    9.5,
+    3.0
+   ],
+   "kind": "wall",
+   "name": "ceiling"
+  }
+ ],
+ "spawn": [
+  0,
+  1,
+  -8
+ ],
+ "physics": {
+  "walk_speed": 16,
+  "jump_height": 7.2,
+  "gravity": 196.2
+ },
+ "search": {
+  "dx": [
+   -0.6,
+   0.6
+  ],
+  "off": [
+   -0.5,
+   2.0
+  ],
+  "a0": [
+   -0.08,
+   0.08
+  ],
+  "a1": [
+   -0.12,
+   0.12
+  ],
+  "t1": [
+   0.0,
+   0.4
+  ],
+  "a2": [
+   -0.12,
+   0.12
+  ],
+  "t2": [
+   0.0,
+   0.4
+  ],
+  "a3": [
+   -0.12,
+   0.12
+  ]
+ },
+ "timeout": 3.0,
+ "plan": [
+  "Notice the ceiling: your jump will hit it and stop rising",
+  "Jump at the very edge so the lower arc still reaches",
+  "Hold forward the whole time; hitting the ceiling does not stop forward movement"
+ ],
+ "split": "train",
+ "solution": {
+  "R15": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": false,
+   "success_rate_with_small_errors": 0.25,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 200,
+   "controller": {
+    "dx": 0.18450733101391087,
+    "off": 1.9407898380192388,
+    "t2": 0.02692609378808379,
+    "t1": 0.1596486781293565,
+    "a3": -0.006945536935046407,
+    "a2": -0.11134969815089411,
+    "a1": 0.11395368883248112,
+    "a0": 0.04561253941934667
+   },
+   "inputs": [
+    [
+     0.02,
+     0.05,
+     1,
+     0
+    ],
+    [
+     0.65,
+     0.05,
+     1,
+     1
+    ],
+    [
+     0.66,
+     0.11,
+     0.99,
+     0
+    ],
+    [
+     0.81,
+     -0.11,
+     0.99,
+     0
+    ],
+    [
+     0.85,
+     -0.01,
+     1,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 3.01
+  },
+  "R6": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": false,
+   "success_rate_with_small_errors": 0.05,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 400,
+   "controller": {
+    "dx": 0.3280661557187238,
+    "off": 1.8851369869555619,
+    "t2": 0.25795581866081113,
+    "t1": 0.22542013047969425,
+    "a3": 0.11379309425140616,
+    "a2": 0.03607042051477241,
+    "a1": 0.019839924338613008,
+    "a0": -0.07841233562565995
+   },
+   "inputs": [
+    [
+     0.01,
+     -0.08,
+     1,
+     0
+    ],
+    [
+     0.65,
+     -0.08,
+     1,
+     1
+    ],
+    [
+     0.67,
+     0.02,
+     1,
+     0
+    ],
+    [
+     0.88,
+     0.04,
+     1,
+     0
+    ],
+    [
+     1.13,
+     0.11,
+     0.99,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 3.01
+  }
+ }
+}

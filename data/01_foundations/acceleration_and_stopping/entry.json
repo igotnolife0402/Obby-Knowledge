@@ -52,6 +52,18 @@
         "name": "Time to reach full speed or stop on normal materials",
         "value": "almost instant",
         "note": "The foundations file gives no exact figure; it is set by the default controller and changes with materials and scripts"
+      },
+      {
+        "name": "Time from standing to full speed",
+        "value": 0.06,
+        "unit": "s",
+        "note": "R6 0.069, R15 0.047 (to 15.5 studs/s); measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
+      },
+      {
+        "name": "Slide after releasing forward",
+        "value": 0.1,
+        "unit": "studs",
+        "note": "R6 0.12, R15 0.09, on plastic; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
       }
     ]
   },
@@ -69,7 +81,8 @@
   "considered_cheating": false,
   "sources": [
     "docs/roblox_foundations.txt",
-    "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+    "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+    "data/measured.json"
   ],
   "related": [
     "foundations.movement_physics",

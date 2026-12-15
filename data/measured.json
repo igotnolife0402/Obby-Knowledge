@@ -1,0 +1,124 @@
+{
+  "_about": "Numbers measured in Roblox Studio by a bot (studio/bot_bench.lua and studio/measure.lua), not taken from documentation. Method: server-owned NPC rigs made from a default HumanoidDescription, set to the StarterPlayer defaults (UseJumpPower false, JumpHeight 7.2, WalkSpeed 16, Gravity 196.2), driven with Humanoid:Move and Humanoid.Jump once per Heartbeat (about 60 times a second, physics runs at 240). Measured 2026-12-15. A bot holds inputs perfectly but only changes them 60 times a second and does not use camera tricks, so its limits are a floor for what skilled players do, not a ceiling. See docs/measured_in_studio.md for the method and raw tables.",
+  "jump_rise_measured": {
+    "value": 7.3,
+    "unit": "studs",
+    "description": "How far the root rises in a default jump (R6 7.31, R15 7.30)",
+    "compare": "physics.json jump_height 7.2 (the setting); the extra 0.1 is the jump starting slightly above rest height"
+  },
+  "air_time_measured": {
+    "value": 0.53,
+    "unit": "s",
+    "description": "Time in the air for a jump that lands at the same height (R6 0.534, R15 0.531)",
+    "compare": "physics.json air_time_flat 0.54 (calculated)"
+  },
+  "flat_jump_travel_measured": {
+    "value": 8.5,
+    "unit": "studs",
+    "description": "Root travel during a flat running jump (both rigs)",
+    "compare": "physics.json flat_jump_travel 8.7 (calculated)"
+  },
+  "time_to_full_speed": {
+    "value": 0.06,
+    "unit": "s",
+    "description": "From standing to 15.5 studs/s when forward is pressed (R6 0.069, R15 0.047); acceleration is almost instant"
+  },
+  "stop_slide": {
+    "value": 0.1,
+    "unit": "studs",
+    "description": "How far you slide after releasing forward at full speed on plastic (R6 0.12, R15 0.09)"
+  },
+  "latest_jump_past_edge_r6": {
+    "value": 1.81,
+    "unit": "studs",
+    "description": "R6: the root can be this far past a platform edge and the jump still works (the legs and body are still on the part)"
+  },
+  "latest_jump_past_edge_r15": {
+    "value": 1.94,
+    "unit": "studs",
+    "description": "R15: the root can be this far past a platform edge and the jump still works"
+  },
+  "highest_ledge_climbed_r6": {
+    "value": 9.75,
+    "unit": "studs",
+    "description": "R6: tallest ledge (above the floor you stand on) reached by holding forward and jump into it; above the 7.3 stud rise because the body is carried up the edge"
+  },
+  "highest_ledge_climbed_r15": {
+    "value": 9.0,
+    "unit": "studs",
+    "description": "R15: tallest ledge reached by holding forward and jump into it"
+  },
+  "bot_long_jump_reliable": {
+    "value": 10.25,
+    "unit": "studs edge to edge",
+    "description": "Longest flat gap the bot cleared in at least 9 of 10 tries with a straight hold-forward jump and random take-off between 0.75 and 2 studs past the edge (both rigs)"
+  },
+  "bot_long_jump_max_r6": {
+    "value": 11.5,
+    "unit": "studs edge to edge",
+    "description": "R6: longest flat gap the bot ever cleared with a straight jump (6 of 30 tries at 11.5, none at 11.75)"
+  },
+  "bot_long_jump_max_r15": {
+    "value": 12.25,
+    "unit": "studs edge to edge",
+    "description": "R15: longest flat gap the bot ever cleared with a straight jump (2 of 30 tries at 12.25, none at 12.5)"
+  },
+  "bot_long_jump_no_climb": {
+    "value": 10.25,
+    "unit": "studs edge to edge",
+    "description": "Longest flat gap where most of the bot's clears landed on top without being carried up the side (R6 10.25, R15 about 10); longer clears were mostly climbs"
+  },
+  "bot_wraparound_max": {
+    "value": 8,
+    "unit": "studs of wall thickness",
+    "description": "Thickest wall the bot wrapped around with no stickout (both rigs; 2 of 150 tries for R6, 4 of 150 for R15 at 8, none at 8.5), using a 4-heading air steering controller"
+  },
+  "bot_stickout_max": {
+    "value": 3,
+    "unit": "studs of stickout",
+    "description": "Most stickout the bot cleared around a 1 stud thick wall (both rigs; rare at 3, none at 3.5)"
+  },
+  "long_jump_success_by_gap": {
+    "value": {
+      "R6": {
+        "9": "29/30",
+        "9.25": "26/30",
+        "9.5": "29/30",
+        "9.75": "30/30",
+        "10": "29/30",
+        "10.25": "29/30",
+        "10.5": "28/30",
+        "10.75": "23/30",
+        "11": "16/30",
+        "11.25": "9/30",
+        "11.5": "6/30",
+        "11.75": "0/30"
+      },
+      "R15": {
+        "9": "29/30",
+        "9.25": "26/30",
+        "9.5": "28/30",
+        "9.75": "25/30",
+        "10": "28/30",
+        "10.25": "30/30",
+        "10.5": "28/30",
+        "10.75": "23/30",
+        "11": "19/30",
+        "11.25": "8/30",
+        "11.5": "4/30",
+        "11.75": "2/30",
+        "12": "4/30",
+        "12.25": "2/30",
+        "12.5": "0/30"
+      }
+    },
+    "unit": "clears / tries",
+    "description": "Straight hold-forward jump, take-off point random between 0.75 and 2 studs past the edge (root position). Failures below 10 studs come from late take-offs that walked off the edge."
+  },
+  "sim_landing_margin": {
+    "value": 0.625,
+    "unit": "studs",
+    "description": "Simulator setting, not an engine number: how far outside a part's top the root may be when falling onto it and still land. Fitted so practice/sim.py agrees best with the Studio runs (practice/evaluate.py --fit-sim).",
+    "fit": "366/430 R15 runs agree"
+  }
+}

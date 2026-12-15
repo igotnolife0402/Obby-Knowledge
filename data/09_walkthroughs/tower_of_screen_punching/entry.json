@@ -1,0 +1,87 @@
+{
+  "id": "walkthroughs.tower_of_screen_punching",
+  "category": "walkthroughs",
+  "name": "Tower of Screen Punching",
+  "aliases": [
+    "ToSP"
+  ],
+  "summary": "The second tower ever added to the game, a Challenging tower that introduced spinners and loose platforms and has many falling, wobbly and conveyor traps.",
+  "sections": {
+    "ai_perception": "Floor colour is the easiest cue for which floor you are on. Transparent or almost invisible platforms are used for skips, so a frame can hide real paths.",
+    "how_it_works": "The wiki lists it as a Challenging, ascension-based tower in Ring 1 by ObrenTune, the second tower ever added, introducing spinners and loose platforms. The wiki tower page has no floor guide. A 2022 user blog lists skips and traps for floors 2 to 9, which are the only floor facts used below.",
+    "failures": [
+      "Many platforms look solid but fall, wobble or carry conveyors, so assume 4 by 4 or 1 stud platforms may move."
+    ],
+    "variants": [
+      {
+        "setup": "Floor 2 (yellow)",
+        "description": "A skip climbs a falling platform on the French fry route (foundations.falling_platform)."
+      },
+      {
+        "setup": "Floor 3 (cyan)",
+        "description": "Wedges can be skipped (foundations.slopes_and_wedges); an almost invisible 1 stud platform gives a risky skip; the 4 by 2 platforms fall if you go the other way; the 1 stud platforms after the tightropes fall (obstacles.tightrope)."
+      },
+      {
+        "setup": "Floor 4 (purple)",
+        "description": "The middle of the start falls; an almost invisible platform next to the trusses is a skip (foundations.trusses_and_ladders)."
+      },
+      {
+        "setup": "Floor 5 (lime green)",
+        "description": "Invisible paths that you walk sideways (foundations.fake_and_invisible_parts); wide paths after the wraps fall unless you jump straight onto the wraps (obstacles.wraparound)."
+      },
+      {
+        "setup": "Floor 6 (brown)",
+        "description": "1 stud platforms at the start wobble; part of the tightrope after the kill brick falls (foundations.kill_bricks)."
+      },
+      {
+        "setup": "Floor 7 (light purple)",
+        "description": "The start is full of conveyors (foundations.conveyor); the first four 1 stud platforms fall; after swinging platforms a skip jumps onto the kill-brick roof (foundations.pendulums, foundations.falling_platform)."
+      },
+      {
+        "setup": "Floor 8 (black)",
+        "description": "Over the first kill-brick part you can jump onto a truss; the longer truss is easier; on the harder path a conveyor follows the truss."
+      },
+      {
+        "setup": "Floor 9",
+        "description": "Only one thin stud is used among the kill-brick walls and thin studs."
+      }
+    ]
+  },
+  "notes": "Floor facts are skips and traps only, from a community blog; layouts of floors 1 and most jump sequences are not described. \"Swinging platforms\" mapped to foundations.pendulums is a guess; \"loose\" and \"wobbly\" mapped to falling_platform is a guess. Floor 9 wording is a short summary of an ambiguous tip.",
+  "sources": [
+    "https://jtoh.fandom.com/wiki/Tower_of_Screen_Punching",
+    "https://jtoh.fandom.com/wiki/User_blog:Tim123467/Specific_Towers_Guide"
+  ],
+  "related": [
+    "courses.tower_obbies",
+    "skills.reading_a_stage"
+  ],
+  "requires": [
+    "foundations.falling_platform",
+    "foundations.slopes_and_wedges",
+    "foundations.trusses_and_ladders",
+    "foundations.fake_and_invisible_parts",
+    "foundations.conveyor",
+    "foundations.kill_bricks",
+    "foundations.pendulums",
+    "obstacles.tightrope",
+    "obstacles.wraparound"
+  ],
+  "tags": [
+    "jtoh",
+    "etoh",
+    "challenging",
+    "ring 1",
+    "walkthrough"
+  ],
+  "qa": [
+    {
+      "q": "What did Tower of Screen Punching introduce?",
+      "a": "Spinners and loose platforms, and it is the second tower ever added to the game."
+    },
+    {
+      "q": "What traps are in Tower of Screen Punching?",
+      "a": "Falling platforms, wobbly 1 stud platforms, hidden conveyors and a falling tightrope part, according to a community guide."
+    }
+  ]
+}

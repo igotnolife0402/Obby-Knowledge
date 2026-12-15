@@ -1,0 +1,82 @@
+{
+  "id": "walkthroughs.tower_of_annoyingly_simple_trials",
+  "category": "walkthroughs",
+  "name": "Tower of Annoyingly Simple Trials (Classic)",
+  "aliases": [
+    "ToAST(C)"
+  ],
+  "summary": "A 10-floor Easy tutorial tower in Eternal Towers of Hell that teaches basic mechanics and a few advanced techniques, with a colour that darkens from pale green on floor 1 to deep green on floor 10.",
+  "sections": {
+    "ai_perception": "Per the colour table, a screenshot shows the floor tint getting darker as the player climbs, from near white-green to dark earth green, and a different green for the conveyor strips on floor 1. The wiki does not describe anything else visually.",
+    "how_it_works": "The wiki calls it an Easy difficulty, ascension-based tower, built by Karinriine as a tutorial for new players. It has ten floors. Each floor has its own shade of green that gets darker going up, floor 1 being the lightest. The wiki page has no floor-by-floor write-up; the per-floor facts below come from its skip list and its floor colour table, so they are partial. The page is flagged as formerly canon and as possibly out of date.",
+    "variants": [
+      {
+        "setup": "Floor 1",
+        "description": "Pale green main floor with a slightly darker green set of conveyors (see foundations.conveyor)."
+      },
+      {
+        "setup": "Floor 2",
+        "description": "Contains a short 2 stud path that can be skipped by walking along an invisible path (foundations.fake_and_invisible_parts)."
+      },
+      {
+        "setup": "Floor 3 to 5",
+        "description": "The wiki gives colours for these floors but no obstacle detail."
+      },
+      {
+        "setup": "Floor 6",
+        "description": "Has a tightrope section (obstacles.tightrope) that a semi-visible path and a ladder let you skip (foundations.trusses_and_ladders)."
+      },
+      {
+        "setup": "Floor 7",
+        "description": "Has an outside section, skippable by climbing an invisible truss, and a dark section (foundations.dark_sections) that can be skipped by an invisible path, though the darkness makes that hard to see."
+      },
+      {
+        "setup": "Floor 8",
+        "description": "Has a loose platforms tutorial, skippable by climbing an invisible truss (foundations.falling_platform is the closest dataset entry; the wiki only says loose platforms)."
+      },
+      {
+        "setup": "Floor 9",
+        "description": "Has a timed button section (foundations.buttons_and_doors) and a last outside section; a 3 stud wide invisible path skips that outside section, and a ledge below the timed button section drops into a portal to floor 10."
+      },
+      {
+        "setup": "Floor 10 and wallhops",
+        "description": "The wiki names its colour as shared with the wallhops, which fits the finale being where wallhops are taught (techniques.wallhop). It gives no layout detail."
+      }
+    ]
+  },
+  "notes": "The tower page has no floor write-ups; floors 3 to 5 and the layout of floors 1, 8 and 10 are not described. The mapping of \"loose platforms\" to foundations.falling_platform and of the floor 10 colour label to wallhops is an inference, not stated outright. Tutorial role is stated by the wiki.",
+  "sources": [
+    "https://jtoh.fandom.com/wiki/Tower_of_Annoyingly_Simple_Trials_(Classic)"
+  ],
+  "related": [
+    "courses.tower_obbies",
+    "skills.reading_a_stage"
+  ],
+  "requires": [
+    "foundations.conveyor",
+    "foundations.fake_and_invisible_parts",
+    "obstacles.tightrope",
+    "foundations.trusses_and_ladders",
+    "foundations.dark_sections",
+    "foundations.falling_platform",
+    "foundations.buttons_and_doors",
+    "techniques.wallhop"
+  ],
+  "tags": [
+    "jtoh",
+    "etoh",
+    "tutorial",
+    "easy",
+    "walkthrough"
+  ],
+  "qa": [
+    {
+      "q": "What is ToAST(C)?",
+      "a": "A 10-floor Easy tutorial tower in Eternal Towers of Hell by Karinriine, meant to teach new players the basics and some advanced techniques."
+    },
+    {
+      "q": "Where are the skips in the Classic Tower of Annoyingly Simple Trials?",
+      "a": "Nearly transparent blocks let you skip parts: a 2 stud path on floor 2, a tightrope on floor 6, outside and dark parts on floor 7, the loose platforms tutorial on floor 8, and the last outside section on floor 9."
+    }
+  ]
+}

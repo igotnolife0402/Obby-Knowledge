@@ -88,6 +88,12 @@
         "name": "Wall height",
         "value": "set per game",
         "note": "Usually above the 7.2 stud default jump rise so you cannot go over it"
+      },
+      {
+        "name": "Bot: thickest wall wrapped (no stickout)",
+        "value": 8,
+        "unit": "studs",
+        "note": "Rare at 8 (2 to 4 in 150 tries), none at 8.5; players are rated up to 12 in params.tiers, so the community wrap size may measure something else or players steer better than the bot; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
       }
     ],
     "tiers": {
@@ -181,7 +187,8 @@
   "sources": [
     "docs/roblox_foundations.txt",
     "https://jtoh.fandom.com/f/p/4400000000000340607",
-    "https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties"
+    "https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties",
+    "data/measured.json"
   ],
   "related": [
     "techniques.flick",

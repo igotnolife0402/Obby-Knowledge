@@ -58,6 +58,12 @@
         "name": "Default WalkSpeed",
         "value": 16,
         "unit": "studs/s"
+      },
+      {
+        "name": "Bot: largest stickout cleared around a 1 stud wall",
+        "value": 3,
+        "unit": "studs",
+        "note": "Rare at 3, none at 3.5; players clear 4 and more (params.tiers); measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
       }
     ],
     "tiers": {
@@ -136,7 +142,8 @@
     "docs/roblox_foundations.txt",
     "https://roblox-difficulty-chart-obby-community.fandom.com/wiki/Obstacle_Difficulties",
     "https://jtoh.fandom.com/f/p/4400000000000197212",
-    "https://jtoh-in-scratch.fandom.com/wiki/List_of_Jump_Types"
+    "https://jtoh-in-scratch.fandom.com/wiki/List_of_Jump_Types",
+    "data/measured.json"
   ],
   "related": [
     "obstacles.wraparound",

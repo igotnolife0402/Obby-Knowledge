@@ -1,0 +1,137 @@
+{
+ "id": "jump_up_6.5",
+ "obstacle": "obstacles.jump_up",
+ "params": {
+  "rise": 6.5,
+  "gap": 2,
+  "unit": "studs"
+ },
+ "parts": [
+  {
+   "size": [
+    8,
+    2,
+    12
+   ],
+   "position": [
+    0,
+    0,
+    -6.0
+   ],
+   "kind": "safe",
+   "name": "start"
+  },
+  {
+   "size": [
+    8,
+    8.5,
+    8
+   ],
+   "position": [
+    0,
+    3.25,
+    6
+   ],
+   "kind": "goal",
+   "name": "ledge"
+  }
+ ],
+ "spawn": [
+  0,
+  1,
+  -6
+ ],
+ "physics": {
+  "walk_speed": 16,
+  "jump_height": 7.2,
+  "gravity": 196.2
+ },
+ "search": {
+  "dx": [
+   -0.6,
+   0.6
+  ],
+  "off": [
+   -2.0,
+   2.0
+  ],
+  "a0": [
+   -0.08,
+   0.08
+  ],
+  "a1": [
+   -0.12,
+   0.12
+  ],
+  "t1": [
+   0.0,
+   0.4
+  ],
+  "a2": [
+   -0.12,
+   0.12
+  ],
+  "t2": [
+   0.0,
+   0.4
+  ],
+  "a3": [
+   -0.12,
+   0.12
+  ]
+ },
+ "timeout": 3.0,
+ "plan": [
+  "Walk toward the ledge",
+  "Jump just before the edge or while touching the ledge",
+  "Hold forward so your legs catch the top and you are carried up"
+ ],
+ "split": "test",
+ "solution": {
+  "R15": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": true,
+   "success_rate_with_small_errors": 1,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 100,
+   "controller": {
+    "dx": 0.10020413675920936,
+    "off": -1.217830193670847,
+    "t2": 0.28127956966564743,
+    "t1": 0.3820846859043858,
+    "a3": 0.08872735537209797,
+    "a2": -0.030339933296516325,
+    "a1": 0.0981143177609628,
+    "a0": 0.048106058509552616
+   },
+   "inputs": [
+    [
+     0.02,
+     0.05,
+     1,
+     0
+    ],
+    [
+     0.33,
+     0.05,
+     1,
+     1
+    ],
+    [
+     0.35,
+     0.1,
+     1,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 0.53
+  }
+ }
+}

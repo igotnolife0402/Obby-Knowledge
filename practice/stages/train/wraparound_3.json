@@ -1,0 +1,109 @@
+{
+ "id": "wraparound_3",
+ "obstacle": "obstacles.wraparound",
+ "params": {
+  "wall_thickness": 3,
+  "unit": "studs"
+ },
+ "parts": [
+  {
+   "size": [
+    6,
+    2,
+    6
+   ],
+   "position": [
+    -3,
+    0,
+    -3
+   ],
+   "kind": "safe",
+   "name": "start"
+  },
+  {
+   "size": [
+    3,
+    24,
+    20.0
+   ],
+   "position": [
+    1.5,
+    11,
+    -10.0
+   ],
+   "kind": "wall",
+   "name": "wall"
+  },
+  {
+   "size": [
+    6,
+    2,
+    6
+   ],
+   "position": [
+    6,
+    0,
+    -3
+   ],
+   "kind": "goal",
+   "name": "landing"
+  }
+ ],
+ "spawn": [
+  -1.15,
+  1,
+  -5
+ ],
+ "physics": {
+  "walk_speed": 16,
+  "jump_height": 7.2,
+  "gravity": 196.2
+ },
+ "search": {
+  "dx": [
+   -0.85,
+   0.85
+  ],
+  "off": [
+   0.0,
+   2.5
+  ],
+  "a0": [
+   -0.3,
+   0.8
+  ],
+  "a1": [
+   -0.2,
+   1.6
+  ],
+  "t1": [
+   0.0,
+   0.45
+  ],
+  "a2": [
+   0.6,
+   2.6
+  ],
+  "t2": [
+   0.0,
+   0.5
+  ],
+  "a3": [
+   1.5,
+   3.4
+  ]
+ },
+ "timeout": 3.0,
+ "plan": [
+  "Stand at the corner next to the wall",
+  "Run along the wall toward the edge",
+  "Jump at the edge",
+  "Steer out past the end of the wall, then curve around it",
+  "Aim back in onto the landing behind the wall"
+ ],
+ "tier": {
+  "name": "Medium",
+  "method": "community estimate from the obstacle entry's params.tiers (source 1); ratings vary by about one tier"
+ },
+ "split": "train"
+}

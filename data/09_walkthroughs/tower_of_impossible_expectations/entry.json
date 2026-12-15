@@ -1,0 +1,70 @@
+{
+  "id": "walkthroughs.tower_of_impossible_expectations",
+  "category": "walkthroughs",
+  "name": "Tower of Impossible Expectations",
+  "aliases": [
+    "ToIE"
+  ],
+  "summary": "An Intense tower and the first collaboration tower, which introduced pushing platforms, moving platforms, seats and emitters and is known for its floor 8 outside and floor 9 maze.",
+  "sections": {
+    "how_it_works": "The wiki lists it as an Intense, ascension-based tower in Ring 1 by ObrenTune and awesomecoolpop, the third tower added to the game and the first collaboration. The tower page has no floor guide; a 2022 user blog gives tips for several floors, used below.",
+    "variants": [
+      {
+        "setup": "Floor 3 (white)",
+        "description": "A path made only of one stud platforms is the easier one (obstacles.precision_jump)."
+      },
+      {
+        "setup": "Floor 6 (yellow)",
+        "description": "A steep slanted platform with kill-brick spinners: do not hold forward. After kill-brick spheres, the right path lets you climb an invisible truss to skip the spinners (foundations.slopes_and_wedges, foundations.spinner, foundations.kill_bricks, foundations.trusses_and_ladders)."
+      },
+      {
+        "setup": "Floor 8 (mint green)",
+        "description": "Spinners: holding space as you land lets you jump off the first spinner onto a kill brick, then a head-hitter at the last kill brick reaches a truss (foundations.spinner, obstacles.headhitter). The wiki also says the outside of this floor is well known."
+      },
+      {
+        "setup": "Floor 9",
+        "description": "The wiki says it contains a well-known maze; the blog says \"sharp left then go right\" (obstacles.mazes)."
+      },
+      {
+        "setup": "Final floor",
+        "description": "Climb up the back of the truss, the side farthest from the spinner and closest to the winpad (foundations.trusses_and_ladders, foundations.spinner)."
+      }
+    ]
+  },
+  "notes": "Only tips for floors 3, 6, 8, 9 and the last floor are documented; floors 1, 2, 4, 5 and 7 are not. The mapping of one stud platforms to precision_jump is my reading. The new mechanics (pushing and moving platforms, seats, emitters) are stated by the wiki without saying on which floors.",
+  "sources": [
+    "https://jtoh.fandom.com/wiki/Tower_of_Impossible_Expectations",
+    "https://jtoh.fandom.com/wiki/User_blog:Tim123467/Specific_Towers_Guide"
+  ],
+  "related": [
+    "courses.tower_obbies"
+  ],
+  "requires": [
+    "obstacles.precision_jump",
+    "obstacles.headhitter",
+    "obstacles.mazes",
+    "foundations.slopes_and_wedges",
+    "foundations.spinner",
+    "foundations.kill_bricks",
+    "foundations.trusses_and_ladders",
+    "foundations.moving_platform",
+    "foundations.pushers"
+  ],
+  "tags": [
+    "jtoh",
+    "etoh",
+    "intense",
+    "ring 1",
+    "walkthrough"
+  ],
+  "qa": [
+    {
+      "q": "What is notable about Tower of Impossible Expectations?",
+      "a": "It is the first collaboration tower, the third tower in the game, and it introduced pushing platforms, moving platforms, seats and emitters."
+    },
+    {
+      "q": "What is the maze trick on floor 9 of ToIE?",
+      "a": "A community tip says sharp left, then go right."
+    }
+  ]
+}

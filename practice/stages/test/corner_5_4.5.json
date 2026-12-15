@@ -1,0 +1,143 @@
+{
+ "id": "corner_5_4.5",
+ "obstacle": "obstacles.corner_jump",
+ "params": {
+  "side_offset": 5,
+  "gap": 4.5,
+  "unit": "studs"
+ },
+ "parts": [
+  {
+   "size": [
+    8,
+    2,
+    12
+   ],
+   "position": [
+    0,
+    0,
+    -6.0
+   ],
+   "kind": "safe",
+   "name": "start"
+  },
+  {
+   "size": [
+    6,
+    2,
+    6
+   ],
+   "position": [
+    5,
+    0,
+    7.5
+   ],
+   "kind": "goal",
+   "name": "landing"
+  }
+ ],
+ "spawn": [
+  0,
+  1,
+  -6
+ ],
+ "physics": {
+  "walk_speed": 16,
+  "jump_height": 7.2,
+  "gravity": 196.2
+ },
+ "search": {
+  "dx": [
+   0,
+   3.5
+  ],
+  "off": [
+   -0.5,
+   2.0
+  ],
+  "a0": [
+   0,
+   0.8880026035475674
+  ],
+  "a1": [
+   0.18800260354756748,
+   0.9880026035475675
+  ],
+  "t1": [
+   0.0,
+   0.4
+  ],
+  "a2": [
+   0.18800260354756748,
+   0.9880026035475675
+  ],
+  "t2": [
+   0.0,
+   0.4
+  ],
+  "a3": [
+   0.18800260354756748,
+   0.9880026035475675
+  ]
+ },
+ "timeout": 3.0,
+ "plan": [
+  "Face the landing diagonally",
+  "Run toward the corner of your platform nearest the landing",
+  "Jump at the corner and hold toward the landing"
+ ],
+ "split": "test",
+ "solution": {
+  "R15": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": true,
+   "success_rate_with_small_errors": 1,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 100,
+   "controller": {
+    "dx": 0.13704539695801427,
+    "off": -0.2094321083778497,
+    "t2": 0.28988484390966124,
+    "t1": 0.26871501958499583,
+    "a3": 0.2567565649904197,
+    "a2": 0.6085338663358875,
+    "a1": 0.24025776878642205,
+    "a0": 0.08911844166246916
+   },
+   "inputs": [
+    [
+     0.02,
+     0.09,
+     1,
+     0
+    ],
+    [
+     0.4,
+     0.09,
+     1,
+     1
+    ],
+    [
+     0.42,
+     0.24,
+     0.97,
+     0
+    ],
+    [
+     0.68,
+     0.57,
+     0.82,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 0.95
+  }
+ }
+}

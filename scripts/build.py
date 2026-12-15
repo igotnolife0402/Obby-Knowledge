@@ -8,6 +8,11 @@ Layout:
 
     data/physics.json                          default physics numbers entries point to
     data/tiers.json                            ordered difficulty tier names for params.tiers
+    data/measured.json                         numbers measured in Roblox Studio by the bot
+
+    practice/stages/<split>/<id>.json          generated practice stages (practice/generate_stages.py),
+                                               with Studio-verified solutions (practice/import_studio.py)
+    practice/runs/<split>/<id>__<rig>.jsonl    recorded Studio bot runs, successes and labelled failures
 
 The number prefix sets the learning order; the category name is the folder name without it.
 An entry's id is <category>.<slug>.
@@ -247,8 +252,101 @@ def write_spacing_table(entries):
     (DIST / "spacing_by_tier.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+PART_KINDS = {"safe", "wall", "kill", "goal"}
+
+
+def side(v, pos, neg):
+    return f"{abs(v):g} studs {pos if v >= 0 else neg}"
+
+
+def describe_stage(s, names):
+    """Plain-language layout of a practice stage, from the start platform's point of view."""
+    st = next(p for p in s["parts"] if p.get("name") == "start")
+    (ssx, _, ssz), (spx, _, _) = st["size"], st["position"]
+    x, _, z = s["spawn"]
+    lines = [f"Layout in studs. Forward is the direction you face; 0 forward is the front edge of your start platform, and sideways 0 is the centre line (negative = left). "
+             f"Default physics: WalkSpeed {s['physics']['walk_speed']}, JumpHeight {s['physics']['jump_height']}, gravity {s['physics']['gravity']}.",
+             f"- your start platform: {ssx:g} wide, {ssz:g} long, spanning {spx - ssx / 2:g} to {spx + ssx / 2:g} sideways; you stand at sideways {x:g}, {abs(z):g} studs behind its front edge."]
+    for p in s["parts"]:
+        if p.get("name") == "start":
+            continue
+        (sx, sy, sz), (px, py, pz) = p["size"], p["position"]
+        near, far, top, left, right = pz - sz / 2, pz + sz / 2, py + sy / 2 - 1, px - sx / 2, px + sx / 2
+        what = {"goal": "the landing (goal)", "kill": "a kill brick", "wall": "a solid part", "safe": "a safe part"}[p["kind"]]
+        label = f" ({p['name']})" if p.get("name") else ""
+        where = f"it runs from {near:g} to {far:g} forward"
+        h = "level with your platform" if abs(top) < 1e-6 else side(top, "above", "below") + " your platform's top"
+        lines.append(f"- {what}{label}: {sx:g} wide, {sy:g} tall, {sz:g} long; {where} and {left:g} to {right:g} sideways; its top is {h}.")
+    return "\n".join(lines)
+
+
+def deg(a):
+    import math
+    d = round(math.degrees(a))
+    return "straight forward" if d == 0 else f"{abs(d)} degrees to the {'right' if d > 0 else 'left'} of forward"
+
+
+def describe_solution(s, rig, sol):
+    if not sol.get("solved"):
+        return f"{rig}: the Studio bot found no inputs that clear it with default physics ({sol.get('attempts_searched')} attempts searched). It may be impossible without a technique the bot does not use."
+    c = sol["controller"]
+    rate = sol.get("success_rate_with_small_errors")
+    parts = [f"{rig} (verified in Roblox Studio by the bot):",
+             f"start {c['dx']:+.2f} studs sideways from the usual spot and hold {deg(c['a0'])};"]
+    if s.get("jump") is False:
+        parts.append("never jump, just keep walking.")
+    else:
+        parts.append(f"jump when your body's centre is {side(round(c['off'], 2), 'past', 'before')} the edge;")
+        parts.append(f"in the air hold {deg(c['a1'])} for {c['t1']:.2f} s, then {deg(c['a2'])} for {c['t2']:.2f} s, then {deg(c['a3'])} until you land.")
+    if rate is not None:
+        parts.append(f"With small random timing and steering errors this still cleared {round(rate * 100)}% of 20 replays.")
+    if not sol.get("replay_cleared", True):
+        parts.append("The exact replay itself failed once, so this solution is fragile.")
+    return " ".join(parts)
+
+
+def build_practice(names, errors):
+    root = ROOT / "practice" / "stages"
+    stages = []
+    for p in sorted(root.glob("*/*.json")) if root.exists() else []:
+        s = json.loads(p.read_text(encoding="utf-8"))
+        where = f"practice/stages/{p.parent.name}/{p.name}:"
+        if s.get("split") != p.parent.name:
+            errors.append(f"{where} split must match its folder")
+        if s.get("obstacle") not in names:
+            errors.append(f"{where} obstacle '{s.get('obstacle')}' is not an entry id")
+        if not any(q.get("kind") == "goal" for q in s.get("parts", [])):
+            errors.append(f"{where} needs one goal part")
+        for q in s.get("parts", []):
+            if q.get("kind") not in PART_KINDS:
+                errors.append(f"{where} part kind '{q.get('kind')}' (allowed: {', '.join(sorted(PART_KINDS))})")
+        stages.append(s)
+    return stages
+
+
+def write_practice(stages, names):
+    rows = 0
+    with open(DIST / "obby_practice.jsonl", "w", encoding="utf-8", newline="\n") as f:
+        for s in stages:
+            if s["split"] != "train":
+                continue
+            q = f"How do I clear this {names[s['obstacle']].lower()} stage?\n" + describe_stage(s, names)
+            a = ["Plan:"] + [f"{i}. {x}" for i, x in enumerate(s["plan"], 1)]
+            for rig, sol in sorted(s.get("solution", {}).items()):
+                a.append(describe_solution(s, rig, sol))
+            if s.get("tier"):
+                a.append(f"Difficulty: about {s['tier']['name']} ({s['tier']['method']}).")
+            row = {"id": f"practice.{s['id']}", "obstacle": s["obstacle"], "messages": [
+                {"role": "system", "content": SYSTEM}, {"role": "user", "content": q},
+                {"role": "assistant", "content": "\n".join(a)}]}
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            rows += 1
+    return rows
+
+
 def main():
     entries, errors = load()
+    practice = build_practice({e["id"]: e["name"] for e in entries}, errors)
     if errors:
         print("\n".join(errors))
         sys.exit(1)
@@ -280,11 +378,12 @@ def main():
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 images += 1
     write_spacing_table(entries)
+    prows = write_practice(practice, names)
     cats = []
     for e in entries:
         if e["category"] not in cats:
             cats.append(e["category"])
-    print(f"OK: {len(entries)} entries, {pairs} chat rows, {images} images, categories: {', '.join(cats)}")
+    print(f"OK: {len(entries)} entries, {pairs} chat rows, {images} images, {len(practice)} practice stages ({prows} train rows), categories: {', '.join(cats)}")
 
 
 if __name__ == "__main__":

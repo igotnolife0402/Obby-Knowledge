@@ -1,5 +1,5 @@
 {
-  "_about": "Default Roblox physics numbers. Entries list the keys they depend on in their 'physics' field; scripts/build.py checks the keys and adds the values to each entry's training text. Every value must match docs/roblox_foundations.txt.",
+  "_about": "Default Roblox physics numbers. Entries list the keys they depend on in their 'physics' field; scripts/build.py checks the keys and adds the values to each entry's training text. Every value must match docs/roblox_foundations.txt. Values measured in Studio by the bot are in data/measured.json.",
   "stud": {
     "value": 1,
     "unit": "stud",
@@ -26,7 +26,8 @@
     "unit": "studs",
     "description": "Humanoid.JumpHeight default (UseJumpPower false)",
     "real_life": "about 2.0 m",
-    "source": "docs/roblox_foundations.txt §4"
+    "source": "docs/roblox_foundations.txt §4",
+    "note": "The root rises about 7.3 in Studio (data/measured.json)."
   },
   "jump_power": {
     "value": 50,
@@ -51,14 +52,15 @@
     "value": 0.54,
     "unit": "s",
     "description": "Total air time of a default jump that lands at takeoff height",
-    "source": "docs/roblox_foundations.txt §4"
+    "source": "docs/roblox_foundations.txt §4",
+    "note": "Measured in Studio: 0.53 s (data/measured.json)."
   },
   "flat_jump_travel": {
     "value": 8.7,
     "unit": "studs",
     "description": "Horizontal distance the character's root travels during a flat default jump (16 × 0.54)",
     "real_life": "about 2.4 m",
-    "note": "This is root travel, not the longest gap players clear: body overhang at takeoff and landing, and catching a climbable landing below its top, let skilled players clear about 10 to 13 studs (see obstacles.long_jump)",
+    "note": "This is root travel, not the longest gap players clear: body overhang at takeoff and landing, and catching a climbable landing below its top, let skilled players clear about 10 to 13 studs (see obstacles.long_jump). Measured in Studio: 8.5 (data/measured.json).",
     "source": "docs/roblox_foundations.txt §4"
   },
   "max_rise": {

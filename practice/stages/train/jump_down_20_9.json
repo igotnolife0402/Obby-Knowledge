@@ -1,0 +1,206 @@
+{
+ "id": "jump_down_20_9",
+ "obstacle": "obstacles.jump_down",
+ "params": {
+  "drop": 20,
+  "gap": 9,
+  "unit": "studs"
+ },
+ "parts": [
+  {
+   "size": [
+    8,
+    2,
+    12
+   ],
+   "position": [
+    0,
+    0,
+    -6.0
+   ],
+   "kind": "safe",
+   "name": "start"
+  },
+  {
+   "size": [
+    8,
+    2,
+    8
+   ],
+   "position": [
+    0,
+    -20,
+    13
+   ],
+   "kind": "goal",
+   "name": "landing"
+  }
+ ],
+ "spawn": [
+  0,
+  1,
+  -8
+ ],
+ "physics": {
+  "walk_speed": 16,
+  "jump_height": 7.2,
+  "gravity": 196.2
+ },
+ "search": {
+  "dx": [
+   -0.6,
+   0.6
+  ],
+  "off": [
+   -0.5,
+   2.0
+  ],
+  "a0": [
+   -0.08,
+   0.08
+  ],
+  "a1": [
+   -0.12,
+   0.12
+  ],
+  "t1": [
+   0.0,
+   0.4
+  ],
+  "a2": [
+   -0.12,
+   0.12
+  ],
+  "t2": [
+   0.0,
+   0.4
+  ],
+  "a3": [
+   -0.12,
+   0.12
+  ]
+ },
+ "timeout": 4.0,
+ "plan": [
+  "Hold forward and jump at the edge",
+  "You fall for longer, so you travel further than on a flat jump",
+  "Stop holding forward early if the landing is small, so you do not overshoot"
+ ],
+ "split": "train",
+ "solution": {
+  "R15": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": true,
+   "success_rate_with_small_errors": 1,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 100,
+   "controller": {
+    "dx": -0.5868466669787105,
+    "off": -0.4621512907735926,
+    "t2": 0.17392229787501784,
+    "t1": 0.2609475946350009,
+    "a3": -0.049148578382117475,
+    "a2": -0.09810819275862867,
+    "a1": -0.009719042744972109,
+    "a0": -0.030208531914468553
+   },
+   "inputs": [
+    [
+     0.02,
+     -0.03,
+     1,
+     0
+    ],
+    [
+     0.5,
+     -0.03,
+     1,
+     1
+    ],
+    [
+     0.52,
+     -0.01,
+     1,
+     0
+    ],
+    [
+     0.77,
+     -0.1,
+     1,
+     0
+    ],
+    [
+     0.95,
+     -0.05,
+     1,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 1.32
+  },
+  "R6": {
+   "solved": true,
+   "verified_in": "Roblox Studio bot, 2026-12-15",
+   "replay_cleared": true,
+   "success_rate_with_small_errors": 1,
+   "success_rate_note": "share of 20 replays with small random changes to timing and steering that still cleared",
+   "attempts_searched": 100,
+   "controller": {
+    "dx": -0.3007514753142847,
+    "off": -0.3413711966667295,
+    "t2": 0.2895485269949566,
+    "t1": 0.2706851525537922,
+    "a3": -0.024700157555627558,
+    "a2": -0.05763929374334557,
+    "a1": 0.0466591477335887,
+    "a0": -0.02574977711336949
+   },
+   "inputs": [
+    [
+     0.02,
+     -0.03,
+     1,
+     0
+    ],
+    [
+     0.52,
+     -0.03,
+     1,
+     1
+    ],
+    [
+     0.53,
+     0.05,
+     1,
+     0
+    ],
+    [
+     0.8,
+     -0.06,
+     1,
+     0
+    ],
+    [
+     1.09,
+     -0.02,
+     1,
+     0
+    ]
+   ],
+   "input_keys": [
+    "t",
+    "move_x",
+    "move_z",
+    "jump"
+   ],
+   "duration": 1.33
+  }
+ }
+}

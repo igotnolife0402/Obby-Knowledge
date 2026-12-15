@@ -178,6 +178,9 @@ Air time (flat ground, default values)
 Horizontal jump distance (flat ground)
   distance = WalkSpeed × air time
   16 × 0.54 ≈ 8.7 studs of travel while airborne.
+  Measured in Studio (data/measured.json, both rigs): the character is off the
+  ground for about 0.53 s and travels about 8.5 studs, a little less than the
+  formula because the jump state starts slightly after takeoff.
   This is how far the character's root travels, not the longest gap players
   clear. Tower obby players with default stats clear gaps of about 10 to 13
   studs edge to edge (community difficulty lists rate a 10 stud long jump

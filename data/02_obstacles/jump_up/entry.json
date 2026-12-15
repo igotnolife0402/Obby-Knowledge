@@ -36,6 +36,18 @@
         "name": "Default WalkSpeed",
         "value": 16,
         "unit": "studs/s"
+      },
+      {
+        "name": "Highest ledge reached by jumping into it",
+        "value": "R6 9.75 / R15 9.0",
+        "unit": "studs above your floor",
+        "note": "More than the 7.3 stud rise because the body is carried up the ledge's edge; measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
+      },
+      {
+        "name": "Measured jump rise",
+        "value": 7.3,
+        "unit": "studs",
+        "note": "measured in Roblox Studio by the bot (data/measured.json; method in docs/measured_in_studio.md)"
       }
     ]
   },
@@ -48,7 +60,8 @@
   "difficulty": 2,
   "version": "both",
   "sources": [
-    "docs/roblox_foundations.txt"
+    "docs/roblox_foundations.txt",
+    "data/measured.json"
   ],
   "related": [
     "foundations.movement_physics",

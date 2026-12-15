@@ -1,0 +1,101 @@
+{
+  "id": "walkthroughs.stone_facility",
+  "category": "walkthroughs",
+  "name": "Sadistically Terrifying Overachieving Neglectful Enragement Facility",
+  "aliases": [
+    "S.T.O.N.E. Facility"
+  ],
+  "summary": "A 10-floor Catastrophic tower by IceNsalt whose floors are rated individually from Insane up to Catastrophic and back down to Challenging.",
+  "sections": {
+    "ai_perception": "Floor 7 is nearly black with translucent bricks, so a frame there shows little unless a Lantern is held. Floor 5 uses invisible and transparent parts, so the visible platforms are not the full path.",
+    "how_it_works": "The wiki lists S.T.O.N.E. Facility as a Catastrophic difficulty, ascension-based tower by IceNsalt, deconfirmed from several rings and playable in its own place. A 2019 community blog guide breaks it into 10 floors with a named difficulty per floor and mostly jump-by-jump text; floors 3, 4, 6, 7 and 9 are only overviews there. The jump content is almost entirely plain-part obstacles and techniques.",
+    "failures": [
+      "The guide calls floor 6 the hardest floor and says nobody had beaten it without failing yet when written.",
+      "Floor 8 sends you back down through a dropper if you fail the poison or crack, so a death costs a lot of progress."
+    ],
+    "variants": [
+      {
+        "setup": "Floor 1 (Insane)",
+        "description": "Lava-filled boxes and pillars: head-hitter wraps (obstacles.headhitter, obstacles.wraparound), a ladder, cylinder platforms, a wallhop, a tightrope, long jumps, 1 stud pillars and an uparound."
+      },
+      {
+        "setup": "Floor 2 (Terrifying)",
+        "description": "Kill-brick landings, a 5 by 1 stud stickout wraparound, circular ladders, wallhops and thin tightropes across boxes and an outside section with 0.05 stud tightropes (obstacles.stickout, obstacles.tightrope, techniques.wallhop)."
+      },
+      {
+        "setup": "Floor 3 (Extreme)",
+        "description": "Divided into rooms with an outside section; no jump detail in the guide."
+      },
+      {
+        "setup": "Floor 4 (Remorseless)",
+        "description": "Lava everywhere with healing as the main factor (foundations.health_and_regen, foundations.kill_bricks); no jump detail."
+      },
+      {
+        "setup": "Floor 5 (Insane)",
+        "description": "Trap floor: conveyors (foundations.conveyor), invisible wraparound blocks (foundations.fake_and_invisible_parts), a wall to walk through into a maze (obstacles.mazes) and transparent platforms."
+      },
+      {
+        "setup": "Floor 6 (Catastrophic)",
+        "description": "The hardest floor in the tower; the guide only describes the start as jumps and a jumparound."
+      },
+      {
+        "setup": "Floor 7 (Insane)",
+        "description": "Almost entirely dark with translucent bricks (foundations.dark_sections); the guide suggests the Lantern item (foundations.coils_and_items)."
+      },
+      {
+        "setup": "Floor 8 (Insane)",
+        "description": "Mostly outside; an outside box, poison and a crack drop you through a dropper that sends you back to floor 1 level and up again, then a 12 stud jump, a circular wraparound and wall hugging along a transparent wall."
+      },
+      {
+        "setup": "Floor 9 (Terrifying)",
+        "description": "Wraparounds, poison and wallhopping, starting with an 11 stud wrap (obstacles.wraparound, techniques.wallhop); marked as work in progress."
+      },
+      {
+        "setup": "Floor 10 (Challenging)",
+        "description": "Climb a truss, avoid fake platforms, go up a transparent truss to a transparent path, then a 12.5 stud jump, described as the longest of the tower, to the end (foundations.trusses_and_ladders, obstacles.long_jump)."
+      }
+    ]
+  },
+  "notes": "Floor detail comes from a community user blog archive (2019), partly unfinished, with per-floor difficulty labels by that author and not official wiki ratings. Poison, droppers, \"uparound\" and \"jumparound\" have no dataset entry. Dataset mapping is mine. Alias is the abbreviation form shown on the wiki page.",
+  "sources": [
+    "https://jtoh.fandom.com/wiki/Sadistically_Terrifying_Overachieving_Neglectful_Enragement_Facility",
+    "https://jtoh.fandom.com/wiki/User_blog:Helper_Rick/STONE_Guide_Archive"
+  ],
+  "related": [
+    "courses.tower_obbies",
+    "courses.difficulty_scale"
+  ],
+  "requires": [
+    "obstacles.headhitter",
+    "obstacles.wraparound",
+    "obstacles.stickout",
+    "obstacles.tightrope",
+    "obstacles.long_jump",
+    "obstacles.mazes",
+    "foundations.kill_bricks",
+    "foundations.conveyor",
+    "foundations.dark_sections",
+    "foundations.fake_and_invisible_parts",
+    "foundations.health_and_regen",
+    "foundations.coils_and_items",
+    "foundations.trusses_and_ladders",
+    "techniques.wallhop"
+  ],
+  "tags": [
+    "jtoh",
+    "etoh",
+    "catastrophic",
+    "walkthrough",
+    "10 floors"
+  ],
+  "qa": [
+    {
+      "q": "How hard is S.T.O.N.E. Facility?",
+      "a": "The wiki rates it Catastrophic; a community guide rates its floors from Challenging up to Catastrophic."
+    },
+    {
+      "q": "What is the longest jump in S.T.O.N.E. Facility?",
+      "a": "A community guide says a 12.5 stud jump near the end, onto the castle, is the longest of the tower."
+    }
+  ]
+}
