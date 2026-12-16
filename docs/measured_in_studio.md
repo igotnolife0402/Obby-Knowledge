@@ -1,5 +1,7 @@
 # Measured in Roblox Studio
 
+> **Update 2026-12-16:** these older bench numbers were measured on the player's own character, which stutters when driven from the server. The full re-measurement on a plain R6 NPC is in `studio/physics_suite.lua`, `docs/roblox_foundations.txt` section 12b and the `_r6` keys of `data/measured.json` (for example the ledge climb is 9.50 forward / 9.25 sideways there, not 9.75).
+
 `docs/roblox_foundations.txt` holds documented and calculated numbers. This file holds numbers a bot **measured** in a real Roblox Studio play session on 2026-12-15, using `studio/bot_bench.lua` and `studio/measure.lua`. The values are stored in `data/measured.json`, which entries cite.
 
 ## Method
