@@ -246,16 +246,21 @@ Coyote window (jumping just after walking off an edge)
   the Running state, and can still jump, until the root is about 1 stud
   lower: about 4 frames at 60 fps (0.07 s). Measured in an empty baseplate
   (studio/coyote_test.lua, R15, default settings):
-    latest jump facing forward: about 1.74 to 1.79 studs past the edge
-    latest jump sideways:       about 2.08 studs past the edge
-  A coyote jump starts from where the body has dropped to (about 0.46 studs
-  lower at the latest jump), so it peaks about 6.8 studs above the floor
-  instead of 7.2.
+                                R6                  R15
+    body starts to drop         0.81 (sideways 1.17) 0.84 (sideways 1.18)
+    latest jump facing forward  2.03 (0.72 lower)    1.74 to 1.79 (0.46 lower)
+    latest jump sideways        2.16 (0.52 lower)    2.08 (0.46 lower)
+  R6 has no HipHeight: its root is at the torso centre, 3 studs above the
+  feet, and only the torso and head collide (the legs and arms do not).
+  A coyote jump starts from where the body has dropped to, so the latest one
+  peaks lower: about 6.4 studs above the floor for R6 facing forward, 6.8
+  for R15, instead of 7.2.
   Frame rate matters: the game reads the jump key once per rendered frame,
   so the press lands on a frame. With an fps limiter (input read every 1, 2
-  or 3 frames of a 60 Hz server) the latest jump that still worked was
-  1.44 to 1.69 studs past the edge at 60 fps, 0.74 to 1.79 at 30 fps and
-  0.74 to 1.58 at 20 fps. Higher frame rates (120, 240) make the latest
+  or 3 frames of a 60 Hz server) the latest forward jump that still worked
+  was, R6: 1.25 to 1.66 studs past the edge at 60 fps, 1.30 to 1.71 at 30
+  fps, 0.51 to 1.55 at 20 fps; R15: 1.44 to 1.69 at 60 fps, 0.74 to 1.79 at
+  30 fps, 0.74 to 1.58 at 20 fps. Higher frame rates (120, 240) make the latest
   possible jump reachable more consistently.
   Players also use the name "coyote jump" (or "late jump") for a related
   trick: jump at an edge, and just before landing move off the edge and

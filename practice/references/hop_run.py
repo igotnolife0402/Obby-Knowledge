@@ -77,21 +77,22 @@ def climb_reach():
     return HIT_BOTTOM if SIDEWAYS else max(sim.CLIMB, HIT_BOTTOM)
 
 
-# The legs do not collide (Roblox R15: only the root part and torso do): the body's hitbox starts HIT_BOTTOM above
+# The legs do not collide (Roblox R6: only the torso and head do): the body's hitbox starts HIT_BOTTOM above
 # the feet, 0.2 studs under the top of the legs. A part whose top is below that passes under the hitbox, and the
 # character lands on it (is stepped up onto it) as long as its root is over the part: landing works with the feet
 # up to HIT_BOTTOM below the top. This is the general rule that lets sideways (which cannot climb) still reach ledges
 # well above the 7.3-stud jump: its feet only need to come within 1.8 studs of the top.
 HIT_BOTTOM = sim.LEGS - 0.2
 
-# Coyote window (measured in Studio, studio/coyote_test.lua, R15): past the edge the body starts to drop, but the
+# Coyote window (measured in Studio, studio/coyote_test.lua, R6 and R15): past the edge the body starts to drop, but the
 # Humanoid stays in the Running state, and can still jump, until the root is about 1 stud lower. The latest jump is
 # 1.74 studs past the edge facing forward and 2.08 sideways (the wider side-on body stays on the edge longer); by then
 # the root has already dropped 0.46 studs, so the jump starts that much lower. DROP_START is where the drop begins,
 # fitted so that gravity from there gives the measured 0.46-stud drop at the latest jump.
-TAKEOFF_REACH = {False: sim.m("latest_jump_past_edge_forward_r15"), True: sim.m("latest_jump_past_edge_sideways_r15")}
-COYOTE_DROP = sim.m("coyote_late_jump_drop")
-DROP_START = {k: v - sim.WALK * math.sqrt(2 * COYOTE_DROP / sim.GRAVITY) for k, v in TAKEOFF_REACH.items()}
+# R6 (the simulator's rig): forward 2.03 with a 0.72 drop, sideways 2.16 with a 0.52 drop.
+TAKEOFF_REACH = {False: sim.m("latest_jump_past_edge_forward_r6"), True: sim.m("latest_jump_past_edge_sideways_r6")}
+COYOTE_DROP = {False: sim.m("coyote_late_jump_drop_forward_r6"), True: sim.m("coyote_late_jump_drop_sideways_r6")}
+DROP_START = {k: v - sim.WALK * math.sqrt(2 * COYOTE_DROP[k] / sim.GRAVITY) for k, v in TAKEOFF_REACH.items()}
 # fps limiter: the player's input is read once per rendered frame, so a jump can only start on a frame. 240 (every
 # physics step) is the best case; at 60 or 30 fps the take-off points are 16/60 or 16/30 studs apart
 FPS = int(os.environ.get("OBBY_FPS", "240"))

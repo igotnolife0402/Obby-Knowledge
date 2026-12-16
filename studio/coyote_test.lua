@@ -11,7 +11,12 @@
   y = 51, front edge at z = 20) and takes over the player's character (network owner = server). Nothing is saved:
   the platform disappears when Play stops.
 
-  Results (2026-12-16, R15, gravity 196.2, JumpHeight 7.2, WalkSpeed 16), stored in data/measured.json:
+  Results (2026-12-16, gravity 196.2, JumpHeight 7.2, WalkSpeed 16), stored in data/measured.json:
+  R6 (the simulator's rig):
+    forward:  drop starts 0.81 past the edge; latest jump 2.03 past the edge (root already 0.72 lower)
+    sideways: drop starts 1.17 past the edge; latest jump 2.16 past the edge (root already 0.52 lower)
+    fps limiter, forward, latest jump past the edge: 60 fps 1.25-1.66, 30 fps 1.30-1.71, 20 fps 0.51-1.55
+  R15:
     forward:  drop starts 0.84 past the edge; latest jump 1.74-1.79 past the edge (root already 0.46 lower)
     sideways: drop starts 1.18 past the edge; latest jump 2.08 past the edge
     the state stays Running for about 4 frames at 60 fps (until the root is about 1 stud lower)
@@ -21,11 +26,27 @@
   found by sweeping the start position (the timing phase) in small steps instead.
 ]]
 
+local RIG = "R6" -- "R6" or "R15": R6 swaps the player's character for a default R6 one (Play mode only)
+
 local RS = game:GetService("RunService")
 local plr = game.Players:GetPlayers()[1]
 local ch = plr.Character or plr.CharacterAdded:Wait()
+if RIG == "R6" and ch:FindFirstChildOfClass("Humanoid").RigType ~= Enum.HumanoidRigType.R6 then
+	local r6 = game.Players:CreateHumanoidModelFromDescription(Instance.new("HumanoidDescription"), Enum.HumanoidRigType.R6)
+	r6.Name = plr.Name
+	local cf = ch:GetPivot()
+	ch:Destroy()
+	r6:PivotTo(cf)
+	plr.Character = r6
+	r6.Parent = workspace
+	ch = r6
+	task.wait(1.5)
+end
 local hum = ch:WaitForChild("Humanoid")
 local root = ch:WaitForChild("HumanoidRootPart")
+hum.UseJumpPower = false -- match the place's default jump: JumpHeight 7.2
+hum.JumpHeight = 7.2
+local DOWN = RIG == "R6" and 3 or (hum.HipHeight + root.Size.Y / 2) -- root to feet
 
 local EDGE = 20
 local plat = workspace:FindFirstChild("CoyotePlat") or Instance.new("Part")
@@ -42,7 +63,7 @@ local function place(back, side)
 	hum.Jump = false
 	hum.AutoRotate = not side
 	root.AssemblyLinearVelocity = Vector3.zero
-	local cf = CFrame.new(0, 51 + hum.HipHeight + root.Size.Y / 2, EDGE - back)
+	local cf = CFrame.new(0, 51 + DOWN, EDGE - back)
 	if side then
 		cf = cf * CFrame.Angles(0, math.rad(90), 0)
 	end

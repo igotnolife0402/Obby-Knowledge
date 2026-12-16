@@ -35,11 +35,13 @@ WALK = 16.0
 GRAVITY = 196.2
 RISE = m("jump_rise_measured")                 # root rise of a default jump, studs
 V_JUMP = math.sqrt(2 * GRAVITY * RISE)
-SUPPORT = m("latest_jump_past_edge_r15")       # root can be this far past an edge and still stand / jump
-BODY_HALF_W = 1.0                              # half width of the body box (R15 torso and arms, approx.)
-BODY_HALF_D = 0.6
-BODY_DOWN = 2.6                                # root to feet (R15: HipHeight 2.19 + half the root part)
-BODY_UP = 2.6                                  # root to top of head (approx.)
+# The simulator models the R6 rig (the dataset is built on R6): measured R6 numbers, R6 body (data/measured.json r6_body)
+RIG = "R6"
+SUPPORT = m("latest_jump_past_edge_r6")        # root can be this far past an edge and still stand / jump
+BODY_HALF_W = 1.0                              # half width of the body box (R6 torso, 2 wide)
+BODY_HALF_D = 0.5                              # half depth (R6 torso, 1 deep)
+BODY_DOWN = 3.0                                # root to feet (R6: root at the torso centre, torso half 1 + legs 2)
+BODY_UP = 2.0                                  # root to top of head (R6: torso half 1 + head 1)
 LEGS = 2.0                                     # feet to the bottom of the torso (R6 and R15 legs are 2 studs)
 TORSO_TOUCH = 1.0                              # the bottom half of the 2-stud torso
 # Ledge climb (the owner's rule): jumping into a ledge, the body is carried up onto it as long as the bottom of the

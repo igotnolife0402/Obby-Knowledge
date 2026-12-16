@@ -76,7 +76,7 @@ def agreement(verbose=True):
     by = collections.Counter()
     st = stages()
     for r in recorded_runs():
-        if r["rig"] != "R15" or r["stage"] not in st:
+        if r["rig"] != sim.RIG or r["stage"] not in st:
             continue
         o = sim.simulate(st[r["stage"]], r["controller"])
         ok = (o["result"] == "cleared") == (r["result"] == "cleared")
@@ -85,7 +85,7 @@ def agreement(verbose=True):
         if not ok:
             by[st[r["stage"]]["obstacle"]] += 1
     if verbose:
-        print(f"simulator agrees with Studio on {agree}/{total} R15 runs ({100 * agree / max(total, 1):.0f}%)")
+        print(f"simulator agrees with Studio on {agree}/{total} {sim.RIG} runs ({100 * agree / max(total, 1):.0f}%)")
         for k, v in by.most_common():
             print(f"  disagreements on {k}: {v}")
     return agree, total
@@ -103,7 +103,7 @@ def fit():
     p = ROOT / "data" / "measured.json"
     d = json.loads(p.read_text(encoding="utf-8"))
     d["sim_landing_margin"]["value"] = best[0]
-    d["sim_landing_margin"]["fit"] = f"{best[1]}/{best[2]} R15 runs agree"
+    d["sim_landing_margin"]["fit"] = f"{best[1]}/{best[2]} {sim.RIG} runs agree"
     p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"best landing margin {best[0]} ({best[1]}/{best[2]}), saved to data/measured.json")
 
