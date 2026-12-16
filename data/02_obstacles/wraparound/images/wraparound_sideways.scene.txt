@@ -1,0 +1,88 @@
+# OBBY SCENE TEXT v1
+# A Roblox obby reference video, written so it can be rebuilt and re-rendered, or read by an AI agent to learn the
+# move. Units are studs and seconds; axes are Roblox world axes (Y up). One [video] section, then per clip one
+# [clip N], [parts N] and [track N] section, in the order the clips play in the video.
+#
+# [parts N]  one line per part. Every part is an axis-aligned box (no rotation: orientation rx ry rz = 0 0 0, degrees)
+#   given by its centre and full size. shape "truss" is a climbable TrussPart column of that box size. kind:
+#   safe = stand on it, goal = the platform the run ends on, wall = solid obstacle (touching its side is a fail in the
+#   solver), ceiling = solid slab overhead, kill = lava (touching it kills). transparency 0 = solid, 1 = invisible.
+#   route = order of the platforms the run takes (- = not a route platform).
+#
+# [track N]  the character's collision on every 1/30 s of the run (rows at 30 FPS of real run time, t = 0 when
+#   the run starts). Each body is one merged torso+legs box, 2 wide x 1 deep, from the feet
+#   (2.6 studs below the root, the HumanoidRootPart centre) up to the torso top (1 above the
+#   root): 3.6 tall. Columns:
+#     frame      row number (0 = run start)
+#     t          run time, seconds
+#     video_s    when this moment shows in the video, seconds from the start of the video file
+#     body       which character (sideways / forward in race clips, else "player")
+#     cx cy cz   centre of the box
+#     sx sy sz   size of the box in its own axes: width (right), height (up), depth (look)
+#     yaw        turn about Y in degrees; the box's look (front) direction is (lx, 0, lz) = (sin yaw, 0, cos yaw)
+#     lx lz      look direction (the face of the box), unit vector on the ground
+#     state      Humanoid state: Idle, Running, Jumping, Freefall, Climbing, Landed
+#     keys       keys held this frame, joined by + (W A S D Space Shift); "-" = none. Shift = shift lock on.
+#     move_x move_z   world direction the held movement key pushes (0 0 = no key, coasting)
+#   The root (HumanoidRootPart centre) is (cx, cy + 0.8, cz); the feet are at cy - 1.8.
+
+[video]
+file = wraparound_sideways.mp4
+fps = 60
+frames = 395
+duration_s = 6.583
+size = 960x540
+clips = 1
+track_rate = 30
+replay = the whole video plays once at the speed below, then again at quarter of that speed (video frames 79..394, each rendered frame shown 4 times)
+body_box = merged torso+legs, 2 wide x 1 deep x 3.6 tall (feet to torso top)
+physics = WalkSpeed 16, gravity 196.2, jump rise 7.3 (practice/sim.py)
+
+[clip 1]
+title = Wraparound 01: classic 1-stud wall (fully sideways)
+what = The standard wraparound: a 1-stud wall flush with the platform's edge, landing hidden behind it.
+template = wraparound
+sliders = {}
+video_start_s = 0.000
+video_frames = 0..78
+playback_speed = 1.00x real time
+idle_frames_before_run = 10
+hold_frames_after_landing = 18
+bodies = player (key D, shift lock on)
+controller = {"off":-0.332,"delay":0.006,"rate":428.94,"final":232.997}
+
+[parts 1]
+# name kind shape cx cy cz sx sy sz rx ry rz r g b material transparency route
+start safe box 3 0 -3 6 2 6 0 0 0 163 162 165 plastic 0 -
+wall wall box -0.5 6 -8 1 14 16 0 0 0 99 95 98 plastic 0 -
+landing goal box -4 0 -3 6 2 6 0 0 0 120 190 120 plastic 0 -
+lava kill box -0.5 -16.5 -2 26 1 30 0 0 0 255 85 40 neon 0 -
+
+[track 1]
+# frame t video_s body cx cy cz sx sy sz yaw lx lz state keys move_x move_z
+0 0 0.167 player 0.7 2.8 -5 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+1 0.033 0.200 player 0.7 2.8 -4.465 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+2 0.067 0.233 player 0.7 2.8 -3.935 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+3 0.1 0.267 player 0.7 2.8 -3.4 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+4 0.133 0.300 player 0.7 2.8 -2.865 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+5 0.167 0.333 player 0.7 2.8 -2.335 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+6 0.2 0.367 player 0.7 2.8 -1.8 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+7 0.233 0.400 player 0.7 2.8 -1.265 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+8 0.267 0.433 player 0.7 2.8 -0.735 2 3.6 1 -90 -1 0 Running D+Shift 0 1
+9 0.3 0.467 player 0.7 2.8 -0.2 2 3.6 1 -90 -1 0 Running D+Space+Shift 0 1
+10 0.333 0.500 player 0.679 4.473 0.335 2 3.6 1 -101.625 -0.979 -0.202 Jumping D+Shift -0.2 0.98
+11 0.367 0.533 player 0.541 5.888 0.845 2 3.6 1 -115.968 -0.899 -0.438 Jumping D+Shift -0.32 0.95
+12 0.4 0.567 player 0.27 7.13 1.31 2 3.6 1 -130.5 -0.76 -0.649 Jumping D+Shift -0.65 0.76
+13 0.433 0.600 player -0.094 8.147 1.693 2 3.6 1 -144.827 -0.576 -0.817 Jumping D+Shift -0.82 0.58
+14 0.467 0.633 player -0.546 8.923 1.968 2 3.6 1 -158.678 -0.364 -0.932 Jumping D+Shift -0.88 0.47
+15 0.5 0.667 player -1.05 9.5 2.13 2 3.6 1 -173.1 -0.12 -0.993 Jumping D+Shift -0.99 0.12
+16 0.533 0.700 player -1.595 9.852 2.159 2 3.6 1 -187.624 0.133 -0.991 Jumping D+Shift -0.99 -0.13
+17 0.567 0.733 player -2.105 9.989 2.061 2 3.6 1 -201.573 0.368 -0.93 Jumping D+Shift -0.97 -0.25
+18 0.6 0.767 player -2.59 9.9 1.83 2 3.6 1 -216.1 0.589 -0.808 Freefall D+Shift -0.81 -0.59
+19 0.633 0.800 player -3.003 9.596 1.486 2 3.6 1 -230.424 0.771 -0.637 Freefall D+Shift -0.64 -0.77
+20 0.667 0.833 player -3.308 9.095 1.064 2 3.6 1 -244.373 0.902 -0.433 Freefall D+Shift -0.54 -0.84
+21 0.7 0.867 player -3.51 8.35 0.56 2 3.6 1 -259 0.982 -0.191 Freefall D+Shift -0.19 -0.98
+22 0.733 0.900 player -3.58 7.38 0.035 2 3.6 1 -273.524 0.998 0.061 Freefall D+Shift 0.06 -1
+23 0.767 0.933 player -3.511 6.231 -0.485 2 3.6 1 -287.375 0.954 0.299 Freefall D+Shift 0.18 -0.98
+24 0.8 0.967 player -3.32 4.83 -0.99 2 3.6 1 -301.9 0.849 0.528 Freefall D+Shift 0.53 -0.85
+25 0.866 1.017 player -3.01 3.22 -1.42 2 3.6 1 -316.2 0.692 0.722 Landed Shift 0 0

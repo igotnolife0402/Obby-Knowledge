@@ -10,6 +10,7 @@ The entries in `data/` explain obstacles in words. This folder gives an AI somet
 | `generate_stages.py` | Builds the stages from each obstacle's sizes and tiers (`params.tiers` in the entries) |
 | `import_studio.py` | Builds the bot's queue, and imports its results into stages and runs |
 | `inbox_server.py` | Local HTTP server the Studio bot posts results to (Studio cannot write files) |
+| `sim_practice.py` | Solves about 2000 stage variants (every obstacle over a fine grid of sizes) in the simulator, with robustness and labelled failed attempts, into `sim_data/sim_stages.jsonl.gz`. Test-stage sizes are left out. Runs on 2 low-priority workers by default |
 | `sim.py` | A fast simulator and reward function, calibrated on the Studio runs |
 | `evaluate.py` | Scores an AI's attempts on the test set, and checks the simulator against Studio |
 

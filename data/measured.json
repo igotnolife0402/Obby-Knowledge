@@ -46,7 +46,7 @@
   "highest_ledge_climbed_r15": {
     "value": 9.0,
     "unit": "studs",
-    "description": "R15: tallest ledge reached by holding forward and jump into it"
+    "description": "R15: tallest ledge reached by holding forward and jump into it (old bot measurement; superseded by the owner's rule that the body climbs while the bottom of the torso touches the ledge, which clears 9.5: see docs/roblox_foundations.txt, Ledge climb, and practice/sim.py CLIMB)"
   },
   "bot_long_jump_reliable": {
     "value": 10.25,

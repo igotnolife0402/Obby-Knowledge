@@ -40,7 +40,13 @@ BODY_HALF_W = 1.0                              # half width of the body box (R15
 BODY_HALF_D = 0.6
 BODY_DOWN = 2.6                                # root to feet (R15: HipHeight 2.19 + half the root part)
 BODY_UP = 2.6                                  # root to top of head (approx.)
-CLIMB = m("highest_ledge_climbed_r15") - RISE  # extra height you are carried up a ledge you jump into
+LEGS = 2.0                                     # feet to the bottom of the torso (R6 and R15 legs are 2 studs)
+TOUCH = 0.3                                    # contact margin the hitbox uses at its bottom (see _overlaps)
+# Ledge climb (the owner's rule): jumping into a ledge, the body is carried up onto it as long as the BOTTOM OF THE
+# TORSO touches the ledge, i.e. reaches its top edge (within the hitbox's contact margin). In feet terms: the feet
+# may be up to LEGS + TOUCH = 2.3 studs below the ledge's top. A default jump rises 7.3, so ledges up to about
+# 9.6 studs above the floor are climbed (the older Studio bot measurement, 9.0 for R15, was too low).
+CLIMB = LEGS + TOUCH
 LAND = m("sim_landing_margin")                 # landing: root may be this far outside a part's top and still land (fitted)
 
 
@@ -95,7 +101,8 @@ def simulate(stage, p, record=False):
                 a = p["a1"] if d < p["t1"] else p["a2"] if d < p["t1"] + p["t2"] else p["a3"]
                 move = heading(a)
             if record:
-                frames.append([round(t, 3), round(x, 2), round(y, 2), round(z, 2), round(move[0], 2), round(move[1], 2), int(jump_now)])
+                state = "Running" if grounded else ("Jumping" if vy > 0 else "Freefall")
+                frames.append([round(t, 3), round(x, 2), round(y, 2), round(z, 2), round(move[0], 2), round(move[1], 2), int(jump_now), state])
         if jump_now and grounded:
             vy, grounded = V_JUMP, False
         jump_now = False

@@ -100,6 +100,20 @@ Other movement notes
   up. Wedges steeper than that cannot be walked up normally.
   Steps up to roughly the character's hip area are climbed automatically.
 
+Ledge climb (jumping into a ledge)
+  Jumping into a ledge that is taller than the jump, the character is still
+  carried up onto it as long as the bottom of its torso touches the ledge:
+  the torso's bottom edge (2 studs above the feet, where the legs end)
+  reaches the ledge's top edge. So the feet may be up to about 2 studs below
+  the top (2.3 counting the hitbox's small contact margin). With the default
+  jump (the root rises 7.3 studs) that means ledges up to about 9.5 studs
+  above the floor you jump from can be climbed; 10 studs cannot. Touching the
+  ledge's face early does not end the jump: the body is stopped at the face
+  but keeps rising along it while forward is held, so it is carried up near
+  the top of the jump. Shift lock sideways (D held) and facing forward (W)
+  reach the same height. The practice simulator (practice/sim.py, CLIMB) and
+  the reference videos (practice/references) use this rule.
+
 
 ------------------------------------------------------------------------------
 3. GRAVITY
@@ -316,9 +330,9 @@ an earlier floor, which is why consistency matters more than speed there.
 
 Climbing
   TrussParts and ladders made of correctly spaced rungs can be climbed by
-  walking into them. Climbing speed depends on WalkSpeed (the exact ratio is not
-  documented; treat it as slower than walking). Jumping while climbing leaps
-  off the truss.
+  walking into them. Humanoids climb at 70% of their WalkSpeed (Roblox's
+  Humanoid.Climbing documentation): 11.2 studs/s at the default WalkSpeed 16.
+  Jumping while climbing leaps off the truss.
 
 Swimming
   In Terrain water the character swims; jump rises, movement keys swim in the

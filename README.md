@@ -44,6 +44,7 @@ practice/                     playable practice stages, solutions, recorded runs
   stages/train/ stages/test/  one JSON layout per stage, sizes taken from the obstacles' params.tiers
   runs/                       recorded bot runs: frames, inputs, positions, result, failure cause
   sim.py                      simple physics simulator and reward function, tuned to the Studio data
+  sim_practice.py             solves about 2000 stage variants in the simulator (practice/sim_data)
   evaluate.py                 scores an AI on the held-out test stages
 studio/                       Luau scripts that build, solve and measure stages in Roblox Studio
 scripts/build.py              validates everything and builds dist/
@@ -52,6 +53,7 @@ dist/                         generated training files (never edit by hand)
   obby_qa.jsonl               chat-format training rows: every Q&A pair plus one "Explain X" row per entry
   obby_images.jsonl           one row per image: path, description, and how to recognise the entry
   obby_practice.jsonl         one chat row per training stage: the layout in words, the plan, the exact inputs
+  obby_sim_practice.jsonl     thousands of simulated rows: solve a stage, diagnose a failed attempt, say when no solution exists
   spacing_by_tier.md          design table: every obstacle's size per difficulty tier
 ```
 
@@ -63,7 +65,8 @@ Entries teach what things are and how they work. The `practice/` folder lets an 
 2. **Solutions.** A bot in Roblox Studio searched each stage for inputs that clear it. Every solved stage stores the exact input timeline per rig (R6 and R15) and how often it still clears with small timing and aim errors.
 3. **Recorded runs.** `practice/runs/` holds successful and failed runs with every frame (position, inputs, state). Each failure is labelled with its cause: jumped too early, too late, overshot, fell short, slid off, hit a kill brick...
 4. **Simulator and reward.** `practice/sim.py` replays inputs on a stage in a simple physics model tuned to the Studio measurements, and gives a reward, so an AI can practise thousands of times without Roblox.
-5. **Test set.** `practice/evaluate.py` scores an AI's attempts on the test stages it never trained on: clear rate, first-try rate, deaths per clear, and time compared to the bot.
+5. **Volume.** `practice/sim_practice.py` builds every obstacle over a fine grid of sizes (about 2000 stages), solves each in the simulator, measures how forgiving the solution is, and keeps failed attempts labelled with their cause. The build turns these into thousands of chat rows in `dist/obby_sim_practice.jsonl`: how to clear a stage, what went wrong in a failed attempt and how to fix it, and an honest answer when no solution was found. They are simulated (about 85% agreement with Studio), so the Studio-verified stages stay the ground truth.
+6. **Test set.** `practice/evaluate.py` scores an AI's attempts on the test stages it never trained on: clear rate, first-try rate, deaths per clear, and time compared to the bot.
 
 See `practice/README.md` and `studio/README.md` for the details and how to regenerate everything.
 

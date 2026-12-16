@@ -13,6 +13,8 @@ Layout:
     practice/stages/<split>/<id>.json          generated practice stages (practice/generate_stages.py),
                                                with Studio-verified solutions (practice/import_studio.py)
     practice/runs/<split>/<id>__<rig>.jsonl    recorded Studio bot runs, successes and labelled failures
+    practice/sim_data/sim_stages.jsonl.gz      about 2000 simulator-solved stages with labelled failures
+                                               (practice/sim_practice.py) -> dist/obby_sim_practice.jsonl
 
 The number prefix sets the learning order; the category name is the folder name without it.
 An entry's id is <category>.<slug>.
@@ -344,6 +346,85 @@ def write_practice(stages, names):
     return rows
 
 
+def describe_attempt(s, c):
+    """The controller settings of one attempt, in player terms."""
+    parts = [f"start {c['dx']:+.2f} studs sideways from the usual spot and hold {deg(c['a0'])};"]
+    if s.get("jump") is False:
+        parts.append("never jump, just keep walking.")
+    else:
+        parts.append(f"jump when your body's centre is {side(round(c['off'], 2), 'past', 'before')} the edge;")
+        parts.append(f"in the air hold {deg(c['a1'])} for {c['t1']:.2f} s, then {deg(c['a2'])} for {c['t2']:.2f} s, then {deg(c['a3'])} until you land.")
+    return " ".join(parts)
+
+
+FIXES = {
+    "touched a kill brick": "Take off so you are at the top of your jump as you pass over the kill brick; for a tall one, jump a little earlier and keep holding forward.",
+    "did not reach the goal in time (stuck against a wall or a ledge)": "You got stuck on a solid part. Around a wall, steer further out past its end before you turn in; at a ledge, jump closer so your legs reach its top.",
+    "never jumped": "Press jump before your platform ends.",
+    "jumped too late: walked off the edge before the jump started": "Jump earlier. Your body can only be about 1.9 studs past the edge (R15) when you press jump; after that you are already falling and the jump does nothing.",
+    "jumped too early: took off well before the edge": "Jump later, right at the edge, so the whole jump is spent over the gap.",
+    "overshot the landing": "You flew past it. Jump a little earlier or steer less straight at it near the end, so you come down on the platform instead of beyond it.",
+    "fell short of the landing": "You did not travel far enough. Jump as close to the edge as you can and hold toward the landing for the whole jump.",
+    "steered off to the side of the landing": "Your direction was off. Line up with the landing before you jump and steer toward its middle.",
+    "too low: reached the landing below its top and slid off its side": "You arrived below the landing's top. Jump closer to it so you are still high enough when you reach it.",
+    "touched the landing but slipped off its edge": "You only clipped its edge. Aim for the middle of the landing.",
+}
+
+
+def write_sim_practice(names):
+    """Chat rows from the simulator stage set (practice/sim_data): solve, diagnose a failure, honest no-solution."""
+    import gzip
+    path = ROOT / "practice" / "sim_data" / "sim_stages.jsonl.gz"
+    if not path.exists():
+        return 0
+    note = "(Simulated with practice/sim.py, R15, default physics; the simulator agrees with Roblox Studio on about 85% of recorded runs.)"
+    rows = 0
+    with gzip.open(path, "rt", encoding="utf-8") as src, open(DIST / "obby_sim_practice.jsonl", "w", encoding="utf-8", newline="\n") as f:
+        def emit(kind, s, q, a):
+            nonlocal rows
+            f.write(json.dumps({"id": f"sim.{s['id']}.{kind}", "obstacle": s["obstacle"], "kind": kind, "messages": [
+                {"role": "system", "content": SYSTEM}, {"role": "user", "content": q},
+                {"role": "assistant", "content": a}]}, ensure_ascii=False) + "\n")
+            rows += 1
+        for line in src:
+            rec = json.loads(line)
+            s, sol = rec["stage"], rec["solution"]
+            obstacle = names[s["obstacle"]].lower()
+            layout = describe_stage(s, names)
+            if sol["solved"]:
+                a = ["Plan:"] + [f"{i}. {x}" for i, x in enumerate(s["plan"], 1)]
+                a.append("Exact inputs that clear it: " + describe_attempt(s, sol["controller"]))
+                a.append(f"It takes about {sol['time']:.1f} s. With small random timing and steering errors it still clears "
+                         f"{round(sol['success_rate_with_small_errors'] * 100)}% of the time, and {round(sol['clear_share_of_random_attempts'] * 100)}% "
+                         f"of random attempts cleared it, so it is {'forgiving' if sol['success_rate_with_small_errors'] >= 0.8 else 'tight: small mistakes fail it' if sol['success_rate_with_small_errors'] >= 0.4 else 'very tight: it needs near-perfect inputs'}.")
+                if s.get("tier"):
+                    a.append(f"Difficulty: about {s['tier']['name']} ({s['tier']['method']}).")
+                a.append(note)
+                emit("solve", s, f"How do I clear this {obstacle} stage?\n" + layout, "\n".join(a))
+            else:
+                emit("unsolved", s, f"Can this {obstacle} stage be cleared with default physics?\n" + layout,
+                     f"No inputs were found that clear it in {rec['attempts_searched']} simulated attempts, so it is probably beyond "
+                     "what a default character can do with a plain jump. Check the limits: a flat long jump reaches about 10 to 12 studs, "
+                     "a jump up about 9 studs, a wrap about 8 studs. Also note the simulated player always holds a direction and never lets go of "
+                     "forward, so stages that need you to stop moving mid-air (like long drops onto short platforms) may still be possible for a real player. " + note)
+            for r in rec["runs"]:
+                if r["kind"] != "failure":
+                    continue
+                q = (f"I keep failing this {obstacle} stage.\n" + layout + "\nWhat I did: " + describe_attempt(s, r["controller"])
+                     + f"\nWhat happened: {'I touched the kill brick' if r['result'] == 'died_kill' else 'I ran out of time' if r['result'] == 'timeout' else 'I fell'}. What went wrong?")
+                a = [f"What went wrong: {r['cause']}.", FIXES.get(r["cause"], "")]
+                if sol["solved"]:
+                    c, sc = r["controller"], sol["controller"]
+                    if s.get("jump") is not False and abs(c["off"] - sc["off"]) >= 0.3:
+                        a.append(f"Your takeoff was {abs(c['off'] - sc['off']):.1f} studs {'later' if c['off'] > sc['off'] else 'earlier'} than one that works.")
+                    a.append("Inputs that clear it: " + describe_attempt(s, sc))
+                else:
+                    a.append("No clearing inputs were found for this stage in the simulator, so it may not be possible with a plain jump.")
+                a.append(note)
+                emit("diagnose", s, q, " ".join(x for x in a if x))
+    return rows
+
+
 def main():
     entries, errors = load()
     practice = build_practice({e["id"]: e["name"] for e in entries}, errors)
@@ -379,11 +460,12 @@ def main():
                 images += 1
     write_spacing_table(entries)
     prows = write_practice(practice, names)
+    srows = write_sim_practice(names)
     cats = []
     for e in entries:
         if e["category"] not in cats:
             cats.append(e["category"])
-    print(f"OK: {len(entries)} entries, {pairs} chat rows, {images} images, {len(practice)} practice stages ({prows} train rows), categories: {', '.join(cats)}")
+    print(f"OK: {len(entries)} entries, {pairs} chat rows, {images} images, {len(practice)} practice stages ({prows} train rows), {srows} simulated practice rows, categories: {', '.join(cats)}")
 
 
 if __name__ == "__main__":
