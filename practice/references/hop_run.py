@@ -66,17 +66,22 @@ def overlaps(b, x, y, z, ux, uz, shrink=0.02):
     hx = sim.BODY_HALF_D if wide_on_z else sim.BODY_HALF_W
     hz = sim.BODY_HALF_W if wide_on_z else sim.BODY_HALF_D
     return (b["x0"] < x + hx - shrink and x - hx + shrink < b["x1"] and b["z0"] < z + hz - shrink
-            and z - hz + shrink < b["z1"] and b["y0"] < y + sim.BODY_UP and y - sim.BODY_DOWN + 0.3 < b["y1"])
+            and z - hz + shrink < b["z1"] and b["y0"] < y + sim.BODY_UP and y - sim.BODY_DOWN + HIT_BOTTOM < b["y1"])
 
 
 def climb_reach():
     """How far below a ledge's top the feet may be and still get onto it. Facing forward the body climbs the ledge
     while the bottom half of the torso touches it (sim.CLIMB, 3 studs). Sideways (shift lock) it cannot climb: it has
-    to get its feet onto the top, like a normal landing (only the hitbox's 0.3-stud contact margin)."""
-    return STEP_UP if SIDEWAYS else sim.CLIMB
+    to land on the top: the ledge has to pass under its hitbox (HIT_BOTTOM above the feet)."""
+    return HIT_BOTTOM if SIDEWAYS else max(sim.CLIMB, HIT_BOTTOM)
 
 
-STEP_UP = 0.3                # the hitbox's contact margin at its bottom (overlaps(): feet + 0.3)
+# The legs do not collide (Roblox R15: only the root part and torso do): the body's hitbox starts HIT_BOTTOM above
+# the feet, 0.2 studs under the top of the legs. A part whose top is below that passes under the hitbox, and the
+# character lands on it (is stepped up onto it) as long as its root is over the part: landing works with the feet
+# up to HIT_BOTTOM below the top. This is the general rule that lets sideways (which cannot climb) still reach ledges
+# well above the 7.3-stud jump: its feet only need to come within 1.8 studs of the top.
+HIT_BOTTOM = sim.LEGS - 0.2
 
 LAST_CONTACT = -1e9          # highest feet height reached while pressed against the target's face (hop sets it)
 
@@ -128,7 +133,8 @@ def hop(B, cur, tgt, x, y, z, takeoff):
             landed = None
             if vy < 0:
                 for b in B:
-                    if b["route"] is not None and ny - sim.BODY_DOWN <= b["y1"] <= y - sim.BODY_DOWN + 1e-6 and supports(b, x, z, sim.LAND):
+                    if b["route"] is not None and ny - sim.BODY_DOWN <= b["y1"] <= ny - sim.BODY_DOWN + HIT_BOTTOM \
+                            and supports(b, x, z, sim.LAND):
                         landed = b
                         break
             climb = False
@@ -225,7 +231,7 @@ def air_batch(B, tgt, ux, uz, xs, y, zs):
         undecided = alive.copy()
         falling = vy < 0
         for b in route:                                    # landing on a top
-            land = (undecided & falling & (ny - sim.BODY_DOWN <= b["y1"]) & (b["y1"] <= yy - sim.BODY_DOWN + 1e-6)
+            land = (undecided & falling & (ny - sim.BODY_DOWN <= b["y1"]) & (b["y1"] <= ny - sim.BODY_DOWN + HIT_BOTTOM)
                     & (b["x0"] - mxL <= x) & (x <= b["x1"] + mxL) & (b["z0"] - mzL <= z) & (z <= b["z1"] + mzL))
             if b is tgt:
                 ok |= land
@@ -233,7 +239,7 @@ def air_batch(B, tgt, ux, uz, xs, y, zs):
             alive &= ~land
         def hits(b, x, z):
             return (undecided & (b["x0"] < x + hx - sh) & (x - hx + sh < b["x1"]) & (b["z0"] < z + hz - sh)
-                    & (z - hz + sh < b["z1"]) & (b["y0"] < ny + sim.BODY_UP) & (ny - sim.BODY_DOWN + 0.3 < b["y1"]))
+                    & (z - hz + sh < b["z1"]) & (b["y0"] < ny + sim.BODY_UP) & (ny - sim.BODY_DOWN + HIT_BOTTOM < b["y1"]))
         for b in solids:                                   # touching a side: carried up, climbed, or slides along it
             ov = hits(b, x, z)
             if b is tgt:

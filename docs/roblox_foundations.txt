@@ -113,8 +113,17 @@ Ledge climb (jumping into a ledge)
   but keeps rising along it while forward is held, so it is carried up near
   the top of the jump. This climb only works facing forward (W held, no
   shift lock). Sideways in shift lock (D or A held) the character cannot
-  climb a ledge: the feet have to get onto the top like a normal landing, so
-  sideways only reaches ledges up to about 7.5 studs. The practice simulator (practice/sim.py, CLIMB) and
+  climb a ledge; it has to land on top.
+
+Landing with the feet below the top (legs do not collide)
+  Only the root part and torso collide; the legs do not. The body's hitbox
+  starts 0.2 studs under the top of the legs (1.8 studs above the feet), so a
+  ledge whose top is lower than that passes under the hitbox, and when the
+  root comes over the ledge the character lands on it and is stepped up onto
+  it. Landing therefore works with the feet up to 1.8 studs below the top.
+  With the default jump (feet peak about 7.4 studs above the take-off floor)
+  sideways lands on ledges up to about 9.2 studs: 9 studs is made, 10 is
+  not. Facing forward the climb (above) reaches further, about 10.4 studs. The practice simulator (practice/sim.py, CLIMB) and
   the reference videos (practice/references) use this rule.
 
 
