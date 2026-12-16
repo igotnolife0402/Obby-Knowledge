@@ -65,7 +65,7 @@ def caption(img, fr, title, big):
     d.rectangle((0, 0, im.width, h), fill=(88, 44, 140))
     f = font(26 if big else 17)
     state = {"Running": "running", "Jumping": "jumping (rising)", "Freefall": "falling", "Idle": "standing at the start", "Climbing": "climbing",
-             "Landed": "landed"}[fr["state"]]
+             "SteppingUp": "stepping up", "Landed": "landed"}[fr["state"]]
     txt = f"{title}   t = {fr['t']:.2f} s   {state}   held: {fr['held']}"
     d.text((12, 8 if big else 5), txt, font=f, fill=(255, 255, 255))
     hud(im, fr, big)

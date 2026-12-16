@@ -49,7 +49,7 @@ HEADER = f"""# OBBY SCENE TEXT v1
 #     sx sy sz   size of the box in its own axes: width (right), height (up), depth (look)
 #     yaw        turn about Y in degrees; the box's look (front) direction is (lx, 0, lz) = (sin yaw, 0, cos yaw)
 #     lx lz      look direction (the face of the box), unit vector on the ground
-#     state      Humanoid state: Idle, Running, Jumping, Freefall, Climbing, Landed
+#     state      Humanoid state: Idle, Running, Jumping, Freefall, Climbing, SteppingUp (landed with the feet below the top), Landed
 #     keys       keys held this frame, joined by + (W A S D Space Shift); "-" = none. Shift = shift lock on.
 #     move_x move_z   world direction the held movement key pushes (0 0 = no key, coasting)
 #   The root (HumanoidRootPart centre) is (cx, cy + {(sim.BODY_DOWN - TORSO_TOP) / 2:g}, cz); the feet are at cy - {(sim.BODY_DOWN + TORSO_TOP) / 2:g}.

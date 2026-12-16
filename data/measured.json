@@ -120,5 +120,57 @@
     "unit": "studs",
     "description": "Simulator setting, not an engine number: how far outside a part's top the root may be when falling onto it and still land. Fitted so practice/sim.py agrees best with the Studio runs (practice/evaluate.py --fit-sim).",
     "fit": "366/430 R15 runs agree"
+  },
+  "coyote_drop_start_forward_r15": {
+    "value": 0.84,
+    "unit": "studs",
+    "description": "R15 facing forward, walking off an edge: how far past the edge the root is when the body starts to drop (first 60 Hz frame with a drop; the true start is up to one frame, 0.27 studs, earlier). Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R15 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
+  },
+  "coyote_drop_start_sideways_r15": {
+    "value": 1.18,
+    "unit": "studs",
+    "description": "R15 sideways (shift lock, side-on to the movement), walking off an edge: how far past the edge the root is when the body starts to drop. Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R15 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
+  },
+  "coyote_window_frames": {
+    "value": 4,
+    "unit": "frames at 60 fps",
+    "description": "Coyote window: after walking off an edge the body drops but the Humanoid stays in the Running state, and can still jump, for about 4 frames at 60 fps (about 0.07 s), until the root is about 1 stud lower and the state turns to Freefall. Roblox has no scripted coyote time; this window comes from the Humanoid's floor check. Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R15 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
+  },
+  "latest_jump_past_edge_forward_r15": {
+    "value": 1.79,
+    "unit": "studs",
+    "description": "R15 facing forward: the latest jump that still works, root this far past the edge, the most found in any run (1.74 from a timing sweep at 60 fps, 1.79 in the 30 fps run); treat it as a lower bound for perfect 240 fps timing. Replaces latest_jump_past_edge_r15 (1.94) for forward running. Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R15 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
+  },
+  "latest_jump_past_edge_sideways_r15": {
+    "value": 2.08,
+    "unit": "studs",
+    "description": "R15 sideways in shift lock: the latest jump that still works, root this far past the edge, the most found in a timing sweep at 60 fps (a lower bound; forward gained 0.05 more in a finer test). Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R15 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
+  },
+  "coyote_late_jump_drop": {
+    "value": 0.46,
+    "unit": "studs",
+    "description": "How far the root has already dropped at the latest coyote jump (both facings); the jump starts that much lower, so its peak is about 6.8 studs above the floor instead of 7.2. Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R15 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
+  },
+  "latest_jump_by_input_fps_forward_r15": {
+    "value": {
+      "240 (best timing)": 1.79,
+      "60": {
+        "min": 1.44,
+        "mean": 1.55,
+        "max": 1.69
+      },
+      "30": {
+        "min": 0.74,
+        "mean": 1.42,
+        "max": 1.79
+      },
+      "20": {
+        "min": 0.74,
+        "mean": 1.11,
+        "max": 1.58
+      }
+    },
+    "unit": "studs past the edge",
+    "description": "fps limiter test: the player's input (move and jump) read only every 1, 2 or 3 server frames (60, 30, 20 fps), pressing jump on the last frame that still jumps, over 6 timing phases each. Lower fps makes the late jump earlier and less consistent. 240 fps cannot be read by a Studio server script (60 Hz); its value is the best timing found by sweeping the timing phase. Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R15 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
   }
 }

@@ -123,7 +123,11 @@ Landing with the feet below the top (legs do not collide)
   it. Landing therefore works with the feet up to 1.8 studs below the top.
   With the default jump (feet peak about 7.4 studs above the take-off floor)
   sideways lands on ledges up to about 9.2 studs: 9 studs is made, 10 is
-  not. Facing forward the climb (above) reaches further, about 10.4 studs. The practice simulator (practice/sim.py, CLIMB) and
+  not. Facing forward the climb (above) reaches further, about 10.4 studs.
+  Sideways the side-on body is 2 studs long along the movement, so it is
+  already over a ledge's top when the root is still 1 stud short of the
+  edge: in shift lock it lands with the root up to about 1 stud outside the
+  top, which is how a sideways long jump clears 12 studs. The practice simulator (practice/sim.py, CLIMB) and
   the reference videos (practice/references) use this rule.
 
 
@@ -232,8 +236,31 @@ Jumping down to a lower platform
 
 How a jump is triggered
   The character can only jump while standing on something (the Humanoid's floor
-  check). There is no built-in double jump and no built-in coyote time (a
-  grace period after walking off an edge); games add these with scripts.
+  check). There is no built-in double jump; games add one with scripts.
+
+Coyote window (jumping just after walking off an edge)
+  Roblox has no scripted coyote time, but the Humanoid's floor check gives
+  one anyway. Walking off an edge, the body starts to drop (facing forward
+  when the root is about 0.8 studs past the edge, sideways in shift lock
+  about 1.2, because the side-on body is wider), yet the Humanoid stays in
+  the Running state, and can still jump, until the root is about 1 stud
+  lower: about 4 frames at 60 fps (0.07 s). Measured in an empty baseplate
+  (studio/coyote_test.lua, R15, default settings):
+    latest jump facing forward: about 1.74 to 1.79 studs past the edge
+    latest jump sideways:       about 2.08 studs past the edge
+  A coyote jump starts from where the body has dropped to (about 0.46 studs
+  lower at the latest jump), so it peaks about 6.8 studs above the floor
+  instead of 7.2.
+  Frame rate matters: the game reads the jump key once per rendered frame,
+  so the press lands on a frame. With an fps limiter (input read every 1, 2
+  or 3 frames of a 60 Hz server) the latest jump that still worked was
+  1.44 to 1.69 studs past the edge at 60 fps, 0.74 to 1.79 at 30 fps and
+  0.74 to 1.58 at 20 fps. Higher frame rates (120, 240) make the latest
+  possible jump reachable more consistently.
+  Players also use the name "coyote jump" (or "late jump") for a related
+  trick: jump at an edge, and just before landing move off the edge and
+  press jump again, getting a jump in mid-air while dropping past the edge;
+  it is mostly used to get past head hitters.
   Holding the jump button re-jumps automatically as soon as the character lands,
   which is how players chain fast jumps.
 

@@ -22,6 +22,7 @@ when the head reaches it (headhitter). Touching any other part's side, or fallin
 """
 import json
 import math
+import os
 
 import numpy as np
 import pathlib
@@ -83,6 +84,39 @@ def climb_reach():
 # well above the 7.3-stud jump: its feet only need to come within 1.8 studs of the top.
 HIT_BOTTOM = sim.LEGS - 0.2
 
+# Coyote window (measured in Studio, studio/coyote_test.lua, R15): past the edge the body starts to drop, but the
+# Humanoid stays in the Running state, and can still jump, until the root is about 1 stud lower. The latest jump is
+# 1.74 studs past the edge facing forward and 2.08 sideways (the wider side-on body stays on the edge longer); by then
+# the root has already dropped 0.46 studs, so the jump starts that much lower. DROP_START is where the drop begins,
+# fitted so that gravity from there gives the measured 0.46-stud drop at the latest jump.
+TAKEOFF_REACH = {False: sim.m("latest_jump_past_edge_forward_r15"), True: sim.m("latest_jump_past_edge_sideways_r15")}
+COYOTE_DROP = sim.m("coyote_late_jump_drop")
+DROP_START = {k: v - sim.WALK * math.sqrt(2 * COYOTE_DROP / sim.GRAVITY) for k, v in TAKEOFF_REACH.items()}
+# fps limiter: the player's input is read once per rendered frame, so a jump can only start on a frame. 240 (every
+# physics step) is the best case; at 60 or 30 fps the take-off points are 16/60 or 16/30 studs apart
+FPS = int(os.environ.get("OBBY_FPS", "240"))
+
+
+def past_edge(b, x, z):
+    """How far the root is outside part b's top (0 while it is over it)."""
+    return max(b["x0"] - x, x - b["x1"], b["z0"] - z, z - b["z1"], 0.0)
+
+
+def sag(b, x, z):
+    """How far the root has dropped while still in the coyote window walking off part b."""
+    d = past_edge(b, x, z) - DROP_START[SIDEWAYS]
+    if d <= 0:
+        return 0.0
+    t = d / sim.WALK
+    return 0.5 * sim.GRAVITY * t * t
+
+
+def land_margin():
+    """How far outside a part's top the root may be and still land, along the movement: the fitted LAND, or the
+    body's half length along the movement when that is longer (sideways the 2-wide hitbox is already over the top)."""
+    return max(sim.LAND, sim.BODY_HALF_W if SIDEWAYS else sim.BODY_HALF_D)
+
+
 LAST_CONTACT = -1e9          # highest feet height reached while pressed against the target's face (hop sets it)
 
 
@@ -103,17 +137,18 @@ def hop(B, cur, tgt, x, y, z, takeoff):
             feet = y - sim.BODY_DOWN
             same = [b for b in B if b["route"] is not None and abs(b["y1"] - feet) < 1e-6]
             nxt = next((b for b in same if b is not on and supports(b, nx, nz, 0.0)), None)
-            # the measured take-off reach (sim.SUPPORT) is the sideways one; facing forward the body is REACH thinner
-            # along the movement, so it must jump REACH sooner
-            if nxt is None and supports(on, nx, nz, sim.SUPPORT if SIDEWAYS else sim.SUPPORT - REACH):
+            # the latest take-off: the end of the coyote window (TAKEOFF_REACH past the edge)
+            if nxt is None and past_edge(on, nx, nz) <= TAKEOFF_REACH[SIDEWAYS]:
                 nxt = on
             hit = any(overlaps(b, nx, y, nz, ux, uz) for b in B if b not in same and b["kind"] != "ceiling")
             if takeoff is not None and walked >= takeoff - 1e-9:
                 air, vy, jumped = True, sim.V_JUMP, True
+                y -= sag(on, x, z)                        # a coyote jump starts from where the body has dropped to
             elif nxt is None or hit:
                 if takeoff is None:
                     return f"blocked:{walked:.4f}", frames, x, y, z, walked
                 air, vy, jumped = True, sim.V_JUMP, True
+                y -= sag(on, x, z)
             else:
                 on, x, z = nxt, nx, nz
                 walked += sim.WALK * DT
@@ -134,7 +169,7 @@ def hop(B, cur, tgt, x, y, z, takeoff):
             if vy < 0:
                 for b in B:
                     if b["route"] is not None and ny - sim.BODY_DOWN <= b["y1"] <= ny - sim.BODY_DOWN + HIT_BOTTOM \
-                            and supports(b, x, z, sim.LAND):
+                            and supports(b, x, z, land_margin()):
                         landed = b
                         break
             climb = False
@@ -177,12 +212,13 @@ def hop(B, cur, tgt, x, y, z, takeoff):
                 elif landed is tgt and top - y > 0.3:
                     # carried up the ledge's edge (feet below its top): straight up the face for 2/3 of 0.1 s, then
                     # onto the top at walking speed (moving forward while still below the top would go into the part)
+                    # sideways it cannot climb: it landed with its feet below the top and is stepped up onto it
+                    up = "Climbing" if top - y > HIT_BOTTOM + 1e-6 else "SteppingUp"
                     steps, fwd = 16, 8
                     for j in range(1, steps + 1):
-                        frames.append((x, y + (top - y) * j / steps, z, ux, uz, False, "Climbing"))
+                        frames.append((x, y + (top - y) * j / steps, z, ux, uz, False, up))
                     for j in range(1, fwd + 1):
-                        frames.append((x + ux * sim.WALK * DT * j, top, z + uz * sim.WALK * DT * j, ux, uz, False,
-                                       "Climbing"))
+                        frames.append((x + ux * sim.WALK * DT * j, top, z + uz * sim.WALK * DT * j, ux, uz, False, up))
                     x, z = frames[-1][0], frames[-1][2]
                 y = top
                 frames.append((x, y, z, ux, uz, False, "Running"))
@@ -190,7 +226,8 @@ def hop(B, cur, tgt, x, y, z, takeoff):
             if y - sim.BODY_DOWN < floor:
                 return "fail", frames, x, y, z, walked
         state = "Running" if not air else ("Jumping" if vy > 0 else "Freefall")
-        frames.append((x, y, z, 0.0 if braking else ux, 0.0 if braking else uz, jumped, state))
+        fy = y if air else y - sag(on, x, z)
+        frames.append((x, fy, z, 0.0 if braking else ux, 0.0 if braking else uz, jumped, state))
         k += 1
     return "fail", frames, x, y, z, walked
 
@@ -200,7 +237,7 @@ def air_batch(B, tgt, ux, uz, xs, y, zs):
     all stepped together. Returns a bool array: which take-offs land on tgt. Same rules, in the same order, as hop()."""
     n = len(xs)
     x, z = xs.astype(float).copy(), zs.astype(float).copy()
-    yy = np.full(n, float(y))
+    yy = np.broadcast_to(np.asarray(y, float), (n,)).copy()
     vy = np.full(n, sim.V_JUMP)
     alive = np.ones(n, bool)
     ok = np.zeros(n, bool)
@@ -214,6 +251,10 @@ def air_batch(B, tgt, ux, uz, xs, y, zs):
     ceilings = [b for b in B if b["kind"] == "ceiling"]
     solids = [b for b in B if b["kind"] != "ceiling"]
     mxL, mzL = min(sim.LAND, sim.SUPPORT * 0.55), sim.LAND
+    if along_z:
+        mzL = land_margin()
+    else:
+        mxL = land_margin()
     for _ in range(240 * 6):
         if not alive.any():
             break
@@ -287,9 +328,10 @@ def run(d):
         dx, dz = tgt["cx"] - x, tgt["cz"] - z
         L = math.hypot(dx, dz) or 1.0
         ux, uz = dx / L, dz / L
-        steps = np.arange(int(round(limit / (sim.WALK * DT))) + 1)
-        offs = steps * sim.WALK * DT
-        good = np.flatnonzero(air_batch(B, tgt, ux, uz, x + ux * offs, y, z + uz * offs))
+        step = sim.WALK / FPS                             # fps limiter: a jump starts only on a frame
+        offs = np.arange(int(limit / step + 1e-9) + 1) * step
+        sags = np.array([sag(cur, x + ux * o, z + uz * o) for o in offs])
+        good = np.flatnonzero(air_batch(B, tgt, ux, uz, x + ux * offs, y - sags, z + uz * offs))
         # when a normal player jumps: at the platform's edge (the root just reaching it), not out where the body
         # barely still clips the edge. Of the take-offs that land, the one nearest that edge wins; past the edge
         # only when the gap needs it, before it when something (a hurdle) is in the way
