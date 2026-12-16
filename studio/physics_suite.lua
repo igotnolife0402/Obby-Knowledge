@@ -46,6 +46,13 @@ RESULTS (R6 NPC, measured 2026-12-16)
   material        15 studs/s after: Plastic 4, Ice 7, Glacier 5, Sand 3, Metal 4 frames; stop slide Ice 0.78, Glacier 0.59, Plastic 0.38
   carry           conveyor 10 studs/s: carried 10.17, with input 26.4, against -6.1; jump keeps only 0.66 studs of drift in 0.5 s;
                   PrismaticConstraint platform carries exactly (8.13 of 8.13); anchored platform moved by CFrame does NOT carry (0.00)
+  platjump        jumping off a PrismaticConstraint platform moving at 8 keeps NO platform speed (0 horizontal in the air, moved 0.48)
+  spinner         bar 12 long at 2 rad/s pushes at up to 15.6 studs/s; at 5 rad/s 24.8 and knocks into Freefall; no ragdoll
+  ladder          rungs (4 x 0.2 x 1 parts) every 1 to 2.5 studs climb like a truss, 11.17 studs/s; every 3 studs: no climb
+  water           terrain water: swim 12.96 studs/s, rise 13.7 holding jump; cannot jump out (feet stay ~1 under the surface)
+  r15             R15 (root to feet 3.19): step-up 2.3 / 2.2, landing 0.40 / 0.80, squeeze 1.9 / 1.0, ledge climb 9.50 / 9.50
+  coyotepar       latest jump PRESSED 1.72 forward / 2.12 sideways past the edge, lifts off 2 frames later at 2.25 / 2.65;
+                  same at 60, 30 and 20 fps input; press-to-lift-off always exactly 2 frames on the NPC
   walkcheck       (player character, not NPC) Move every frame 12.7 studs/s with 30+ dips; MoveTo 16.0: the stutter is the player's client input
 ]]
 
@@ -971,7 +978,310 @@ function T.truss()
 	return out
 end
 
+
+-- ===== extra tests (2026-12-16, second batch) =====
+P.LABEL.coyotefine = "coyote time recheck: 8-phase sweep, where the jump was pressed vs where it fired"
+P.LABEL.fps = "fps limiter: coyote time at 30 / 20 fps input"
+P.LABEL.platjump = "momentum: jumping off a moving platform keeps its speed?"
+P.LABEL.spinner = "spinner: a rotating bar hitting the character (push and knockback)"
+P.LABEL.ladder = "ladder climb: rungs of thin parts vs truss"
+P.LABEL.water = "terrain water: swim speed, swim up, jump-out height"
+P.LABEL.r15 = "R15 rig: auto step-up, landing hitbox, squeeze gap, ledge climb"
+P.LABEL.coyotepar = "coyote time and fps limiter, 48 bots in parallel lanes"
+-- latest jump after walking off; inputs only read every m frames (m=1: 60 fps, 2: 30, 3: 20)
+local function coyote(side, m, phases)
+	local best = { fired = -9 }
+	local lat = {}
+	for ph = 0, phases - 1 do
+		for k = 0, 12 do
+			P.folder() P.start()
+			P.place(0, P.TOP, P.EDGE - 8 + ph * (16 / 60 * m) / phases, side)
+			local y0, drop, pressed, fired, firedZ, pressF = P.root.Position.Y, nil, nil, false, nil, nil
+			P.drive(function(f, root, hum)
+				if f % m == 0 then
+					hum:Move(Vector3.new(0, 0, 1))
+					local z, dy = root.Position.Z - P.EDGE, root.Position.Y - y0
+					if not drop and dy < -0.001 then drop = 0 end
+					if drop and not pressed then
+						if drop >= k then hum.Jump = true pressed = z pressF = f end
+						drop += m
+					end
+				end
+				if pressed and not fired and root.AssemblyLinearVelocity.Y > 5 then fired = true firedZ = root.Position.Z - P.EDGE table.insert(lat, f - pressF) end
+				return (pressed and f > pressF + 20) or root.Position.Y - y0 < -12
+			end, 200)
+			if fired and firedZ > best.fired then best = { fired = firedZ, pressed = pressed } end
+			if not fired then break end
+		end
+	end
+	local s, mn, mx = 0, 99, 0 for _, v in lat do s += v mn = math.min(mn, v) mx = math.max(mx, v) end
+	return string.format("%s %d fps: latest jump fired %.2f past the edge (pressed at %.2f); press-to-lift-off delay %d-%d frames (mean %.1f)", side and "sideways" or "forward", 60 / m, best.fired, best.pressed or -1, mn, mx, #lat > 0 and s / #lat or 0)
+end
+function T.coyotefine()
+	return { coyote(false, 1, 8), coyote(true, 1, 8) }
+end
+function T.fps()
+	return { coyote(false, 2, 6), coyote(false, 3, 6), coyote(true, 2, 6), coyote(true, 3, 6) }
+end
+function T.platjump()
+	local out = {}
+	for _, dir in { Vector3.new(0, 0, 1), Vector3.new(1, 0, 0) } do
+		P.folder()
+		local base = P.part(Vector3.new(2, 2, 2), Vector3.new(0, P.TOP - 30, -60))
+		local plat = P.part(Vector3.new(12, 1, 12), Vector3.new(0, P.TOP - 0.5, -60), nil, { Anchored = false })
+		local a0 = Instance.new("Attachment", base) local a1 = Instance.new("Attachment", plat)
+		a0.Position = Vector3.new(0, 29.5, 0)
+		local ax = dir.X > 0 and Vector3.new(1, 0, 0) or Vector3.new(0, 0, 1)
+		a0.Axis = ax a1.Axis = ax
+		local pc = Instance.new("PrismaticConstraint", base) pc.Attachment0 = a0 pc.Attachment1 = a1
+		pc.ActuatorType = Enum.ActuatorType.Motor pc.Velocity = 8 pc.MotorMaxForce = 1e9 pc.MotorMaxAcceleration = 1e9
+		local ao = Instance.new("AlignOrientation", plat) ao.Mode = Enum.OrientationAlignmentMode.OneAttachment ao.Attachment0 = a1 ao.RigidityEnabled = true
+		plat:SetNetworkOwner(nil)
+		task.wait(0.5)
+		P.ch:PivotTo(plat.CFrame * CFrame.new(0, 0.5 + P.DOWN, 0) * CFrame.Angles(0, math.pi, 0))
+		P.root.AssemblyLinearVelocity = Vector3.zero
+		task.wait(0.8)
+		local p0, v5, landed, air = nil, nil, nil, 0
+		P.drive(function(f, root, hum)
+			if f == 2 then hum.Jump = true p0 = root.Position elseif f == 3 then hum.Jump = false end
+			if f == 8 then v5 = root.AssemblyLinearVelocity end
+			if f > 8 and hum.FloorMaterial ~= Enum.Material.Air then landed = root.Position - p0 air = f return true end
+		end, 120)
+		table.insert(out, string.format("platform moving %s at 8: velocity in the air (%.1f, %.1f) along x,z; moved %.2f along the platform's path while airborne (%d frames); landed back on it: %s",
+			dir.X > 0 and "sideways (x)" or "forward (z)", v5.X, v5.Z, dir.X > 0 and landed.X or landed.Z, air, tostring(math.abs((P.root.Position - plat.Position).Magnitude) < 8)))
+	end
+	return out
+end
+function T.spinner()
+	local out = {}
+	for _, w in { 2, 5 } do
+		P.folder() P.floor()
+		local hub = P.part(Vector3.new(1, 1, 1), Vector3.new(0, P.TOP + 1.5, -100))
+		local bar = P.part(Vector3.new(24, 1, 1), Vector3.new(0, P.TOP + 1.5, -100), nil, { Anchored = false, CanCollide = true })
+		local a0 = Instance.new("Attachment", hub) local a1 = Instance.new("Attachment", bar)
+		a0.Axis = Vector3.new(0, 1, 0) a1.Axis = Vector3.new(0, 1, 0)
+		local h = Instance.new("HingeConstraint", hub) h.Attachment0 = a0 h.Attachment1 = a1
+		h.ActuatorType = Enum.ActuatorType.Motor h.AngularVelocity = w h.MotorMaxTorque = 1e9 h.MotorMaxAcceleration = 1e9
+		bar:SetNetworkOwner(nil)
+		P.place(0, P.TOP, -100 + 7, false)
+		local maxv, states, p0 = 0, {}, P.root.Position
+		P.drive(function(f, root, hum)
+			local v = root.AssemblyLinearVelocity
+			maxv = math.max(maxv, Vector3.new(v.X, 0, v.Z).Magnitude)
+			states[hum:GetState().Name] = true
+			return f > 150
+		end, 150)
+		local st = {} for k in states do table.insert(st, k) end
+		table.insert(out, string.format("bar 12 long spinning %d rad/s (tip %.0f studs/s), character 7 from the hub: max push speed %.1f, moved %.1f in 2.5 s, states %s",
+			w, w * 12, maxv, (P.root.Position - p0).Magnitude, table.concat(st, ",")))
+	end
+	return out
+end
+function T.ladder()
+	local out = {}
+	for _, gap in { 1, 1.5, 2, 2.5, 3 } do
+		P.folder() P.floor()
+		for y = 0.5, 30, gap do P.part(Vector3.new(4, 0.2, 1), Vector3.new(0, P.TOP + y, -98.5)) end
+		P.place(0, P.TOP, -101, false)
+		local ys, climbing = {}, false
+		P.drive(function(f, root, hum)
+			hum:Move(Vector3.new(0, 0, 1))
+			if hum:GetState() == Enum.HumanoidStateType.Climbing then climbing = true table.insert(ys, root.Position.Y) end
+			return #ys >= 61 or f > 200
+		end, 210)
+		table.insert(out, string.format("rungs every %.1f studs: %s", gap, climbing and string.format("climbs, %.2f studs/s", #ys >= 61 and ys[61] - ys[1] or (ys[#ys] - ys[1]) * 60 / #ys) or "no climb"))
+	end
+	return out
+end
+function T.water()
+	local out = {}
+	P.folder() P.floor()
+	local t = workspace.Terrain
+	t:FillBlock(CFrame.new(0, P.TOP + 10, -100), Vector3.new(40, 20, 120), Enum.Material.Water)
+	task.wait(0.5)
+	P.place(0, P.TOP + 6, -140, false)
+	task.wait(0.5)
+	local z0, y0 = P.root.Position.Z, P.root.Position.Y
+	local st = {}
+	P.drive(function(f, root, hum) hum:Move(Vector3.new(0, 0, 1)) st[hum:GetState().Name] = true return f >= 60 end, 60)
+	local s = {} for k in st do table.insert(s, k) end
+	table.insert(out, string.format("swim forward: %.2f studs/s (y drift %.2f), states %s", P.root.Position.Z - z0, P.root.Position.Y - y0, table.concat(s, ",")))
+	local y1 = P.root.Position.Y
+	local surfaced, peak, ups = nil, -99, {}
+	P.drive(function(f, root, hum)
+		hum.Jump = true
+		if f <= 30 then table.insert(ups, root.AssemblyLinearVelocity.Y) end
+		peak = math.max(peak, root.Position.Y)
+		return f > 240
+	end, 240)
+	local u = 0 for _, v in ups do u += v end
+	table.insert(out, string.format("holding jump in water: rise speed %.2f studs/s; highest feet reached %.2f above the water surface", u / #ups, peak - P.DOWN - (P.TOP + 20)))
+	t:Clear()
+	return out
+end
+function T.r15()
+	local out = {}
+	P.RIG = "R15" P.npc = nil P.character()
+	table.insert(out, string.format("R15 root to feet %.2f, HipHeight %.2f", P.DOWN, P.hum.HipHeight))
+	for _, side in { false, true } do
+		local best = 0
+		for i = 15, 30 do
+			local h = i * 0.1
+			P.folder() P.start()
+			P.part(Vector3.new(40, h, 20), Vector3.new(0, P.TOP + h / 2, P.EDGE + 10))
+			P.place(0, P.TOP, P.EDGE - 4, side)
+			local ok = false
+			P.drive(function(f, root, hum) hum:Move(Vector3.new(0, 0, 1)) if root.Position.Z > P.EDGE + 3 and root.Position.Y - P.DOWN > P.TOP + h - 0.3 then ok = true return true end end, 90)
+			if ok then best = h else break end
+		end
+		local land = -1
+		for i = 0, 30 do
+			local o = i * 0.05
+			P.folder()
+			P.part(Vector3.new(40, 2, 10), Vector3.new(0, P.TOP - 1, P.EDGE - 5))
+			P.place(0, P.TOP + 2, P.EDGE + o, side)
+			local ok = false
+			P.drive(function(f, root) if f > 50 then ok = root.Position.Y - P.DOWN > P.TOP - 0.5 return true end end, 60)
+			if ok then land = o else break end
+		end
+		local narrow = -1
+		for i = 0, 25 do
+			local w = 0.8 + i * 0.1
+			P.folder() P.floor()
+			P.part(Vector3.new(10, 10, 6), Vector3.new(-5 - w / 2, P.TOP + 5, -100))
+			P.part(Vector3.new(10, 10, 6), Vector3.new(5 + w / 2, P.TOP + 5, -100))
+			P.place(0, P.TOP, -110, side)
+			local through = false
+			P.drive(function(f, root, hum) hum:Move(Vector3.new(0, 0, 1)) if root.Position.Z > -96 then through = true return true end return f > 90 end, 100)
+			if through then narrow = w break end
+		end
+		local climb = 0
+		for i = 0, 8 do
+			local h = 8.5 + i * 0.25
+			local ok = false
+			for _, d in { 3.5, 4, 4.5, 5, 5.5 } do
+				P.folder() P.start()
+				P.part(Vector3.new(40, h, 10), Vector3.new(0, P.TOP + h / 2, P.EDGE + 5))
+				P.place(0, P.TOP, P.EDGE - 10, side)
+				local jumped = false
+				P.drive(function(f, root, hum)
+					hum:Move(Vector3.new(0, 0, 1))
+					if not jumped and root.Position.Z >= P.EDGE - d then hum.Jump = true jumped = true end
+					if root.Position.Y - P.DOWN > P.TOP + h - 0.3 and root.Position.Z > P.EDGE + 0.3 then ok = true return true end
+					return f > 130
+				end, 140)
+				if ok then break end
+			end
+			if ok then climb = h else break end
+		end
+		table.insert(out, string.format("%s: step-up %.1f, landing margin %.2f, squeeze %.1f, ledge climb %.2f", side and "sideways" or "forward", best, land, narrow, climb))
+	end
+	P.RIG = "R6" P.npc = nil P.character()
+	return out
+end
+
+-- ===== PARALLEL LANES: run many bots at once, each with its own NPC, parts and result slot, merged at the end =====
+-- 48 coyote/fps bots finished in 9 s instead of about 10 minutes one after another. Lanes are 40 studs apart on x
+-- (x 440+), in workspace.OKPar, so they never touch the sequential tests or each other.
+-- parallel lanes: each lane = own NPC, own parts, 40 studs apart on x, own result slot; merged at the end
+local PAR = {}
+P.PAR = PAR
+local root = workspace:FindFirstChild("OKPar") or Instance.new("Folder") root.Name = "OKPar" root.Parent = workspace
+function PAR.lane(i)
+	local L = { x = 400 + i * 40, i = i }
+	L.folder = Instance.new("Folder") L.folder.Name = "lane" .. i L.folder.Parent = root
+	local npc = Players:CreateHumanoidModelFromDescription(Instance.new("HumanoidDescription"), Enum.HumanoidRigType.R6)
+	npc.Name = "OKLane" .. i npc.Parent = L.folder
+	L.ch, L.hum, L.root = npc, npc.Humanoid, npc.HumanoidRootPart
+	L.hum.UseJumpPower = false L.hum.JumpHeight = 7.2 L.hum.WalkSpeed = 16
+	L.root:SetNetworkOwner(nil)
+	L.parts = Instance.new("Folder", L.folder)
+	return L
+end
+function PAR.clear(L) L.parts:ClearAllChildren() end
+function PAR.part(L, size, pos) local p = Instance.new("Part") p.Anchored = true p.Size = size p.Position = pos + Vector3.new(L.x, 0, 0) p.Parent = L.parts return p end
+function PAR.place(L, feetY, z, side)
+	L.hum:Move(Vector3.zero) L.hum.Jump = false L.hum.AutoRotate = not side
+	L.root.AssemblyLinearVelocity = Vector3.zero L.root.AssemblyAngularVelocity = Vector3.zero
+	local cf = CFrame.new(L.x, feetY + 3, z) * CFrame.Angles(0, side and math.rad(90) or math.pi, 0)
+	L.ch:PivotTo(cf) task.wait(0.8)
+end
+function PAR.drive(L, ctl, maxF)
+	local f, done = 0, false local c
+	c = RS.PreSimulation:Connect(function() f += 1 if ctl(f, L.root, L.hum) or f >= maxF then done = true c:Disconnect() end end)
+	while not done do task.wait() end
+	L.hum:Move(Vector3.zero) L.hum.Jump = false L.hum.AutoRotate = true
+end
+function PAR.runAll(jobs) -- jobs: list of functions(L) returning a result; all start at once
+	local results, left = {}, #jobs
+	for i, job in jobs do
+		task.spawn(function()
+			local L = PAR.lane(i)
+			local ok, r = pcall(job, L)
+			results[i] = ok and r or ("ERROR " .. tostring(r))
+			L.folder:Destroy()
+			left -= 1
+		end)
+	end
+	while left > 0 do task.wait(0.2) end
+	return results
+end
+-- coyote lane: one facing, one fps, one phase; sweeps the press frame k
+local function coyoteLane(side, m, ph, phases)
+	return function(L)
+		local best, lat = nil, {}
+		for k = 0, 12 do
+			PAR.clear(L)
+			PAR.part(L, Vector3.new(30, 2, 40), Vector3.new(0, P.TOP - 1, P.EDGE - 20))
+			PAR.place(L, P.TOP, P.EDGE - 8 + ph * (16 / 60 * m) / phases, side)
+			local y0, drop, pressed, fired, pressF = L.root.Position.Y, nil, nil, nil, nil
+			PAR.drive(L, function(f, root, hum)
+				if f % m == 0 then
+					hum:Move(Vector3.new(0, 0, 1))
+					local z, dy = root.Position.Z - P.EDGE, root.Position.Y - y0
+					if not drop and dy < -0.001 then drop = 0 end
+					if drop and not pressed then
+						if drop >= k then hum.Jump = true pressed = z pressF = f end
+						drop += m
+					end
+				end
+				if pressed and not fired and root.AssemblyLinearVelocity.Y > 5 then fired = root.Position.Z - P.EDGE table.insert(lat, f - pressF) end
+				return (pressed and f > pressF + 20) or root.Position.Y - y0 < -12
+			end, 200)
+			if not fired then break end
+			if not best or fired > best.fired then best = { fired = fired, pressed = pressed } end
+		end
+		return { side = side, m = m, best = best, lat = lat }
+	end
+end
+function P.T.coyotepar()
+local jobs, t0 = {}, os.clock()
+for _, side in { false, true } do for _, m in { 1, 2, 3 } do for ph = 0, 7 do table.insert(jobs, coyoteLane(side, m, ph, 8)) end end end
+game.ReplicatedStorage.OKLog.Value = "parallel coyote/fps: " .. #jobs .. " bots at once (x 440+)"
+local res = PAR.runAll(jobs)
+-- merge
+local merged = {}
+for _, r in res do
+	if type(r) == "table" then
+		local key = (r.side and "sideways" or "forward") .. " " .. (60 / r.m) .. " fps"
+		local g = merged[key] or { fired = -9, pressed = 0, lat = {} } merged[key] = g
+		if r.best and r.best.fired > g.fired then g.fired, g.pressed = r.best.fired, r.best.pressed end
+		for _, v in r.lat do table.insert(g.lat, v) end
+	else table.insert(merged, r) end
+end
+local out = {}
+for _, side in { "forward", "sideways" } do for _, fps in { 60, 30, 20 } do
+	local g = merged[side .. " " .. fps .. " fps"]
+	local s, mn, mx = 0, 99, 0 for _, v in g.lat do s += v mn = math.min(mn, v) mx = math.max(mx, v) end
+	table.insert(out, string.format("%s %d fps: latest jump fired %.2f past the edge (pressed at %.2f); press-to-lift-off %d-%d frames (mean %.2f, %d jumps)", side, fps, g.fired, g.pressed, mn, mx, s / #g.lat, #g.lat))
+end end
+for _, l in out do _G.OKP.log(l) end
+table.insert(out, 1, string.format("%d lanes in %.0f s", #jobs, os.clock() - t0))
+return out
+end
+
 -- ===== run (each call must finish inside 900 s: split long lists over several calls) =====
+-- parallel: return P.T.coyotepar()
 return P.run({ "jump", "air", "walkspeed", "turn", "airturn", "stepup", "land", "coyote", "longjump" })
 -- other batches used: { "settings", "edgestand", "tinypart", "stepslow", "wallslide", "slope", "material", "carry" }
 --                     { "ledge" } { "thin", "bigfall", "kill", "headroom", "squeeze" }

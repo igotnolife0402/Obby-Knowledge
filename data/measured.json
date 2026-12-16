@@ -722,5 +722,96 @@
     },
     "unit": "studs/s",
     "description": "Method note: driving the player's own character from the server with Humanoid:Move gives a false stutter (speed dips to 3.6 every few frames, 12.7 average) because the player's client keeps sending its own zero move input. A plain NPC walks a clean 16. All physics numbers from 2026-12-16 evening on use the NPC. Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default R6 NPC (not the player's character), gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "coyote_parallel_r6": {
+    "value": {
+      "forward": {
+        "latest_press": 1.72,
+        "lift_off": 2.25
+      },
+      "sideways": {
+        "latest_press": 2.12,
+        "lift_off": 2.65
+      },
+      "press_to_lift_off_frames": 2,
+      "same_at_fps": [
+        60,
+        30,
+        20
+      ]
+    },
+    "unit": "studs past the edge",
+    "description": "Coyote time, 48 bots in parallel lanes (2 facings x 3 input rates x 8 run-up phases, press frame swept): the latest jump that still works is pressed 1.72 forward / 2.12 sideways past the edge and the body lifts off exactly 2 frames later, 2.25 / 2.65 past it. With the best timing the input rate (60, 30 or 20 fps) does not change the limit. The simulator still reads latest_jump_past_edge_forward_r6 2.03 and _sideways_r6 2.16. Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "platform_jump_momentum_r6": {
+    "value": {
+      "platform_speed": 8,
+      "horizontal_speed_in_air": 0.0,
+      "moved_while_airborne": 0.48
+    },
+    "unit": "studs/s / studs",
+    "description": "Jumping (no input) off a PrismaticConstraint platform moving at 8 studs/s, forward or sideways: the character keeps none of the platform speed in the air (0 horizontal, 0.48 studs of drift), so the moving platform travels on under it (it still landed back on the 12-stud platform). Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "spinner_push_r6": {
+    "value": {
+      "2_rad_s": {
+        "tip_speed": 24,
+        "max_push": 15.6,
+        "moved_2_5s": 8.9
+      },
+      "5_rad_s": {
+        "tip_speed": 60,
+        "max_push": 24.8,
+        "moved_2_5s": 3.3,
+        "knocked_airborne": true
+      }
+    },
+    "unit": "studs/s / studs",
+    "description": "A 24-stud bar on a HingeConstraint motor hitting a standing character 7 studs from the hub: pushes it along at up to 15.6 studs/s at 2 rad/s; at 5 rad/s it hits at 24.8 and knocks it into Freefall. No ragdoll / FallingDown state. Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "ladder_rungs_r6": {
+    "value": {
+      "1.0": 11.18,
+      "1.5": 11.18,
+      "2.0": 11.17,
+      "2.5": 11.17,
+      "3.0": 0.0
+    },
+    "unit": "studs/s by rung spacing",
+    "description": "A ladder made of separate thin parts (4 x 0.2 x 1 rungs) is climbed exactly like a TrussPart at 11.17 studs/s when the rungs are 1 to 2.5 studs apart; at 3 studs apart it does not climb. Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "water_swim_r6": {
+    "value": {
+      "swim_speed": 12.96,
+      "rise_holding_jump": 13.67,
+      "can_jump_out": false,
+      "highest_feet_vs_surface": -0.99
+    },
+    "unit": "studs/s",
+    "description": "Terrain water (state Swimming): swims at 12.96 studs/s (WalkSpeed 16), rises at 13.7 holding jump, and cannot jump out of open water: the feet stay about 1 stud under the surface. Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "r15_body_physics": {
+    "value": {
+      "root_to_feet": 3.19,
+      "hip_height": 2.19,
+      "step_up": {
+        "forward": 2.3,
+        "sideways": 2.2
+      },
+      "landing_margin": {
+        "forward": 0.4,
+        "sideways": 0.8
+      },
+      "squeeze": {
+        "forward": 1.9,
+        "sideways": 1.0
+      },
+      "ledge_climb": {
+        "forward": 9.5,
+        "sideways": 9.5
+      }
+    },
+    "unit": "studs",
+    "description": "Default R15 NPC: step-up 0.1-0.2 higher than R6 (2.3 / 2.2 vs 2.1), the same landing margin (0.40 / 0.80), squeeze 1.9 forward / 1.0 sideways (R6 2.0 / 0.9), ledge climb 9.50 both facings (R6 9.50 / 9.25). Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
   }
 }

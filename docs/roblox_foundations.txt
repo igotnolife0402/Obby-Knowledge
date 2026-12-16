@@ -580,6 +580,32 @@ MOVING FLOORS
   anchored platform moved by setting its CFrame every frame does not carry
   it at all (it slides out from under the character).
 
+  Jumping off a moving platform: a PrismaticConstraint platform moving at 8
+  gives the character none of its speed once it jumps (0 sideways speed in
+  the air); the platform moves on under it. Conveyors behave the same (0.66
+  studs of drift in 0.5 s).
+
+MORE OBSTACLES
+  Spinners: a 24-stud bar on a hinge motor pushes a standing character along
+  at up to 15.6 studs/s at 2 rad/s; at 5 rad/s it hits at 24.8 and knocks it
+  into the air. There is no ragdoll state.
+  Ladders: separate thin rungs 1 to 2.5 studs apart are climbed exactly like a
+  truss (11.17 studs/s); rungs 3 studs apart cannot be climbed.
+  Water (terrain): swimming speed 12.96 studs/s, rising 13.7 holding jump; a
+  character cannot jump out of open water (the feet stay about 1 stud under
+  the surface): it needs a ledge or step to climb out.
+
+COYOTE TIME, PARALLEL RECHECK (48 bots at once)
+  The latest jump that still works is pressed 1.72 studs past the edge facing
+  forward and 2.12 side-on; the body lifts off exactly 2 frames later, at 2.25
+  and 2.65 past the edge. With the best timing it is the same at 60, 30 and
+  20 fps input.
+
+R15 COMPARED (default R15 NPC, root 3.19 above the feet)
+  Step-up 2.3 forward / 2.2 sideways (R6 2.1), landing and edge margin the
+  same 0.40 / 0.80, squeeze gap 1.9 / 1.0 (R6 2.0 / 0.9), ledge climb 9.50
+  both facings (R6 9.50 / 9.25).
+
   No terminal velocity: falling speed kept growing at 196.2 per second up to
   844 studs/s (the longest fall tested, 4.3 s).
 
