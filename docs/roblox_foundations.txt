@@ -103,11 +103,12 @@ Other movement notes
 Ledge climb (jumping into a ledge)
   Jumping into a ledge that is taller than the jump, the character is still
   carried up onto it as long as the bottom of its torso touches the ledge:
-  the torso's bottom edge (2 studs above the feet, where the legs end)
-  reaches the ledge's top edge. So the feet may be up to about 2 studs below
-  the top (2.3 counting the hitbox's small contact margin). With the default
-  jump (the root rises 7.3 studs) that means ledges up to about 9.5 studs
-  above the floor you jump from can be climbed; 10 studs cannot. Touching the
+  the bottom half of the torso (the torso starts 2 studs above the feet,
+  where the legs end, and is 2 studs tall) is against the ledge, so the
+  ledge's top is no higher than the middle of the torso. The feet may be up
+  to 3 studs below the top. With the default jump (the root rises 7.3 studs)
+  ledges up to about 10.4 studs above the floor you jump from can be
+  climbed: 10 studs can, 11 cannot. Touching the
   ledge's face early does not end the jump: the body is stopped at the face
   but keeps rising along it while forward is held, so it is carried up near
   the top of the jump. Shift lock sideways (D held) and facing forward (W)
