@@ -46,7 +46,8 @@ TORSO_TOUCH = 1.0                              # the bottom half of the 2-stud t
 # torso touches the ledge: the ledge's top is no higher than the middle of the torso (the bottom half of the torso is
 # against the ledge). In feet terms: the feet may be up to LEGS + TORSO_TOUCH = 3 studs below the ledge's top.
 # A default jump rises 7.3 (feet peak 7.4 above the floor), so ledges up to about 10.4 studs are climbed: 10 is,
-# 11 is not (the older Studio bot measurement, 9.0 for R15, was too low).
+# 11 is not (the older Studio bot measurement, 9.0 for R15, was too low). Facing forward only: sideways in shift
+# lock the body cannot climb (practice/references/hop_run.py climb_reach).
 CLIMB = LEGS + TORSO_TOUCH
 LAND = m("sim_landing_margin")                 # landing: root may be this far outside a part's top and still land (fitted)
 

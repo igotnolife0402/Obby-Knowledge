@@ -69,6 +69,15 @@ def overlaps(b, x, y, z, ux, uz, shrink=0.02):
             and z - hz + shrink < b["z1"] and b["y0"] < y + sim.BODY_UP and y - sim.BODY_DOWN + 0.3 < b["y1"])
 
 
+def climb_reach():
+    """How far below a ledge's top the feet may be and still get onto it. Facing forward the body climbs the ledge
+    while the bottom half of the torso touches it (sim.CLIMB, 3 studs). Sideways (shift lock) it cannot climb: it has
+    to get its feet onto the top, like a normal landing (only the hitbox's 0.3-stud contact margin)."""
+    return STEP_UP if SIDEWAYS else sim.CLIMB
+
+
+STEP_UP = 0.3                # the hitbox's contact margin at its bottom (overlaps(): feet + 0.3)
+
 LAST_CONTACT = -1e9          # highest feet height reached while pressed against the target's face (hop sets it)
 
 
@@ -126,7 +135,7 @@ def hop(B, cur, tgt, x, y, z, takeoff):
             if landed is None:
                 for b in B:                               # jumped into a ledge: carried up when the feet are close
                     if overlaps(b, x, ny, z, ux, uz) and b["kind"] != "ceiling":
-                        if b is tgt and b["y1"] - (ny - sim.BODY_DOWN) <= sim.CLIMB:
+                        if b is tgt and b["y1"] - (ny - sim.BODY_DOWN) <= climb_reach():
                             landed = b
                         elif b is tgt and not SIDEWAYS and b["y1"] - b["y0"] < THIN_CLIMB \
                                 and ny - sim.BODY_DOWN >= b["y0"]:   # grabbed only while the feet are still level with the part
@@ -228,7 +237,7 @@ def air_batch(B, tgt, ux, uz, xs, y, zs):
         for b in solids:                                   # touching a side: carried up, climbed, or slides along it
             ov = hits(b, x, z)
             if b is tgt:
-                good = ov & (b["y1"] - (ny - sim.BODY_DOWN) <= sim.CLIMB)
+                good = ov & (b["y1"] - (ny - sim.BODY_DOWN) <= climb_reach())
                 if not SIDEWAYS and b["y1"] - b["y0"] < THIN_CLIMB:
                     good |= ov & (ny - sim.BODY_DOWN >= b["y0"])
                 ok |= good

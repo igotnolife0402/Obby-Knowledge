@@ -111,8 +111,10 @@ Ledge climb (jumping into a ledge)
   climbed: 10 studs can, 11 cannot. Touching the
   ledge's face early does not end the jump: the body is stopped at the face
   but keeps rising along it while forward is held, so it is carried up near
-  the top of the jump. Shift lock sideways (D held) and facing forward (W)
-  reach the same height. The practice simulator (practice/sim.py, CLIMB) and
+  the top of the jump. This climb only works facing forward (W held, no
+  shift lock). Sideways in shift lock (D or A held) the character cannot
+  climb a ledge: the feet have to get onto the top like a normal landing, so
+  sideways only reaches ledges up to about 7.5 studs. The practice simulator (practice/sim.py, CLIMB) and
   the reference videos (practice/references) use this rule.
 
 
