@@ -606,6 +606,33 @@ R15 COMPARED (default R15 NPC, root 3.19 above the feet)
   same 0.40 / 0.80, squeeze gap 1.9 / 1.0 (R6 2.0 / 0.9), ledge climb 9.50
   both facings (R6 9.50 / 9.25).
 
+ROBLOX DEFAULTS READ FROM A STUDIO INSTALL (data/roblox_defaults.json)
+  Every new place: Gravity 196.2, WalkSpeed 16, JumpHeight 7.2 (UseJumpPower
+  false; JumpPower 50 if switched), MaxSlopeAngle 89, AutoJumpEnabled true,
+  avatar type R15, respawn 3 s, parts destroyed below y -500.
+  R6 body: Head 2x1x1 and Torso 2x2x1 collide; arms, legs and the
+  HumanoidRootPart (2x2x1) do not. Root to feet 3, total height 5.
+  R15 body: HumanoidRootPart, Head, UpperTorso and LowerTorso collide; the
+  rig file's HipHeight 1.35 becomes 2.19 after the spawn scaling (root 3.19
+  above the feet).
+  Camera: default zoom 12.5, zoom 0.5 to 128, pitch -80..80, shift lock
+  offsets the camera 1.75 studs right.
+  Controls: gamepad deadzone 0.2; the touch jump button only shows if the
+  character can jump.
+  Health regenerates 1% of MaxHealth per second.
+  Engine flags (live, may change): humanoids are simulated on a fixed step;
+  a "SlowerR6Climb" flag exists, but R6 and R15 climbed at the same 11.2 in
+  the tests.
+  Jump timing: Jumping state lasts 1 frame, Freefall 31 frames, Landed 2.
+  Turning is exponential: about 14% of the remaining angle per frame.
+
+RECHECK OF VALUES THAT DISAGREED (31 parallel lanes, 2026-12-16)
+  Walk-off: the body starts to drop 0.7-0.8 past the edge, the Freefall
+  state starts 2.0-2.15 past it forward, 2.4-2.55 sideways (depends on the
+  run-up phase). Slopes: full speed along the ramp up to 66 deg, stalls
+  67-70. Landing: no slowdown after any fall. Swimming: 13.26 (R6), 11.12
+  (R15). Turning 180 deg: 33 frames for both rigs.
+
 109 MORE TESTS (parallel lanes, studio/physics_100.lua)
   Jump vs WalkSpeed: the jump is always 7.53 high and 0.55 s long, so the
   distance is WalkSpeed x 0.55 (WalkSpeed 32: 17.6, 50: 27.5, 100: 55).
@@ -672,3 +699,38 @@ JToH Wiki discussion, "Jump difficulty" (player ratings of long jumps, wraps
   and stickouts): https://jtoh.fandom.com/f/p/4400000000000197212
 DevForum, "Calculating maximum player jump distance":
   https://devforum.roblox.com/t/calculating-maximum-player-jump-distance/455105
+
+100 MORE TESTS (batch 2, parallel lanes, 2026-12-16)
+-----------------------------------------------------
+Method: studio/physics_100b.lua, 100 default R6 bots at once (R15 where stated), JumpHeight 7.2, WalkSpeed 16, inputs
+every 60 Hz frame unless an fps is given. Gap jumps press jump when the root reaches the edge (a player pressing a bit
+past the edge, inside the coyote window, gets about 1 stud more: the 11-stud record). Exact numbers: measured.json
+key batch_100b.
+
+Moving platforms: a platform moved only by CFrame does NOT carry the character at any speed (it slides out from
+under it) and a rotating one does not turn it. Setting AssemblyLinearVelocity as well makes it ride (103%). Elevators
+moving up by CFrame lift the character with no launch when they stop; a jump from a rising elevator peaks 4.2 above
+it at 10 studs/s and 1.7 at 20. Platforms moving down faster than about 20 studs/s leave the character in the air.
+Conveyors: standing speed equals the belt, but the belt speed is mostly lost on take-off (0.7 / 2.0 / 6.9 studs of
+drift at 10 / 20 / 40).
+Ramps: running off a ramp top never launches the character upward. Jumping from an uphill or downhill ramp of 15-45
+degrees reaches about the same gap as flat ground (9.75-10).
+JumpHeight: longest gap 7.25 / 8.75 / 10 / 11.5 / 12.5 / 13.75 at JumpHeight 3 / 5 / 7.2 / 10 / 12 / 15; highest
+ledge (jump pressed 3 studs from the wall) 4.75 / 6.25 / 8.5 / 11 / 12.5 / 15.25 / 19.75 at 3 / 5 / 7.2 / 10 / 12 /
+15 / 20. A standing jump touching the wall climbs 10.5 (the wall boost), higher than the running jump.
+Headhitters (ceiling over the whole jump): longest gap 2.25 / 2.75 / 3.25 / 4.25 / 5.25 with the ceiling 6.5 / 7 /
+8 / 9 / 10 above the floor; walking alone crosses 3, so a ceiling under 8 makes jumping no better than walking.
+Higher targets: gap 9.25 / 8.5 / 7.75 onto a platform 3 / 5 / 7 higher. Drop jumps land 10.6 / 11.6 / 13.2 / 15.6
+past the edge for drops of 5 / 10 / 20 / 40.
+Facings: sideways gaps reach 10.5 (forward 10); diagonal (45 deg) 7.5 measured straight across. Walking without
+jumping crosses gaps up to 3 forward, 4 sideways (R15 3.25).
+Analog input: speed = WalkSpeed x stick magnitude (0.25 / 0.5 / 0.75 give 4 / 8 / 12); Move(1,0,1) is normalised to
+16. A half-stick running jump travels 4.4.
+Other: bunny hopping holds 15.9 studs/s; beams of 0.25 stud are walkable with straight input; stairs of 1x1 climb
+15 studs in 1.38 s; a 0.05-thick floor holds; a 4-stud unanchored cube is pushed at 14.2 studs/s, an 8-stud cube
+stops the character, a 2-stud cube is stepped over. Trusses kick the character off at about 30 studs/s back and 37
+up when jumping from them; jumping into a truss does not grab it until landing. Ice: running jump unchanged (8.8),
+slide after landing 1.07, 180 deg turn in 10 frames. Water: swim up 19.2 studs/s with jump held but the character
+never jumps out; it can leave the water only onto a ledge at least 1 stud below the surface.
+FPS (reliable at every input phase): at 30 and 20 fps the gap (10-10.75), ledge (8-8.5) and headhitter (3.25-3.5)
+limits match 60 fps within one 0.25 step.

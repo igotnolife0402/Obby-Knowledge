@@ -1,0 +1,1061 @@
+{
+  "_about": {
+    "title": "Roblox default settings, rigs, animation, controls and camera values (from a Roblox Studio install)",
+    "made": "2026-12-16",
+    "studio_build": "version-9b2d1d8c74404035",
+    "conventions": {
+      "length": "studs",
+      "speed": "studs/s",
+      "angle": "degrees",
+      "time": "seconds unless key ends in _frames",
+      "frame": "1/60 s (scripts see 60 Hz; engine physics runs 240 Hz = 4 substeps per frame)",
+      "vector": "[x, y, z]",
+      "range": "[min, max]",
+      "per_frame_lists": "index 0 = first frame after the input change"
+    },
+    "source_codes": {
+      "place": "the default saved place shipped with Roblox Studio (Workspace / StarterPlayer / Players / AvatarSettings properties)",
+      "rig": "Roblox Studio's default character model files (content/avatar)",
+      "lua": "Roblox's shipped PlayerModule / Animate / unification Lua scripts (numbers only, no code copied)",
+      "flags": "Roblox Studio's downloaded engine flag settings (live tuning, can change any time)",
+      "derived": "calculated from other values"
+    },
+    "confidence": "every value is exact as read/measured; entries with 'noisy': true vary between runs",
+    "note": "Read-only facts from Roblox Studio build version-9b2d1d8c74404035 on 2026-12-16. No engine code was decompiled or copied. Measured movement physics lives in data/measured.json."
+  },
+  "world": {
+    "source": "place",
+    "Gravity": 196.2,
+    "GravityDirection": [
+      0,
+      -1,
+      0
+    ],
+    "AirDensity": 0.0012,
+    "AirTurbulenceIntensity": 0,
+    "GlobalWind": [
+      0,
+      0,
+      0
+    ],
+    "FallenPartsDestroyHeight": -500,
+    "FallHeightEnabled": true,
+    "SimulationRate": 1,
+    "ScaleFactor": 1,
+    "StreamingEnabled": true,
+    "StreamingMinRadius": 64,
+    "StreamingTargetRadius": 1024,
+    "physics_hz": 240,
+    "script_frame_hz": 60
+  },
+  "starter_player": {
+    "source": "place",
+    "CharacterWalkSpeed": 16,
+    "CharacterJumpPower": 50,
+    "CharacterJumpHeight": 7.2,
+    "CharacterUseJumpPower": false,
+    "CharacterMaxSlopeAngle": 89,
+    "CharacterBreakJointsOnDeath": false,
+    "AutoJumpEnabled": true,
+    "CameraMinZoomDistance": 0.5,
+    "CameraMaxZoomDistance": 128,
+    "CameraMode": "Classic",
+    "EnableMouseLockOption": true,
+    "HealthDisplayDistance": 100,
+    "NameDisplayDistance": 100,
+    "GameSettingsAvatar": "R15",
+    "GameSettingsR15Collision": "InnerBox",
+    "Players_RespawnTime": 3,
+    "Players_CharacterAutoLoads": true,
+    "Players_UseStrafingAnimations": false
+  },
+  "avatar_rules": {
+    "source": "place (AvatarSettings/DefaultAvatarRules)",
+    "abilities_enabled": [
+      "Climbing",
+      "Crouching",
+      "FallingDown",
+      "GettingUp",
+      "Holding",
+      "Jumping",
+      "Reaching",
+      "Running",
+      "Sitting",
+      "Sprinting",
+      "Swimming",
+      "Turning"
+    ],
+    "CustomHeight": [
+      5.5,
+      5.5
+    ],
+    "CustomHeightScale": [
+      0.9,
+      1.05
+    ],
+    "CustomWidthScale": [
+      0.7,
+      1
+    ],
+    "CustomHeadScale": [
+      0.95,
+      1
+    ],
+    "CustomBodyTypeScale": [
+      0,
+      1
+    ],
+    "CustomProportionsScale": [
+      0,
+      1
+    ],
+    "SingleColliderSize": [
+      2,
+      3,
+      1
+    ]
+  },
+  "humanoid_defaults": {
+    "source": "rig",
+    "R15": {
+      "file": "content/avatar/characterR15.rbxm",
+      "WalkSpeed": 16,
+      "JumpPower": 50,
+      "JumpHeight": 7.2,
+      "UseJumpPower": true,
+      "HipHeight_in_file": 1.35,
+      "HipHeight_after_spawn_scaling": 2.192,
+      "MaxSlopeAngle": 89,
+      "MaxHealth": 100,
+      "Health": 100,
+      "AutoRotate": true,
+      "AutoJumpEnabled": true,
+      "BreakJointsOnDeath": true,
+      "RequiresNeck": true,
+      "EvaluateStateMachine": true,
+      "AutomaticScalingEnabled": true,
+      "HealthDisplayDistance": 100,
+      "NameDisplayDistance": 100
+    },
+    "R6": {
+      "file": "content/avatar/character.rbxm",
+      "WalkSpeed": 16,
+      "JumpPower": 50,
+      "HipHeight": 0,
+      "MaxSlopeAngle": 89,
+      "MaxHealth": 100,
+      "Health": 100,
+      "HealthDisplayDistance": 100,
+      "NameDisplayDistance": 100,
+      "note": "no Motor6Ds stored; engine builds joints at spawn"
+    },
+    "health_regen": {
+      "source": "lua content/avatar/scripts/humanoidHealthRegenScript.rbxmx:12-13",
+      "rate_fraction_of_MaxHealth_per_s": 0.01,
+      "step_s": 1
+    }
+  },
+  "rig_R6": {
+    "source": "rig character.rbxm",
+    "material": "Plastic",
+    "custom_physical_properties": false,
+    "parts": {
+      "Head": {
+        "size": [
+          2,
+          1,
+          1
+        ],
+        "can_collide": true,
+        "mesh_scale": [
+          1.25,
+          1.25,
+          1.25
+        ]
+      },
+      "Torso": {
+        "size": [
+          2,
+          2,
+          1
+        ],
+        "can_collide": true
+      },
+      "Left Arm": {
+        "size": [
+          1,
+          2,
+          1
+        ],
+        "can_collide": false
+      },
+      "Right Arm": {
+        "size": [
+          1,
+          2,
+          1
+        ],
+        "can_collide": false
+      },
+      "Left Leg": {
+        "size": [
+          1,
+          2,
+          1
+        ],
+        "can_collide": false
+      },
+      "Right Leg": {
+        "size": [
+          1,
+          2,
+          1
+        ],
+        "can_collide": false
+      },
+      "HumanoidRootPart": {
+        "size": [
+          2,
+          2,
+          1
+        ],
+        "can_collide": false
+      }
+    },
+    "offsets_from_root": {
+      "Head": [
+        0,
+        1.5,
+        0
+      ],
+      "Left Arm": [
+        1.5,
+        0,
+        0
+      ],
+      "Right Arm": [
+        -1.5,
+        0,
+        0
+      ],
+      "Left Leg": [
+        0.5,
+        -2,
+        0
+      ],
+      "Right Leg": [
+        -0.5,
+        -2,
+        0
+      ],
+      "note": "model faces -z in file"
+    },
+    "root_to_feet": 3.0,
+    "root_to_head_top": 2.0,
+    "total_height": 5,
+    "motor6d": {
+      "source": "lua content/avatar/unification/AdaptInstance.lua:60-64",
+      "Neck": {
+        "C0": [
+          0,
+          1,
+          0
+        ],
+        "C1": [
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "RightShoulder": {
+        "C0": [
+          1,
+          0.5,
+          0
+        ],
+        "C1": [
+          -0.5,
+          0.5,
+          0
+        ]
+      },
+      "LeftShoulder": {
+        "C0": [
+          -1,
+          0.5,
+          0
+        ],
+        "C1": [
+          0.5,
+          0.5,
+          0
+        ]
+      },
+      "RightHip": {
+        "C0": [
+          1,
+          -1,
+          0
+        ],
+        "C1": [
+          0.5,
+          1,
+          0
+        ]
+      },
+      "LeftHip": {
+        "C0": [
+          -1,
+          -1,
+          0
+        ],
+        "C1": [
+          -0.5,
+          1,
+          0
+        ]
+      },
+      "rotations": {
+        "Neck": "Angles(pi/2,-pi,0)",
+        "left joints": "Angles(0,-pi/2,0)",
+        "right joints": "Angles(0,pi/2,0)"
+      }
+    },
+    "attachments": {
+      "Head": {
+        "HairAttachment": [
+          0,
+          0.6,
+          0
+        ],
+        "HatAttachment": [
+          0,
+          0.6,
+          0
+        ],
+        "FaceFrontAttachment": [
+          0,
+          0,
+          -0.6
+        ],
+        "FaceCenterAttachment": [
+          0,
+          0,
+          0
+        ]
+      },
+      "Torso": {
+        "NeckAttachment": [
+          0,
+          1,
+          0
+        ],
+        "BodyFrontAttachment": [
+          0,
+          0,
+          -0.5
+        ],
+        "BodyBackAttachment": [
+          0,
+          0,
+          0.5
+        ],
+        "LeftCollarAttachment": [
+          -1,
+          1,
+          0
+        ],
+        "RightCollarAttachment": [
+          1,
+          1,
+          0
+        ],
+        "WaistFrontAttachment": [
+          0,
+          -1,
+          -0.5
+        ],
+        "WaistCenterAttachment": [
+          0,
+          -1,
+          0
+        ],
+        "WaistBackAttachment": [
+          0,
+          -1,
+          0.5
+        ]
+      },
+      "Arms": {
+        "ShoulderAttachment": [
+          0,
+          1,
+          0
+        ],
+        "GripAttachment": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "Legs": {
+        "FootAttachment": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "HumanoidRootPart": {
+        "RootAttachment": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "rig_R15": {
+    "source": "rig characterR15.rbxm",
+    "material": "Plastic",
+    "custom_physical_properties": false,
+    "massless": false,
+    "parts": {
+      "HumanoidRootPart": {
+        "size": [
+          2,
+          2,
+          1
+        ],
+        "can_collide": true
+      },
+      "Head": {
+        "size": [
+          2,
+          1,
+          1
+        ],
+        "can_collide": true
+      },
+      "UpperTorso": {
+        "size": [
+          2,
+          1.600034,
+          1
+        ],
+        "can_collide": true
+      },
+      "LowerTorso": {
+        "size": [
+          2,
+          0.400055,
+          1
+        ],
+        "can_collide": true
+      },
+      "UpperArm": {
+        "size": [
+          1,
+          1.168671,
+          1
+        ],
+        "can_collide": false
+      },
+      "LowerArm": {
+        "size": [
+          1,
+          1.051918,
+          1
+        ],
+        "can_collide": false
+      },
+      "Hand": {
+        "size": [
+          1,
+          0.300031,
+          1
+        ],
+        "can_collide": false
+      },
+      "UpperLeg": {
+        "size": [
+          1,
+          1.216569,
+          1
+        ],
+        "can_collide": false
+      },
+      "LowerLeg": {
+        "size": [
+          1,
+          1.193093,
+          1
+        ],
+        "can_collide": false
+      },
+      "Foot": {
+        "size": [
+          1,
+          0.3,
+          1
+        ],
+        "can_collide": false
+      }
+    },
+    "RootRigAttachment": [
+      0,
+      -0.35,
+      0
+    ],
+    "root_to_feet_after_spawn": 3.192,
+    "motor6d": {
+      "note": "positions only; all rotations identity; MaxVelocity 0",
+      "Root": {
+        "part": "LowerTorso",
+        "C0": [
+          0,
+          -0.35,
+          0
+        ],
+        "C1": [
+          0,
+          -0.199972,
+          0
+        ]
+      },
+      "Waist": {
+        "part": "UpperTorso",
+        "C0": [
+          0,
+          0.200025,
+          0
+        ],
+        "C1": [
+          0,
+          -0.799986,
+          0
+        ]
+      },
+      "Neck": {
+        "part": "Head",
+        "C0": [
+          0,
+          0.800017,
+          0
+        ],
+        "C1": [
+          0,
+          -0.5,
+          -0.000272
+        ]
+      },
+      "LeftShoulder": {
+        "part": "LeftUpperArm",
+        "C0": [
+          -1,
+          0.563017,
+          0
+        ],
+        "C1": [
+          0.5,
+          0.394327,
+          0
+        ]
+      },
+      "RightShoulder": {
+        "part": "RightUpperArm",
+        "C0": [
+          1,
+          0.563017,
+          0
+        ],
+        "C1": [
+          -0.5,
+          0.394327,
+          0
+        ]
+      },
+      "LeftElbow": {
+        "part": "LeftLowerArm",
+        "C0": [
+          0.000479,
+          -0.334056,
+          0
+        ],
+        "C1": [
+          0.000479,
+          0.258688,
+          0
+        ]
+      },
+      "RightElbow": {
+        "part": "RightLowerArm",
+        "C0": [
+          0,
+          -0.334165,
+          0
+        ],
+        "C1": [
+          0,
+          0.258579,
+          0
+        ]
+      },
+      "LeftWrist": {
+        "part": "LeftHand",
+        "C0": [
+          0.000479,
+          -0.500929,
+          0
+        ],
+        "C1": [
+          0.000479,
+          0.125045,
+          0
+        ]
+      },
+      "RightWrist": {
+        "part": "RightHand",
+        "C0": [
+          0,
+          -0.500929,
+          0
+        ],
+        "C1": [
+          0,
+          0.125045,
+          0
+        ]
+      },
+      "LeftHip": {
+        "part": "LeftUpperLeg",
+        "C0": [
+          -0.5,
+          -0.199972,
+          0
+        ],
+        "C1": [
+          0,
+          0.420782,
+          0
+        ]
+      },
+      "RightHip": {
+        "part": "RightUpperLeg",
+        "C0": [
+          0.5,
+          -0.199972,
+          0
+        ],
+        "C1": [
+          0,
+          0.420782,
+          0
+        ]
+      },
+      "LeftKnee": {
+        "part": "LeftLowerLeg",
+        "C0": [
+          0,
+          -0.401102,
+          0
+        ],
+        "C1": [
+          0,
+          0.379018,
+          0
+        ]
+      },
+      "RightKnee": {
+        "part": "RightLowerLeg",
+        "C0": [
+          0,
+          -0.400946,
+          0
+        ],
+        "C1": [
+          0,
+          0.379174,
+          0
+        ]
+      },
+      "LeftAnkle": {
+        "part": "LeftFoot",
+        "C0": [
+          0,
+          -0.547157,
+          0
+        ],
+        "C1": [
+          0,
+          0.10194,
+          0
+        ]
+      },
+      "RightAnkle": {
+        "part": "RightFoot",
+        "C0": [
+          0,
+          -0.547157,
+          0
+        ],
+        "C1": [
+          0,
+          0.10194,
+          0
+        ]
+      }
+    },
+    "dynamic_head_variant": {
+      "file": "characterR15DynamicHeadV2.rbxm",
+      "Head_size": [
+        1.196195,
+        1.202944,
+        1.197909
+      ]
+    }
+  },
+  "r6_collision_emulation": {
+    "source": "lua content/avatar/unification/v2/R6CollisionEmulation.lua",
+    "normal": {
+      "Torso": true,
+      "Head": true,
+      "Arms": false,
+      "Legs": false,
+      "HumanoidRootPart": false
+    },
+    "limbs_collide_in_states": [
+      "FallingDown",
+      "Flying",
+      "Physics",
+      "Ragdoll",
+      "Swimming"
+    ],
+    "Jumping": {
+      "Torso": false
+    },
+    "Dead": "all parts collide",
+    "joints_broken_on_death": [
+      "LeftShoulder",
+      "RightShoulder",
+      "LeftHip",
+      "RightHip",
+      "Neck",
+      "RightGrip"
+    ],
+    "unification_R6_hip_height": 2
+  },
+  "animation": {
+    "source": "lua content/avatar/scripts/humanoidAnimateR15.lua and humanoidAnimateSAuth.lua",
+    "hip_height_reference": 2,
+    "height_scale": "HipHeight / 2",
+    "walk_anim_speed": "speed / 16 (R15), speed / 14.5 (R6 SAuth)",
+    "run_blend": {
+      "walk_only_below": 0.5,
+      "run_only_above": 1.0,
+      "normalized_by": "speed * 1.25 / heightScale"
+    },
+    "idle_to_walk_threshold": "0.75 * heightScale",
+    "climb_anim_speed": "speed / 5 (R15), speed / 12 (R6)",
+    "swim_anim_speed": "speed / 10",
+    "swim_thresholds": {
+      "start": 1.025,
+      "stop": 0.975
+    },
+    "transitions_s": {
+      "default": 0.1,
+      "walk": 0.2,
+      "idle": 0.2,
+      "jump": 0.1,
+      "sit": 0.5,
+      "swim": 0.4,
+      "fall_R15": 0.2,
+      "fall_R6": 0.3,
+      "landing_R15": 0.2,
+      "landing_R6": 0.1
+    },
+    "jump_anim_duration": {
+      "R15": 0.31,
+      "R6": 0.3
+    },
+    "ids_R15": {
+      "idle": [
+        [
+          507766666,
+          1
+        ],
+        [
+          507766951,
+          1
+        ],
+        [
+          507766388,
+          9
+        ]
+      ],
+      "walk": 507777826,
+      "run": 507767714,
+      "swim": 507784897,
+      "swimidle": 507785072,
+      "jump": 507765000,
+      "fall": 507767968,
+      "climb": 507765644,
+      "sit": 2506281703,
+      "toolnone": 507768375,
+      "toolslash": 522635514,
+      "toollunge": 522638767,
+      "wave": 507770239,
+      "point": 507770453,
+      "laugh": 507770818,
+      "cheer": 507770677,
+      "dance": [
+        507771019,
+        507771955,
+        507772104
+      ],
+      "dance2": [
+        507776043,
+        507776720,
+        507776879
+      ],
+      "dance3": [
+        507777268,
+        507777451,
+        507777623
+      ]
+    },
+    "ids_R6": {
+      "idle": [
+        [
+          180435571,
+          9
+        ],
+        [
+          180435792,
+          1
+        ]
+      ],
+      "walk": 180426354,
+      "jump": 125750702,
+      "fall": 180436148,
+      "climb": 180436334,
+      "sit": 178130996,
+      "toolnone": 182393478,
+      "toolslash": 129967390,
+      "toollunge": 129967478,
+      "wave": 128777973,
+      "point": 128853357,
+      "laugh": 129423131,
+      "cheer": 129423030,
+      "dance1": [
+        182435998,
+        182491037,
+        182491065
+      ],
+      "dance2": [
+        182436842,
+        182491248,
+        182491277
+      ],
+      "dance3": [
+        182436935,
+        182491368,
+        182491423
+      ]
+    }
+  },
+  "controls": {
+    "source": "lua ExtraContent/scripts/PlayerScripts/StarterPlayer/PlayerModule/ControlModule",
+    "gamepad_move_deadzone": [
+      0.2,
+      1
+    ],
+    "classic_thumbstick_deadzone": 0.05,
+    "thumbstick_size": {
+      "small_screen": 72,
+      "large_screen": 120,
+      "small_screen_if_min_axis_le": 500
+    },
+    "dynamic_thumbstick": {
+      "dead_zone_radius": 2,
+      "max_speed_radius": 20,
+      "big_screen_scale": 2
+    },
+    "touch_jump_enabled_if": "(UseJumpPower and JumpPower > 0) or (not UseJumpPower and JumpHeight > 0)",
+    "first_person_threshold_distance": 5,
+    "click_to_move": {
+      "agent_radius": 2,
+      "agent_height": 5,
+      "unreachable_timeout_s": 8
+    }
+  },
+  "camera": {
+    "source": "lua .../PlayerModule/CameraModule",
+    "default_zoom": 12.5,
+    "pitch_limits": [
+      -80,
+      80
+    ],
+    "first_person_threshold": 1.0,
+    "min_focus_distance": 0.5,
+    "head_offset": [
+      0,
+      1.5,
+      0
+    ],
+    "r15_head_offset_no_scaling": [
+      0,
+      2,
+      0
+    ],
+    "seat_offset": [
+      0,
+      5,
+      0
+    ],
+    "shift_lock_offset": [
+      1.75,
+      0,
+      0
+    ],
+    "zoom_sensitivity_curvature": 0.5,
+    "zoom_stiffness": 4.5,
+    "classic_auto_rotate_after_s": 2,
+    "initial_pitch": -15,
+    "gamepad_curve": {
+      "k": 0.35,
+      "lowerK": 0.8,
+      "deadzone": 0.1
+    },
+    "popper_opaque_below_transparency": 0.25,
+    "invisicam_transparency": 0.75,
+    "fov": "engine default, not set in Lua"
+  },
+  "ragdoll": {
+    "source": "lua ExtraContent/scripts/CoreScripts/Modules/Common/RagdollRigging.lua",
+    "reference_gravity": 196.2,
+    "friction_torque_formula": "Friction * (partMass / ReferenceMass) * (workspace.Gravity / 196.2)",
+    "columns": [
+      "UpperAngle",
+      "TwistLower",
+      "TwistUpper",
+      "FrictionTorque",
+      "StrengthTorque",
+      "ReferenceMass"
+    ],
+    "R15": {
+      "Neck": [
+        45,
+        -40,
+        40,
+        400,
+        400,
+        1.0249234437943
+      ],
+      "Waist": [
+        20,
+        -40,
+        20,
+        750,
+        5000,
+        2.861558675766
+      ],
+      "Shoulder": [
+        110,
+        -85,
+        85,
+        600,
+        4000,
+        0.90918225049973
+      ],
+      "Elbow": [
+        20,
+        5,
+        120,
+        500,
+        1200,
+        0.70196455717087
+      ],
+      "Wrist": [
+        30,
+        -10,
+        10,
+        500,
+        400,
+        0.69132566452026
+      ],
+      "Hip": [
+        40,
+        -5,
+        80,
+        600,
+        4000,
+        1.9175016880035
+      ],
+      "Knee": [
+        5,
+        -120,
+        -5,
+        500,
+        2000,
+        0.65389388799667
+      ],
+      "Ankle": [
+        10,
+        -10,
+        10,
+        500,
+        400,
+        0.43671694397926
+      ]
+    },
+    "R6": {
+      "Head": [
+        30,
+        -40,
+        40
+      ],
+      "Shoulder": [
+        110,
+        -85,
+        85
+      ],
+      "Hip": [
+        40,
+        -5,
+        80
+      ]
+    }
+  },
+  "engine_flags": {
+    "source": "flags",
+    "note": "live Studio tuning switches, not gameplay defaults",
+    "DFIntTimestepArbiterHumanoidLinearVelThreshold": 21,
+    "DFIntTimestepArbiterHumanoidTurningVelThreshold": 17,
+    "DFIntHeightControllerHipHeightRelativeDeltaThresholdThou": 200,
+    "DFIntHumanoidMassScaleThresholdThou": 1000,
+    "DFIntCharacterDestroyDelaySeconds": 1,
+    "DFIntS2PhysicsSenderRate": 15,
+    "DFIntPhysicsSenderMaxBandwidthBps": 38760,
+    "DFIntPhysicsStepLimitDutyPercent": 120,
+    "DFFlagSimHumanoidFirstPerson240hz": true,
+    "FFlagSimMoveHumanoidsToFixedStep": true,
+    "DFFlagSimAccountForAeroForcesInJump2": true,
+    "DFFlagNoMinimumSwimVelocity": true,
+    "FFlagAvatarSettingsSlowerR6Climb": true,
+    "DFFlagFixFreefall": false
+  },
+  "derived": {
+    "source": "derived",
+    "takeoff_speed_JumpHeight_7_2": 53.15,
+    "peak_height_JumpPower_50": 6.37,
+    "time_to_peak_JumpPower_50_s": 0.255,
+    "flat_jump_distance_JumpHeight_7_2": 8.7
+  },
+  "not_measured": [
+    "acceleration inside one 60 Hz frame (4 engine substeps)",
+    "swim acceleration",
+    "R15 air control",
+    "floor spring constants (only the response curve was measured)",
+    "collision sizes in unification reference models (PhysicsReference/AdapterReference/CollisionHead .rbxm)"
+  ]
+}

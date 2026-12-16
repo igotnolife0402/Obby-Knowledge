@@ -573,7 +573,7 @@
       "slides_when_standing": false
     },
     "unit": "studs/s",
-    "description": "Walking straight up a WedgePart: full speed up to 60 degrees, at 70 degrees the character slows to 4.3 and stalls about 10 studs up, at 80 degrees and steeper it cannot walk up at all. Standing still on any of them it does not slide (default MaxSlopeAngle 89). Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default R6 NPC (not the player's character), gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+    "description": "Walking straight up a WedgePart: full speed up to 60 degrees, at 70 degrees the character slows to 4.3 and stalls about 10 studs up, at 80 degrees and steeper it cannot walk up at all. Standing still on any of them it does not slide (default MaxSlopeAngle 89). Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default R6 NPC (not the player's character), gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation. Rechecked 2026-12-16: along the ramp it is full 16 up to 66 deg and stalls 67-70 deg; see recheck_mismatches."
   },
   "edge_stand_r6": {
     "value": {
@@ -643,10 +643,10 @@
         "40": 2,
         "80": 1
       },
-      "frames_to_full_speed_after_landing": 9
+      "frames_to_full_speed_after_landing": 5
     },
     "unit": "frames",
-    "description": "No landing stun after any drop height up to 80 studs: a held jump fires 1-2 frames after touching down, and running speed is back to 16 within 9 frames (the Landed state only shows after the 80-stud drop and does not delay anything). Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default R6 NPC (not the player's character), gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+    "description": "No landing stun after any drop height up to 80 studs: a held jump fires 1-2 frames after touching down, and running speed is back to 16 within 9 frames (the Landed state only shows after the 80-stud drop and does not delay anything). Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default R6 NPC (not the player's character), gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation. Corrected 2026-12-16: full speed 5 frames after pressing at touchdown (1 frame if forward is held through the landing); see recheck_mismatches."
   },
   "kill_brick_contact_r6": {
     "value": {
@@ -782,13 +782,13 @@
   },
   "water_swim_r6": {
     "value": {
-      "swim_speed": 12.96,
+      "swim_speed": 13.26,
       "rise_holding_jump": 13.67,
       "can_jump_out": false,
       "highest_feet_vs_surface": -0.99
     },
     "unit": "studs/s",
-    "description": "Terrain water (state Swimming): swims at 12.96 studs/s (WalkSpeed 16), rises at 13.7 holding jump, and cannot jump out of open water: the feet stay about 1 stud under the surface. Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+    "description": "Terrain water (state Swimming): swims at 12.96 studs/s (WalkSpeed 16), rises at 13.7 holding jump, and cannot jump out of open water: the feet stay about 1 stud under the surface. Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation. Corrected 2026-12-16: steady swim speed 13.26 deep underwater (12.96 was near the surface)."
   },
   "r15_body_physics": {
     "value": {
@@ -1298,5 +1298,440 @@
     },
     "unit": "rad/s -> studs/s, studs in 2.5 s",
     "description": "24-stud spinner bar on a hinge motor hitting a standing character 7 from the hub. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "jump_takeoff_speed": {
+    "value": {
+      "JumpHeight_7_2": {
+        "R6": 51.52,
+        "R15": 50.7,
+        "theory": 53.15
+      },
+      "JumpPower_50": {
+        "R6": 51.36,
+        "R15": 50.55,
+        "theory": 50
+      },
+      "apex_JumpHeight_7_2": {
+        "R6": 7.529,
+        "R15": 7.307
+      }
+    },
+    "unit": "studs/s",
+    "description": "Highest upward speed on the frame after take-off: R6 51.52 / R15 50.70 with JumpHeight 7.2 (theory 53.15), 51.36 / 50.55 with JumpPower 50 (theory 50). Lower than theory by one gravity substep; JumpPower 50 and JumpHeight 7.2 are nearly the same jump. Measured 2026-12-16 in Studio Play with the same method (server-owned default NPC, JumpHeight 7.2, WalkSpeed 16, gravity 196.2, inputs once per 60 Hz frame)."
+  },
+  "jump_state_frames": {
+    "value": {
+      "press": 5,
+      "Jumping": 6,
+      "Freefall": 7,
+      "Landed": 38,
+      "Running": 40,
+      "Jumping_state_frames": 1,
+      "Freefall_frames": 31,
+      "Landed_state_frames": 2,
+      "held_jump_interval_frames": [
+        34,
+        36
+      ]
+    },
+    "unit": "frame numbers",
+    "description": "Humanoid state timeline of a jump (R6 and R15 the same): Jumping lasts 1 frame, Freefall 31 frames (0.517 s), Landed 2 frames; holding jump re-jumps every 34-36 frames with no extra cooldown. Measured 2026-12-16 in Studio Play with the same method (server-owned default NPC, JumpHeight 7.2, WalkSpeed 16, gravity 196.2, inputs once per 60 Hz frame)."
+  },
+  "jump_by_jumppower_and_gravity": {
+    "value": {
+      "JumpPower": {
+        "30": [
+          2.64,
+          0.317
+        ],
+        "50": [
+          7.49,
+          0.55
+        ],
+        "75": [
+          16.6,
+          0.817
+        ],
+        "100": [
+          29.3,
+          1.083
+        ]
+      },
+      "Gravity_at_JumpHeight_7_2": {
+        "98.1": [
+          7.43,
+          0.767
+        ],
+        "196.2": [
+          7.53,
+          0.55
+        ],
+        "300": [
+          7.33,
+          0.433
+        ]
+      },
+      "columns": [
+        "apex_studs",
+        "airtime_s"
+      ]
+    },
+    "unit": "studs / s",
+    "description": "JumpPower 30 / 50 / 75 / 100 gives apex 2.64 / 7.49 / 16.6 / 29.3. With JumpHeight 7.2 fixed, gravity 98.1 / 196.2 / 300 keeps the apex about 7.4-7.5 but changes air time 0.767 / 0.55 / 0.433 s. Measured 2026-12-16 in Studio Play with the same method (server-owned default NPC, JumpHeight 7.2, WalkSpeed 16, gravity 196.2, inputs once per 60 Hz frame)."
+  },
+  "turn_model": {
+    "value": {
+      "fraction_of_remaining_angle_per_frame": 0.14,
+      "rate_per_second": 9,
+      "remaining_angle_sample": [
+        108,
+        93,
+        80,
+        68,
+        59,
+        50
+      ],
+      "frames_180_to_within_2deg": {
+        "R6": 33,
+        "R15": 33
+      },
+      "frames_90_to_within_2deg": 29
+    },
+    "unit": "",
+    "description": "AutoRotate turning is exponential: each frame the body turns about 14% of the angle still left (rate about 9 per second), not a fixed degrees-per-second limit; 180 degrees settles within 2 degrees in 32 frames for both rigs. Measured 2026-12-16 in Studio Play with the same method (server-owned default NPC, JumpHeight 7.2, WalkSpeed 16, gravity 196.2, inputs once per 60 Hz frame)."
+  },
+  "floor_spring": {
+    "value": {
+      "source": "studio_new",
+      "standing_root_above_floor": {
+        "R6": 3.0,
+        "R15": 3.192
+      },
+      "R15_drop_2_offset_per_frame": [
+        2.0,
+        1.97,
+        1.9,
+        1.73,
+        1.59,
+        1.35,
+        0.98,
+        0.62,
+        0.2,
+        0.09,
+        0.27,
+        0.4,
+        0.48,
+        0.5,
+        0.47,
+        0.38,
+        0.24,
+        0.04,
+        0.04,
+        0.11,
+        0.12,
+        0.06,
+        -0.05,
+        -0.06,
+        -0.04,
+        -0.02,
+        -0.01,
+        -0.01,
+        0
+      ],
+      "R15_drop_2_rebound": 0.5,
+      "R15_drop_2_settle_frames": 28,
+      "R15_drop_0_5_settle_frames": 12,
+      "R6_snaps_to_floor_frames": 3,
+      "R6_noisy": true
+    },
+    "unit": "studs / frames",
+    "description": "HipHeight floor spring: standing root 3.0 above the floor (R6) / 3.192 (R15). An R15 dropped 2 studs above standing height is caught by the spring, bounces back up 0.5 and settles in about 28 frames; R6 (HipHeight 0) snaps to the floor within 3 frames (noisy right after a teleport). Measured 2026-12-16 in Studio Play with the same method (server-owned default NPC, JumpHeight 7.2, WalkSpeed 16, gravity 196.2, inputs once per 60 Hz frame)."
+  },
+  "walkoff_freefall_state": {
+    "value": {
+      "R6_forward": [
+        2.02,
+        2.15
+      ],
+      "R6_sideways": [
+        2.42,
+        2.55
+      ],
+      "R15_forward": 2.17
+    },
+    "unit": "studs past the edge",
+    "description": "Walking off an edge at WalkSpeed 16, the Freefall state starts 2.02-2.15 past the edge forward and 2.42-2.55 sideways (R6), 2.17 for R15, depending on the run-up phase. Rechecked 2026-12-16; the earlier 2.32 was not reproduced."
+  },
+  "recheck_mismatches": {
+    "value": {
+      "walkoff_forward": {
+        "drop_0_01": [
+          0.68,
+          0.82
+        ],
+        "drop_0_05": [
+          0.95,
+          1.08
+        ],
+        "freefall_state": [
+          2.02,
+          2.15
+        ],
+        "depends_on": "run-up phase (6 starts)"
+      },
+      "walkoff_sideways": {
+        "drop_0_01": [
+          1.08,
+          1.22
+        ],
+        "drop_0_05": [
+          1.35,
+          1.48
+        ],
+        "freefall_state": [
+          2.42,
+          2.55
+        ]
+      },
+      "walkoff_r15_forward": {
+        "drop_0_01": 0.84,
+        "drop_0_05": 1.1,
+        "freefall_state": 2.17
+      },
+      "slope_along_ramp_speed": {
+        "45": 16.0,
+        "60": 16.0,
+        "64": 15.99,
+        "66": 15.99,
+        "67": 10.36,
+        "68": 8.42,
+        "69": 5.45,
+        "70": 1.23
+      },
+      "slope_horizontal_speed": {
+        "45": 11.31,
+        "60": 8.0,
+        "66": 6.51,
+        "70": 0.4
+      },
+      "landing_frames_to_16": {
+        "holding_forward_through_landing": 1,
+        "input_pressed_at_touchdown": 5,
+        "same_for_10_40_80_stud_falls": true
+      },
+      "swim_steady_speed": {
+        "r6": 13.26,
+        "r15": 11.12
+      },
+      "air_release_frames_after_input_change": [
+        16.0,
+        16.0,
+        13.6,
+        11.2,
+        8.8,
+        6.5,
+        4.1,
+        1.7,
+        0.1,
+        0
+      ],
+      "air_reverse_full_minus_16_frames_after_input_change": 15,
+      "turn_180_within_2deg_frames": {
+        "r6": [
+          33,
+          33,
+          33
+        ],
+        "r15": 33
+      }
+    },
+    "unit": "studs / studs/s / frames",
+    "description": "Settles the values that disagreed between data files: the body starts to drop 0.68-0.82 past the edge (0.95-1.08 with a 0.05 threshold) and the Freefall state starts 2.02-2.15 past it, depending on the run-up phase (the older 0.80 matches the 0.01 threshold; the older 2.32 was not reproduced). Slopes: full 16 studs/s along the ramp up to 66 deg, stalling 67-70 deg (the older 15.29 at 60 deg was a different measure). Landing: no slowdown at any height; holding forward keeps full speed and pressing at touchdown reaches 16 in 5 frames like a normal start (the older 9 frames is replaced). Swimming steady speed 13.26 (R6, = 0.83 x WalkSpeed) and 11.12 (R15). Air control: speed holds 2 frames after the input change, then -2.4 per frame; reversing reaches -16 at 15 frames. Turning 180 deg: 33 frames for both rigs. Rechecked 2026-12-16 with 31 parallel lanes (studio/physics_100.lua method)."
+  },
+  "batch_100b": {
+    "value": {
+      "moving_platforms": {
+        "cframe_only_any_speed_5_to_80": "bot does not ride: platform slides out from under it (0% carried)",
+        "cframe_plus_assemblylinearvelocity_10_20": "rides 103% (moves with the platform, 0 air frames)",
+        "down_10": "follows, 0 air frames",
+        "down_40": "loses contact 20 of 60 frames, gap up to 3.56",
+        "up_5_10_20_40": "rides all the way, no launch when it stops",
+        "jump_from_elevator_up_10": "peak 4.24 above the still-rising platform",
+        "jump_from_elevator_up_20": "peak 1.67 above the still-rising platform",
+        "rotating_cframe_45_180_deg_s": "bot is not turned or carried"
+      },
+      "conveyor_standing_jump": {
+        "belt_10": {
+          "standing_speed": 10.0,
+          "air_drift": 0.66
+        },
+        "belt_20": {
+          "standing_speed": 20.0,
+          "air_drift": 2.02
+        },
+        "belt_40": {
+          "standing_speed": 40.0,
+          "air_drift": 6.85
+        },
+        "note": "belt speed is mostly lost on take-off (air time 33 frames)"
+      },
+      "ramp_launch_no_jump": {
+        "15": {
+          "peak_above_top": -0.36,
+          "landed_past_edge": 5.4
+        },
+        "30": {
+          "peak_above_top": -0.47,
+          "landed_past_edge": 1.28
+        },
+        "45": {
+          "peak_above_top": -0.58,
+          "landed_past_edge": 1.4
+        },
+        "note": "no launch: the bot never rises above a ramp top"
+      },
+      "gap_from_ramp": {
+        "flat_control": 10.0,
+        "uphill_15": 9.75,
+        "uphill_30": 9.75,
+        "uphill_45": 10.0,
+        "downhill_20": 10.0,
+        "downhill_40": 9.75
+      },
+      "gap_by_jumpheight": {
+        "3": 7.25,
+        "5": 8.75,
+        "7.2": 10.0,
+        "10": 11.5,
+        "12": 12.5,
+        "15": 13.75
+      },
+      "ledge_by_jumpheight_jump_3_from_wall": {
+        "3": 4.75,
+        "5": 6.25,
+        "7.2": 8.5,
+        "10": 11.0,
+        "12": 12.5,
+        "15": 15.25,
+        "20": 19.75,
+        "sideways_7.2": 8.25,
+        "sideways_10": 10.75,
+        "standing_touching_wall_7.2": 10.5,
+        "r15_7.2": 8.5
+      },
+      "headhitter_gap_by_ceiling": {
+        "6.5": 2.25,
+        "7": 2.75,
+        "8": 3.25,
+        "9": 4.25,
+        "10": 5.25,
+        "sideways_8": 3.5,
+        "r15_8": 3.25,
+        "note": "ceiling over the run-up, gap and target; walking alone crosses 3"
+      },
+      "gap_up_onto_higher_platform": {
+        "3": 9.25,
+        "5": 8.5,
+        "7": 7.75
+      },
+      "drop_jump_landing_distance": {
+        "5": 10.55,
+        "10": 11.62,
+        "20": 13.21,
+        "40": 15.61,
+        "r15_10": 11.37
+      },
+      "gap_facing": {
+        "forward": 10.0,
+        "sideways": 10.5,
+        "diagonal_45_straight_across": 7.5
+      },
+      "analog_input": {
+        "move_1_0_1_unnormalised": 16.0,
+        "0.25": 4.0,
+        "0.5": 8.0,
+        "0.75": 12.0,
+        "jump_at_0.5_travel": 4.4,
+        "note": "speed is WalkSpeed x stick magnitude, capped at 1"
+      },
+      "standing_jump_forward_pressed_same_or_next_frame_travel": 7.94,
+      "turn_90_at_apex": {
+        "forward": 5.77,
+        "sideways": 2.5,
+        "air_frames": 31
+      },
+      "bunny_hop_5s": {
+        "jumps": 9,
+        "average_speed": 15.93
+      },
+      "walk_gap_without_jumping_max": {
+        "forward": 3.0,
+        "sideways": 4.0,
+        "r15_forward": 3.25
+      },
+      "balance_beams": {
+        "0.25_0.5_1_wide_forward_sideways_r15": "stays on (straight input, no drift)"
+      },
+      "stairs": {
+        "1x1": "15 up in 1.38 s",
+        "2x2": "30 up in 2.90 s",
+        "1_high_2_deep": "15 up in 2.18 s",
+        "sideways_1x1": "15 up in 1.72 s"
+      },
+      "thin_floor_0.05": "holds",
+      "unanchored_cube_push": {
+        "2": "walked over it (step-up)",
+        "4": "pushed 40 studs in 3 s, bot 14.23 studs/s (mass 44.8)",
+        "8": "cannot move it (mass 358.4), bot stops"
+      },
+      "wall_pushed_by_cframe_20": {
+        "bot_moved_of_30": 28.45
+      },
+      "balls_cylinders": {
+        "stand_on_4_ball": "stays on top",
+        "jump_onto_6_ball_or_lying_cylinder_release_over_top": "stays on top (feet 5.90)",
+        "jump_holding_forward": "flies over and lands beyond"
+      },
+      "truss": {
+        "jump_off_while_climbing": "kicked back ~30 studs/s and up 37 studs/s, regrabs within 0.5 s with forward held",
+        "sideways_input_while_climbing": "no sideways movement, keeps climbing (11.6 up in 1 s)",
+        "jump_into_from_ground": "does not grab during the jump; climbing starts after landing (4.64 up after 1 s)"
+      },
+      "ice": {
+        "running_jump_travel": 8.8,
+        "slide_after_landing_input_released": 1.07,
+        "turn_180_to_minus_15_frames": 10
+      },
+      "water": {
+        "swim_up_speed_jump_held": 19.16,
+        "jump_out_highest_feet_above_surface": -0.82,
+        "ledge_exit": "gets out onto a ledge up to 1 below the surface (0 vs floor took 176 frames); stuck swimming at 0.5 below the surface or higher"
+      },
+      "fps_reliable_every_phase": {
+        "30": {
+          "gap_forward": 10.0,
+          "gap_sideways": 10.5,
+          "ledge_forward": 8.5,
+          "ledge_sideways": 8.0,
+          "headhitter_8": 3.25
+        },
+        "20": {
+          "gap_forward": 10.25,
+          "gap_sideways": 10.75,
+          "ledge_forward": 8.25,
+          "ledge_sideways": 8.0,
+          "headhitter_8": 3.5
+        },
+        "60_control": {
+          "gap_forward": 10.0,
+          "gap_sideways": 10.5,
+          "ledge_forward": 8.5,
+          "ledge_sideways": 8.25,
+          "headhitter_8": 3.25
+        }
+      }
+    },
+    "unit": "studs, studs/s, frames at 60 Hz",
+    "description": "Second batch of 100 brand-new physics tests plus rechecks and fps lanes. Fixed on the way: the first gap check ended at the first grounded frame, so a bot pressed against the target face or back on the start counted as a fail (headhitters, higher targets and the 45 deg ramp were wrong in the first run and were rerun with 'success only when standing on the target'). Also found: water lanes past x 1024 fell off the baseplate into the void when they swam over a low ledge. Measured 2026-12-16 with studio/physics_100b.lua: empty baseplate, Studio Play, 100+ server-owned default R6 bots (R15 where stated) in parallel lanes, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame unless an fps is given. Gap jumps: run-up 8 studs, jump pressed when the root reaches the edge (not past it, so these limits sit below the coyote-assisted 11-stud record); success only when standing on the target. Limits by bisection to 0.25 studs."
   }
 }

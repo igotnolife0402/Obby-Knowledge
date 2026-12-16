@@ -12,7 +12,12 @@ What this is
 How to run (empty baseplate, Play mode, never edit the place)
   1. start_stop_play true.
   2. execute_luau Server: the KIT section below (installs _G.OKP and _G.OKP.PAR; hides the player).
-  3. execute_luau Client: the CLIENT section (title bar, live panel and log bottom right, overview camera).
+  3. execute_luau Client: studio/split_screen_client.lua (split screen: one live view per running lane, plus
+     title bar, live panel and log bottom right and an overview camera). The older single-view CLIENT
+     section at the end of this file still works.
+  Never-stuck: runAll gives every lane a guaranteed finish, a watchdog timeout (default 60 s, logged as
+  TIMEOUT with the stuck position) and safe result logging (NO RESULT / ERROR); see the comment above runAll.
+  Keep Play running between batches and send only new jobs: installing the kit again costs time.
   4. execute_luau Server: return _G.OKP.batch109()   (about 2 minutes for all 109)
      and return _G.OKP.recheck()                      (tunnelling and slow walk-off rechecks)
   5. start_stop_play false.
@@ -109,33 +114,70 @@ function PAR.place(L,feetY,z,side,x)
 	task.wait(0.8)
 end
 function PAR.pos(L) return L.root.Position-Vector3.new(L.x,0,L.z0) end
+-- drive: one controller call per 60 Hz frame until ctl returns true, maxF frames pass, or the lane is stopped
+-- by the watchdog (L.stop). The connection is kept on the lane so a stopped lane never leaks it.
 function PAR.drive(L,ctl,maxF)
-	local f,done=0,false local c
-	c=RS.PreSimulation:Connect(function() f+=1 if ctl(f,L.root,L.hum) or f>=maxF then done=true c:Disconnect() end end)
-	while not done do task.wait() end
-	L.hum:Move(Vector3.zero) L.hum.Jump=false L.hum.AutoRotate=true
+	local f,done=0,false
+	local c
+	c=RS.PreSimulation:Connect(function()
+		f+=1
+		local ok,stop=pcall(ctl,f,L.root,L.hum)
+		if not ok or stop or f>=maxF or L.stop then done=true c:Disconnect() end
+	end)
+	L.conn=c
+	while not done and not L.stop do task.wait() end
+	if c.Connected then c:Disconnect() end
+	if L.hum.Parent then L.hum:Move(Vector3.zero) L.hum.Jump=false L.hum.AutoRotate=true end
 end
-function PAR.runAll(jobs)
-	local results,left,t0={},#jobs,os.clock()
-	P.labelV.Value=string.format("TEST: %d physics tests running at once, one bot per test (parallel lanes)",#jobs)
+-- runAll: every job in its own lane at the same time; results merged in job order at the end.
+-- NEVER-STUCK RULES (a nil result once crashed a lane thread before it counted itself finished, and the batch
+-- waited forever):
+--   1. a lane is counted finished exactly once, in finish(), whatever happens (result, error, timeout);
+--   2. every result is passed through tostring, so nil / numbers / tables can never crash the logging;
+--   3. a watchdog per lane (opts.laneTimeout, default 60 s) stops a lane that never ends, records
+--      "TIMEOUT after N s" with the last position, and frees it;
+--   4. the whole batch also has a hard deadline (opts.batchTimeout, default laneTimeout + 30 s).
+function PAR.runAll(jobs,opts)
+	opts=opts or {}
+	local LIMIT=opts.laneTimeout or 60
+	local results,done,left,t0={},{},#jobs,os.clock()
+	P.labelV.Value=string.format("TEST: %d physics tests at once, one bot per test (parallel lanes)",#jobs)
 	P.camV.Value=Vector3.new(400+12*45,P.TOP,200)
+	local function finish(i,job,L,r)
+		if done[i] then return end
+		done[i]=true
+		if type(r)=="table" then local t={} for _,x in r do table.insert(t,tostring(x)) end r=table.concat(t,"; ") end
+		results[i]=tostring(r)
+		pcall(P.log,"#"..i.." "..tostring(job[1])..": "..results[i])
+		if L then L.stop=true if L.conn and L.conn.Connected then L.conn:Disconnect() end task.delay(opts.linger or 0,function() L.folder:Destroy() end) end
+		left-=1
+		P.liveV.Value=string.format("%d of %d tests finished, %d bots still running\n%.0f s so far",#jobs-left,#jobs,left,os.clock()-t0)
+	end
 	for i,job in jobs do
-		task.spawn(function()
-			local L=PAR.lane(i,job[3])
-			local ok,r=pcall(job[2],L)
-			if not ok then r="ERROR "..tostring(r) end
-			if type(r)=="table" then r=table.concat(r,"; ") end
-			results[i]=r
-			P.log(string.format("#%d %s: %s",i,job[1],r))
-			L.folder:Destroy()
-			left-=1
-			P.liveV.Value=string.format("%d of %d tests finished, %d bots still running\n%.0f s so far",#jobs-left,#jobs,left,os.clock()-t0)
+		local L
+		local th=task.spawn(function()
+			local ok,r=pcall(function()
+				L=PAR.lane(i,job[3])
+				L.folder:SetAttribute("Label",job[1])
+				return job[2](L)
+			end)
+			if not ok then r="ERROR "..tostring(r) elseif r==nil then r="NO RESULT (the test returned nothing: fix its end condition)" end
+			finish(i,job,L,r)
+		end)
+		task.delay(job.timeout or LIMIT,function()
+			if done[i] then return end
+			local where=""
+			if L and L.root and L.root.Parent then local p=PAR.pos(L) where=string.format(" (stuck at z %.1f, y %.1f above the floor top)",p.Z,p.Y-P.TOP-L.DOWN) end
+			if L then L.stop=true end
+			pcall(task.cancel,th)
+			finish(i,job,L,"TIMEOUT after "..(job.timeout or LIMIT).." s"..where)
 		end)
 	end
-	while left>0 do task.wait(0.25) end
+	local deadline=os.clock()+(opts.batchTimeout or LIMIT+30)
+	while left>0 and os.clock()<deadline do task.wait(0.25) end
 	P.labelV.Value=string.format("TEST: %d tests finished in %.0f s",#jobs,os.clock()-t0)
 	local out={}
-	for i,job in jobs do table.insert(out,string.format("%03d %s | %s",i,job[1],results[i])) end
+	for i,job in jobs do table.insert(out,string.format("%03d %s | %s",i,job[1],results[i] or "LOST (batch deadline)")) end
 	return out
 end
 function PAR.runJump(L,opts)
