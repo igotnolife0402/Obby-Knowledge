@@ -251,5 +251,122 @@
     },
     "unit": "studs",
     "description": "R6 character as built by Roblox (HipHeight 0, HumanoidRootPart 2x2x1 at the torso centre): legs and arms do not collide, only the torso and head do. Measured 2026-12-16 in an empty baseplate (Studio Play, server-owned R6 character made with CreateHumanoidModelFromDescription, gravity 196.2, JumpHeight 7.2, WalkSpeed 16) with studio/coyote_test.lua"
+  },
+  "jump_rise_r6": {
+    "value": 7.53,
+    "unit": "studs",
+    "description": "R6 root rise of a jump (standing or running, same every run). Higher than JumpHeight 7.2. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "running_jump_r6": {
+    "value": {
+      "air_s": [
+        0.533,
+        0.55
+      ],
+      "travel": [
+        8.61,
+        8.98
+      ]
+    },
+    "unit": "s / studs",
+    "description": "R6 running jump on flat ground: time in the air and distance travelled. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "ground_accel_r6": {
+    "value": {
+      "frames_to_full_speed": 2,
+      "stop_frames": 4,
+      "stop_slide": 0.117
+    },
+    "unit": "frames / studs",
+    "description": "R6 on the ground: full 16 studs/s about 2 frames after pressing (12.4 then 15.9); after letting go it stops in 4 frames, sliding 0.12 studs. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "air_control_r6": {
+    "value": {
+      "release_stop_frames": 9,
+      "release_extra_travel": 1.13,
+      "reverse_extra_travel": 0.14,
+      "keep_extra_travel": 4.1
+    },
+    "unit": "frames / studs",
+    "description": "R6 in the air, from the top of a running jump (16 frames before landing): letting go slows 16 to 0 in about 9 frames (about 1.1 studs more travel); pressing back is barely faster (0.14 more, no reversal before landing); holding forward travels 4.1. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "jump_buffer_r6": {
+    "value": {
+      "buffered": false,
+      "earliest_press_after_landing_frames": 1
+    },
+    "unit": "frames",
+    "description": "R6: no jump buffer. A jump tap (1 or 2 frames) any time before or on the landing frame does nothing; the first tap that jumps is 1 frame after landing. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "held_jump_ground_frames_r6": {
+    "value": [
+      1,
+      2
+    ],
+    "unit": "frames",
+    "description": "R6 holding jump: it bounces again after 1 to 2 frames on the ground. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "walk_step_up_r6": {
+    "value": {
+      "forward": 2.1,
+      "sideways": 2.0
+    },
+    "unit": "studs",
+    "description": "R6: tallest ledge walked onto without jumping (0.1 stud steps). Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "drop_landing_margin_r6": {
+    "value": {
+      "forward": 0.35,
+      "sideways": 0.8
+    },
+    "unit": "studs",
+    "description": "R6 dropping straight down (no sideways speed) beside a part: the root may be this far outside its top and still end up standing on it (the 2 x 1 torso still overlaps by about 0.15 to 0.2). Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "ledge_climb_r6": {
+    "value": {
+      "forward": 9.75,
+      "sideways": 9.5
+    },
+    "unit": "studs",
+    "description": "R6 running jump into a ledge: tallest ledge it ends up on top of (0.25 stud steps, take-off 0.5 to 3.5 studs before the face). Sideways got onto 9.5, jumping 1.0 before the face. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "head_hit_r6": {
+    "value": {
+      "no_jump_if_ceiling_within": 1.0,
+      "bounce_vy": -22
+    },
+    "unit": "studs / studs per s",
+    "description": "R6 jumping under a ceiling: with 1 stud or less above the head the jump does not happen at all; otherwise hitting the ceiling flips the upward speed to about -22 studs/s (a bounce down, not a stop at 0). Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "wall_jump_boost_r6": {
+    "value": {
+      "peak": 8.96,
+      "air_s": 0.633
+    },
+    "unit": "studs / s",
+    "description": "R6 jumping while walking into a wall: the root rises 8.96 (vs 7.53 in the open) and stays in the air 0.63 s. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "wall_fall_r6": {
+    "value": {
+      "free_vy_0_6s": -115.3,
+      "pressed_vy_0_6s": -98.2
+    },
+    "unit": "studs/s",
+    "description": "R6 falling beside a tall wall: free next to it -115 at 0.6 s (free fall); pressed into it -98: wall friction slows the fall about 15%. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "truss_climb_speed_r6": {
+    "value": 8.29,
+    "unit": "studs/s",
+    "description": "R6 climbing a TrussPart holding forward. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "truss_grab_gap_r6": {
+    "value": 15.0,
+    "unit": "studs",
+    "description": "R6: longest gap to a 2x2 truss (top 10 above the floor, reaching 20 below) still grabbed by a running jump from 1.2 past the edge: falling below the edge still grabs it. Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
+  },
+  "terminal_velocity_r6": {
+    "value": null,
+    "unit": "studs/s",
+    "description": "No terminal velocity seen: falling speed kept growing at 196.2 per s up to 844 studs/s (4.3 s). Measured 2026-12-16 with studio/physics_tests.lua: empty baseplate, Studio Play, server-owned default R6 character, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame"
   }
 }

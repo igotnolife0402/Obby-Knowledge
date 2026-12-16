@@ -470,6 +470,58 @@ frame rate when timing matters.
 
 
 ------------------------------------------------------------------------------
+12b. MEASURED R6 MOVEMENT PHYSICS (not documented by Roblox)
+------------------------------------------------------------------------------
+Measured 2026-12-16 in an empty baseplate with studio/physics_tests.lua: a
+default R6 character, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed
+16, inputs sent once per 60 Hz frame. Numbers are in data/measured.json.
+
+  Jump rise: the R6 root rises 7.53 studs, standing or running, every time
+  (more than the JumpHeight of 7.2). A running jump on flat ground stays in
+  the air 0.53 to 0.55 s and travels 8.6 to 9.0 studs.
+
+  Ground speed: full 16 studs/s about 2 frames after pressing forward.
+  Letting go stops the character in 4 frames, sliding only 0.12 studs.
+
+  Air control: in the air the character keeps its speed only while the key is
+  held. Letting go at the top of a jump slows it from 16 to 0 in about 9
+  frames (0.15 s), adding only about 1.1 studs of travel (holding forward
+  adds 4.1). Pressing back stops it a little sooner but does not reverse it
+  before landing. So releasing forward is the way to stop short in the air.
+
+  No jump buffer: a jump tap pressed before the character lands, even on the
+  landing frame itself, is ignored. The first tap that works is one frame
+  after landing. Holding jump bounces again after 1 to 2 frames on the floor.
+
+  Walking up a step: the tallest ledge walked onto without jumping is 2.1
+  studs facing forward, 2.0 sideways.
+
+  Landing on an edge (dropping straight down, no speed): the root may be
+  0.35 studs outside the top facing forward and 0.80 sideways and still end
+  up standing there; the 2 x 1 torso needs about 0.15 to 0.2 studs of
+  overlap with the part.
+
+  Ledge climb: a running jump into a wall carried the character onto ledges
+  up to 9.75 studs facing forward (jumping 0.5 before the face) and 9.5
+  sideways (jumping 1.0 before the face).
+
+  Head hits: with a ceiling 1 stud or less above the head the jump does not
+  start at all. Higher ceilings stop the rise and bounce the character down
+  at about 22 studs/s (the upward speed is not just set to 0).
+
+  Walls: jumping while walking into a wall rose 8.96 studs (vs 7.53 in the
+  open) and stayed in the air 0.63 s: walking into a wall during a jump gives
+  extra height. Falling while pressed into a wall is about 15% slower than
+  free fall (-98 vs -115 studs/s after 0.6 s).
+
+  Truss: climbing speed 8.3 studs/s holding forward. A truss can be grabbed
+  while falling past it: a running jump grabbed a 2 x 2 truss 15 studs away.
+
+  No terminal velocity: falling speed kept growing at 196.2 per second up to
+  844 studs/s (the longest fall tested, 4.3 s).
+
+
+------------------------------------------------------------------------------
 13. HOW AN AI SHOULD USE THESE FOUNDATIONS
 ------------------------------------------------------------------------------
 
