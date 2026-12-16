@@ -813,5 +813,490 @@
     },
     "unit": "studs",
     "description": "Default R15 NPC: step-up 0.1-0.2 higher than R6 (2.3 / 2.2 vs 2.1), the same landing margin (0.40 / 0.80), squeeze 1.9 forward / 1.0 sideways (R6 2.0 / 0.9), ledge climb 9.50 both facings (R6 9.50 / 9.25). Measured 2026-12-16 with studio/physics_suite.lua: empty baseplate, Studio Play, server-owned default NPC, gravity 196.2, JumpHeight 7.2, WalkSpeed 16, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "jump_vs_walkspeed_r6": {
+    "value": {
+      "apex": 7.53,
+      "air_frames": 33,
+      "travel_per_walkspeed": 0.55,
+      "travel": {
+        "8": 4.4,
+        "12": 6.6,
+        "20": 11.0,
+        "24": 13.2,
+        "28": 15.4,
+        "32": 17.6,
+        "40": 22.0,
+        "50": 27.5,
+        "75": 41.25,
+        "100": 55.0
+      }
+    },
+    "unit": "studs",
+    "description": "Running jump at WalkSpeed 8 to 100: apex 7.53 and 33 frames (0.550 s) airborne at every speed, so the travel is exactly WalkSpeed x 0.55. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "jump_vs_jumpheight_r6": {
+    "value": {
+      "0": null,
+      "2": [
+        2.06,
+        17,
+        4.6
+      ],
+      "4": [
+        4.08,
+        24,
+        6.4
+      ],
+      "6": [
+        6.3,
+        30,
+        8.0
+      ],
+      "8": [
+        8.34,
+        34,
+        9.07
+      ],
+      "10": [
+        10.39,
+        39,
+        10.4
+      ],
+      "12": [
+        12.14,
+        42,
+        11.2
+      ],
+      "15": [
+        15.48,
+        47,
+        12.53
+      ],
+      "20": [
+        20.55,
+        54,
+        14.4
+      ],
+      "30": [
+        30.22,
+        66,
+        17.6
+      ],
+      "50": [
+        50.87,
+        86,
+        22.93
+      ]
+    },
+    "unit": "[apex studs, air frames, travel studs] by JumpHeight",
+    "description": "Running jump at WalkSpeed 16 by JumpHeight: apex 1-4% above JumpHeight, air time about 2*sqrt(2h/196.2) plus 1 frame. JumpHeight 0 cannot jump. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "r15_jump_and_ground": {
+    "value": {
+      "running_jump": {
+        "apex": 7.31,
+        "air_frames": 32,
+        "travel": 8.53
+      },
+      "standing_jump_apex": 7.31,
+      "start_speed_per_frame": [
+        0,
+        0,
+        13.9,
+        16,
+        16
+      ],
+      "stop_frames": 4,
+      "stop_slide": 0.36
+    },
+    "unit": "studs / frames",
+    "description": "Default R15 NPC: jump apex 7.31 (R6 7.53), 32 frames in the air, 8.53 studs at WalkSpeed 16; ground start and stop like R6. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "air_control_both_rigs": {
+    "value": {
+      "release_speed_per_frame": [
+        16,
+        16,
+        16,
+        13.6,
+        11.2,
+        8.8,
+        6.5,
+        4.1,
+        1.7,
+        0.1,
+        0
+      ],
+      "decel_per_frame": 2.4,
+      "reverse_to_minus_15_frames": 15
+    },
+    "unit": "studs/s",
+    "description": "Air control is the same for R6 and R15: after releasing input mid-air the horizontal speed holds 2 frames, then drops 2.4 studs/s per frame to 0 (9 frames); reversing input reaches -15 after 15 frames at the same 2.4 per frame. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "climb_speed_vs_walkspeed": {
+    "value": {
+      "ratio": 0.7,
+      "8": 5.6,
+      "16": 11.2,
+      "32": 22.4,
+      "50": 35.0,
+      "r15_truss": 11.2,
+      "r15_ladder": 11.2
+    },
+    "unit": "studs/s",
+    "description": "Truss and ladder climbing speed is 0.7 x WalkSpeed for both rigs (R15 truss and rung ladder 11.2 at WalkSpeed 16). Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "ladder_rung_size_r6": {
+    "value": {
+      "0.1_thick": "not climbable (8.6 then Freefall)",
+      "0.2_thick": 11.17,
+      "0.5_thick": 11.2,
+      "1_thick": 11.2,
+      "0.2_deep": 11.2
+    },
+    "unit": "studs/s",
+    "description": "Rungs 4 wide, 2 apart: 0.1-thick rungs are not climbable; 0.2 to 1 thick and 0.2-deep rungs climb at the truss speed. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "swim_r6_r15": {
+    "value": {
+      "r6_speed_per_frame": [
+        0,
+        0,
+        7.0,
+        10.1,
+        11.5,
+        12.2,
+        12.6,
+        12.9,
+        13.1,
+        13.2
+      ],
+      "r6_ratio": 0.83,
+      "r6_at_walkspeed_32": 26.4,
+      "r15_speed_per_frame": [
+        0,
+        0,
+        6.7,
+        9.3,
+        10.3,
+        10.7,
+        10.9,
+        11.0,
+        11.1
+      ],
+      "r15_ratio": 0.69,
+      "idle_float_up": {
+        "r6": 1.08,
+        "r15": 2.2
+      }
+    },
+    "unit": "studs/s",
+    "description": "Terrain water: R6 swims at about 0.83 x WalkSpeed after about 10 frames, R15 slower at 0.69 x WalkSpeed; with no input both float up slowly. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "material_acceleration_r6": {
+    "value": {
+      "Ice": [
+        3.7,
+        7,
+        0.78
+      ],
+      "Marble": [
+        10.3,
+        5,
+        0.42
+      ],
+      "Glass": [
+        11.3,
+        5,
+        0.4
+      ],
+      "ForceField": [
+        11.3,
+        5,
+        0.4
+      ],
+      "Neon": [
+        12.4,
+        5,
+        0.38
+      ],
+      "Mud": [
+        12.4,
+        5,
+        0.38
+      ],
+      "Snow": [
+        12.4,
+        5,
+        0.38
+      ],
+      "Fabric": [
+        13.4,
+        5,
+        0.37
+      ],
+      "DiamondPlate": [
+        13.4,
+        5,
+        0.37
+      ],
+      "Grass": [
+        14.1,
+        4,
+        0.36
+      ],
+      "Slate": [
+        14.1,
+        4,
+        0.36
+      ],
+      "Pebble": [
+        14.1,
+        4,
+        0.36
+      ],
+      "Granite": [
+        14.1,
+        4,
+        0.36
+      ],
+      "Foil": [
+        14.1,
+        4,
+        0.36
+      ],
+      "Wood": [
+        14.5,
+        4,
+        0.35
+      ],
+      "Concrete": [
+        14.5,
+        4,
+        0.35
+      ],
+      "Cobblestone": [
+        14.6,
+        4,
+        0.34
+      ],
+      "Salt": [
+        14.6,
+        4,
+        0.34
+      ],
+      "Brick": [
+        14.8,
+        4,
+        0.34
+      ],
+      "Sand": [
+        15.1,
+        4,
+        0.33
+      ]
+    },
+    "unit": "[speed on the first moving frame, frames to stop, stop slide studs]",
+    "description": "Every material keeps top speed 16; only start and stop differ. Ice is the slowest (3.7 per frame, 7 frames to full speed, 0.78 slide), Sand the grippiest. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "custom_friction_r6": {
+    "value": {
+      "0": {
+        "top_after_1s": 7.1,
+        "slide": 3.76,
+        "stop_frames": 62
+      },
+      "0.05": {
+        "frames_to_95": 10,
+        "slide": 1.19
+      },
+      "0.1": {
+        "frames_to_95": 6,
+        "slide": 0.71
+      },
+      "0.5": {
+        "slide": 0.32
+      },
+      "1": {
+        "slide": 0.29
+      },
+      "2": {
+        "slide": 0.29
+      }
+    },
+    "unit": "",
+    "description": "CustomPhysicalProperties Friction with FrictionWeight 100: speed gain per frame is about 43 x Friction up to the cap; Friction 0 is nearly unwalkable; no gain above Friction 1. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "fall_landing_r6": {
+    "value": {
+      "impact_speed": {
+        "20": 85.0,
+        "50": 134.1,
+        "100": 192.9,
+        "200": 274.7,
+        "400": 392.4,
+        "1000": 621.3
+      },
+      "damage": 0,
+      "full_speed_frames_after_landing": 4,
+      "thin_floor_tunnelling": false
+    },
+    "unit": "studs/s",
+    "description": "Falls up to 1000 studs: no fall damage, Freefall > Landed > Running, full speed 4 frames after landing; a 1000-stud fall onto a 0.2-thick floor does not pass through it. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "wall_tunnelling_r6": {
+    "value": {
+      "0.05_wall": {
+        "100": "stops",
+        "150": "stops",
+        "200": "went through once",
+        "250": "stops",
+        "300": "stops",
+        "400": "through",
+        "500": "through",
+        "700": "through"
+      },
+      "1_wall": {
+        "300": "stops",
+        "500": "through",
+        "700": "through"
+      },
+      "4_wall": {
+        "500": "stops"
+      }
+    },
+    "unit": "by WalkSpeed",
+    "description": "Walking into a thin wall at high WalkSpeed: unreliable between 200 and 400, goes through walls up to 1 stud thick from about 500; a 4-stud wall holds at 500. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "conveyor_and_spin_r6": {
+    "value": {
+      "conveyor": {
+        "5": 5.0,
+        "20": 20.0,
+        "40": 40.0
+      },
+      "spin_platform": {
+        "1_rad_s": {
+          "moved": 7.84,
+          "ideal": 8.0,
+          "turned_deg": 57
+        },
+        "3_rad_s": {
+          "moved": 19.36,
+          "ideal": 24.0,
+          "turned_deg": 172
+        }
+      }
+    },
+    "unit": "studs/s",
+    "description": "Anchored conveyors (AssemblyLinearVelocity) carry a standing character at exactly their speed; a spinning platform (AssemblyAngularVelocity) carries it and turns it, slipping behind at 3 rad/s. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "misc_r6": {
+    "value": {
+      "seat_sits_on_walk_in": true,
+      "jump_out_of_seat_rise": 7.29,
+      "bounce_elasticity_1": 0.0,
+      "double_jump": false
+    },
+    "unit": "",
+    "description": "Walking into a Seat sits at once and jumping out is a normal 7.3 jump; Elasticity 1 floors do not bounce a humanoid; a second jump press mid-air does nothing. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "slope_limit_fine_r6": {
+    "value": {
+      "60": 16.0,
+      "62": 15.98,
+      "64": 15.97,
+      "66": 15.99,
+      "68": 9.04,
+      "ice_30_standing_slide": 0.09,
+      "maxslope_30_on_45": 0.13
+    },
+    "unit": "studs/s along the ramp",
+    "description": "Full walking speed up to 66 deg, stalling from 68 deg (MaxSlopeAngle 89). No sliding when standing on a 30 deg Ice slope. MaxSlopeAngle 30 stops the character at the foot of a 45 deg slope. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "step_up_vs_speed": {
+    "value": {
+      "r6": {
+        "8": 2.1,
+        "16": 2.1,
+        "32": 2.2,
+        "50": 2.3
+      },
+      "r15_hipheight": {
+        "2.19": 2.3,
+        "3": 3.2,
+        "5": 5.2
+      }
+    },
+    "unit": "studs",
+    "description": "Automatic step-up grows slightly with WalkSpeed (2.1 to 2.3); for R15 it is HipHeight + about 0.2. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "long_gap_vs_walkspeed": {
+    "value": {
+      "16": 10,
+      "24": 16,
+      "32": 21,
+      "r15_16": 10
+    },
+    "unit": "studs",
+    "description": "Longest running gap cleared with the jump pressed 0.8 past the edge. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "walkoff_vs_walkspeed": {
+    "value": {
+      "8": [
+        0.82,
+        1.32
+      ],
+      "16": [
+        1.08,
+        2.15
+      ],
+      "24": [
+        1.55,
+        3.15
+      ],
+      "32": [
+        1.49,
+        3.63
+      ],
+      "50": [
+        2.59,
+        5.92
+      ],
+      "r15_forward_16": [
+        0.97,
+        2.04
+      ],
+      "r15_sideways_16": [
+        1.5,
+        2.57
+      ]
+    },
+    "unit": "[body starts to drop, Freefall state] studs past the edge",
+    "description": "The Freefall state starts about 0.12 s after the feet leave the edge, so the coyote distance grows with WalkSpeed. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
+  },
+  "spinner_speeds_r6": {
+    "value": {
+      "1": {
+        "push": 9.4,
+        "moved": 7.26
+      },
+      "3": {
+        "push": 22.3,
+        "moved": 1.25
+      },
+      "8": {
+        "push": 97.8,
+        "moved": 20.58
+      },
+      "12": {
+        "push": 150.6,
+        "moved": 27.46
+      },
+      "note": "bar at torso height also triggered the Climbing state"
+    },
+    "unit": "rad/s -> studs/s, studs in 2.5 s",
+    "description": "24-stud spinner bar on a hinge motor hitting a standing character 7 from the hub. Measured 2026-12-16 with studio/physics_100.lua (109 tests in parallel lanes, one default NPC each): empty baseplate, Studio Play, server-owned, gravity 196.2, JumpHeight 7.2, WalkSpeed 16 unless stated, inputs once per 60 Hz frame from PreSimulation."
   }
 }

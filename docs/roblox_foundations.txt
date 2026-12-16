@@ -606,6 +606,31 @@ R15 COMPARED (default R15 NPC, root 3.19 above the feet)
   same 0.40 / 0.80, squeeze gap 1.9 / 1.0 (R6 2.0 / 0.9), ledge climb 9.50
   both facings (R6 9.50 / 9.25).
 
+109 MORE TESTS (parallel lanes, studio/physics_100.lua)
+  Jump vs WalkSpeed: the jump is always 7.53 high and 0.55 s long, so the
+  distance is WalkSpeed x 0.55 (WalkSpeed 32: 17.6, 50: 27.5, 100: 55).
+  Jump vs JumpHeight: apex 1-4% above the setting; air time grows with the
+  square root (JumpHeight 15: 0.78 s, 30: 1.10 s, 50: 1.43 s).
+  R15 jumps 7.31 (R6 7.53). Air control is identical for R6 and R15: 2.4
+  studs/s lost per frame after releasing, 15 frames to reverse to -15.
+  Climbing (truss or ladder) is 0.7 x WalkSpeed for both rigs. Rungs 0.1
+  thick are too thin to climb.
+  Swimming: R6 0.83 x WalkSpeed, R15 0.69 x WalkSpeed.
+  Materials only change start and stop: Ice 7 frames to full speed (0.78
+  slide), Glass/Marble/ForceField 5, most others 4, Sand the grippiest.
+  No fall damage at any height; full speed 4 frames after landing.
+  High WalkSpeed can pass through thin walls: unreliable from 200, reliable
+  from about 500 for walls up to 1 stud thick.
+  Conveyors carry at exactly their speed; spinning platforms carry and turn.
+  Elastic floors do not bounce a humanoid; there is no double jump.
+  Slopes: full speed up to 66 deg, stalls from 68. MaxSlopeAngle works as a
+  real limit when set lower. Ice slopes do not make a standing character slide.
+  Step-up 2.1 at walking speed, 2.3 at WalkSpeed 50; R15 HipHeight + 0.2.
+  Longest gap: WalkSpeed 16: 10, 24: 16, 32: 21.
+  Coyote distance grows with speed: Freefall starts about 0.12 s after the
+  feet leave (WalkSpeed 8: 1.3, 16: 2.15, 24: 3.15, 50: 5.9 past the edge).
+  Spinners fling hard at high spin: 8 rad/s 98 studs/s, 12 rad/s 151.
+
   No terminal velocity: falling speed kept growing at 196.2 per second up to
   844 studs/s (the longest fall tested, 4.3 s).
 
